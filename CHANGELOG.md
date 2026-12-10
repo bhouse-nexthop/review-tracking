@@ -184,3 +184,10 @@ Part of the review-tracking policy — see [POLICY.md](POLICY.md) for scope, def
      branch).
   4. **A comment after approving blocks the participant gate** until a human
      clears it (`--participant-ok <login>`, logged as `participant_cleared`).
+- **2026-12-10 (later)** — **The orchestrator never reviews; subagents always do.**
+  Every review, at every size, runs in a subagent. The orchestrator never reads
+  diffs, file contents, thread bodies or product source, which keeps its context
+  clean across large sweeps. The old "Inline, no agents" tier is now **Single**:
+  one combined-lens agent, and small PRs may be batched into one agent. Briefs go
+  to `$ROOT/brief.md` and are passed as paths. The recommendation is made from
+  agent reports alone, and gaps go back to an agent.

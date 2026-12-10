@@ -91,16 +91,24 @@ orchestrator (the main session) owns the brief, the synthesis, the
 recommendation, the ledger and everything posted to GitHub. (Approach adapted
 from the `review-sonic-pr` skill.)
 
+**The orchestrator never reviews anything itself. Every review, at every size,
+is done by a subagent.** The orchestrator doesn't read diffs, PR file contents,
+thread bodies or buildimage source, even for a one-line PR. Its context holds
+only queue state, briefs as file paths, agent reports and decisions. That keeps
+it clean across a sweep of hundreds of PRs. If the orchestrator needs a fact to
+decide something, it asks an agent (a new one, or the one that reviewed the PR)
+rather than looking.
+
 ### Size the fan-out by what the diff touches
 
 | Tier | When | Agents |
 |---|---|---|
-| **Inline** | ≤ ~5 files with no new test logic: a `conditional_mark` entry, an hwsku allow-list line, a doc, a constant. **Never** for `ansible/` (Rule 10) or shared test infra. | None. The orchestrator reviews it directly against [review-checklist.md](review-checklist.md). |
+| **Single** | ≤ ~5 files with no new test logic: a `conditional_mark` entry, an hwsku allow-list line, a doc, a constant. **Never** for `ansible/` (Rule 10) or shared test infra. | **One** agent with all lenses combined, against the whole of [review-checklist.md](review-checklist.md). Several Single PRs may be batched into one agent (one report per PR). |
 | **Focused** | One test module or feature directory, no shared infra, no `ansible/`. | Two: `tests` (with intent folded in) and `product`. |
 | **Full** | Anything touching `tests/common/**`, a `conftest.py`, shared fixtures, `ansible/` (always Full), a backport claiming parity, or a large or multi-area diff. | The full roster below. |
 
 Agents that can't find anything still cost a full context each, so a small PR
-gets no fan-out. Four checks survive at every tier, the inline one included:
+gets one agent rather than five. Four checks survive at every tier, Single included:
 verify the PR's central claim, run the call-site sweep on anything shared it
 touches, check sibling copies, and check product facts against buildimage.
 
@@ -122,11 +130,12 @@ paths?" (finding a cross-company reviewer, Rule 8), "does `show <cmd>` at the
 
 ### Brief once, then fan out
 
-1. **The orchestrator writes the shared brief first:** the `sweep.py
-   --scaffold-review <PR>` output, the PR body, the changed-file manifest with
-   +/- per file, the thread inventory, head SHA, base branch, and the
-   buildimage pin SHAs for the components the diff touches. Agents read the
-   brief and **do not re-derive it**.
+1. **The shared brief is written to `$ROOT/brief.md` first, without the
+   orchestrator reading it:** `sweep.py --scaffold-review <PR> > $ROOT/brief.md`
+   (mechanical: PR body, changed-file manifest with +/- per file, thread
+   inventory, head SHA, base branch). The buildimage pin SHAs are added by the
+   `product` agent, or by a small brief agent on Full reviews. Agents are given
+   the **path** and read the brief themselves. They **do not re-derive it**.
 2. **Compose each prompt invariant-first** so the shared part is a cache hit:
    the shared constraints below, then the brief, then the lens's reference
    sections, then the lens-specific ask last. A PR number or lens name in the
@@ -172,9 +181,11 @@ paths?" (finding a cross-company reviewer, Rule 8), "does `show <cmd>` at the
    resolve to the narrower true claim, preferring the agent that cited source.
 2. For each finding ask "would I block the merge on this?" Demote anything
    that wouldn't, and drop it if it falls below what's worth posting.
-3. Fill the brief's judgment fields and the recommendation (Approve / Request
-   changes / Get another opinion / Reject). Anything posted follows the Rule 4
-   posting rules (blocking review, itemized "Requested changes (to post)").
+3. Decide the recommendation (Approve / Request changes / Get another opinion /
+   Reject) **from the agents' reports alone**, and have an agent write the filled
+   brief and the exact text to post. If the reports conflict or leave a gap, send
+   the question back to an agent; don't open the diff. Anything posted follows
+   the Rule 4 posting rules (blocking review, itemized "Requested changes (to post)").
 4. Record `deep_review` in the ledger, update `review-findings.md`, and remove
    your own session root.
 
