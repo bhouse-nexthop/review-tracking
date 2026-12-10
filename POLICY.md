@@ -14,7 +14,8 @@ generated tables, and helpers live under that repo's subdirectory (e.g.
 **Read this file, then the area files for the work at hand.** A sweep needs
 `sweep.md`, `ledger.md` and `nudges.md`; a deep review needs `deep-review.md` and
 `review-checklist.md` (plus `ansible-topology.md` / `chassis.md` when they apply);
-a merge needs `merge.md` and `issues.md`.
+a merge needs `merge.md` and `issues.md`. A PR that doesn't target master stops
+at `backports.md`.
 
 ---
 
@@ -76,6 +77,7 @@ and `sweep.py` all cite them. They are kept as-is in the files below.
 | Rule 8 | Approval & merge (incl. participant-approval and COI gates) | [policy/merge.md](policy/merge.md) |
 | Rule 10 | Ansible / topology changes | [policy/ansible-topology.md](policy/ansible-topology.md) |
 | Rule 11 | Chassis PRs (chassis team owns; review, never merge) | [policy/chassis.md](policy/chassis.md) |
+| Rule 12 | Backport PRs (base ≠ master) → release managers; drop `triage-Nexthop` | [policy/backports.md](policy/backports.md) |
 | §8, §8.1 | Author affiliation & trust | [policy/affiliation-trust.md](policy/affiliation-trust.md) |
 | §10 | Artifacts, helpers, findings-inclusion rule | [policy/artifacts.md](policy/artifacts.md) |
 | §11 | Change log | [CHANGELOG.md](CHANGELOG.md) |

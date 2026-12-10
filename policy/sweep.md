@@ -36,7 +36,8 @@ Part of the review-tracking policy — see [POLICY.md](../POLICY.md) for scope, 
 ### Decision order per PR
 
 ```
-if CONFLICTING:                      -> Rule 1 (ping author, once per episode; else escalate)
+if base branch not master/main:      -> Rule 12 (route to release managers, once; then no-op)
+elif CONFLICTING:                    -> Rule 1 (ping author, once per episode; else escalate)
 elif CI == FAIL:
     if we previously azp_run'd this failing episode: -> Rule 5 (notify author of failure)
     else:                            -> Rule 3 (azp_run once)

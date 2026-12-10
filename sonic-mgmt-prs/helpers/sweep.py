@@ -35,6 +35,7 @@ LEDGER = os.path.join(ROOT, "actions.jsonl")
 
 STALE_DAYS = 14
 TRIAGE_LABEL = os.environ.get("REVIEW_TRIAGE_LABEL", "triage-Nexthop")
+DEFAULT_BRANCHES = ("master", "main")
 # Rule 10 — any Ansible change (topology, testbed deploy, roles, modules): higher blast radius.
 TOPO_FILE_RE = re.compile(r'^ansible/')
 # Rule 11 — chassis-team-owned PRs (heuristic; confirm by reading the PR).
@@ -474,7 +475,18 @@ def classify_and_plan(detail, ledger):
         row = {"pr": pr, "title": d["title"], "author": author, "merge": merge,
                "ci": state, "last_ci": last[:10], "action": None, "reason": ""}
 
-        if merge == "UNKNOWN":
+        base = d.get("baseRefName") or ""
+        if base not in DEFAULT_BRANCHES:
+            # Rule 12: a backport PR goes straight to that branch's release managers.
+            if any_action(ledger, pr, "backport_route"):
+                row["action"] = "none"
+                row["reason"] = f"Rule 12: backport to {base}, routed to release managers"
+            else:
+                row["action"] = "backport_route"; row["base"] = base
+                row["has_triage_label"] = any(l.get("name") == TRIAGE_LABEL
+                                              for l in (d.get("labels") or []))
+                row["reason"] = f"Rule 12: targets {base}, not master -> release managers"
+        elif merge == "UNKNOWN":
             row["action"] = "skip"; row["reason"] = "mergeable UNKNOWN (re-poll)"
         elif merge == "CONFLICTING":
             if any_action(ledger, pr, "conflict_ping"):
@@ -550,9 +562,59 @@ def post_comment(pr, body):
     return out.stdout.strip()
 
 
+def release_managers(branch):
+    """(team_slug, [member logins]) for sonic-net/release-manager-<branch>, bots dropped.
+    Returns (slug, []) if the team doesn't exist or isn't visible."""
+    slug = f"release-manager-{branch}"
+    out = subprocess.run(["gh", "api", "--paginate", f"orgs/sonic-net/teams/{slug}/members",
+                          "--jq", ".[].login"], capture_output=True, text=True)
+    if out.returncode != 0:
+        return slug, []
+    return slug, [l for l in out.stdout.split() if l and not is_bot(l)]
+
+
+def backport_route(row, apply):
+    """Rule 12: request the branch's release-manager team, assign its members, and
+    drop the triage-Nexthop label. No comment, no branch labels (Rule 8)."""
+    pr, base = row["pr"], row["base"]
+    slug, members = release_managers(base)
+    if not members:
+        print(f"  ESCALATE #{pr}: targets {base} but team sonic-net/{slug} is missing or not "
+              "visible — route it by hand; triage label left in place")
+        return
+    steps = [f"request team {slug}", f"assign {', '.join(members[:10])}"]
+    if row.get("has_triage_label"):
+        steps.append(f"remove label {TRIAGE_LABEL}")
+    if not apply:
+        print(f"  WOULD backport_route #{pr} ({base}): " + "; ".join(steps))
+        return
+    def call(method, path, payload=None):
+        r = subprocess.run(["gh", "api", "--method", method, path] +
+                           (["--input", "-"] if payload is not None else []),
+                           input=json.dumps(payload) if payload is not None else None,
+                           capture_output=True, text=True)
+        return r.returncode == 0, r.stderr.strip()
+    ok_team, err_team = call("POST", f"repos/{REPO}/pulls/{pr}/requested_reviewers",
+                             {"team_reviewers": [slug]})
+    ok_asg, err_asg = call("POST", f"repos/{REPO}/issues/{pr}/assignees",
+                           {"assignees": members[:10]})
+    if not ok_asg:
+        print(f"  FAILED backport_route #{pr}: assign: {err_asg} — label left in place")
+        return
+    if row.get("has_triage_label"):
+        call("DELETE", f"repos/{REPO}/issues/{pr}/labels/{TRIAGE_LABEL}")
+    note = "" if ok_team else f" (team review request failed: {err_team[:80]})"
+    append_ledger({"pr": pr, "action": "backport_route", "date": today(),
+                   "detail": f"{base}: {slug} -> {','.join(members[:10])}{note}"})
+    print(f"  DID  backport_route #{pr} ({base}): " + "; ".join(steps) + note)
+
+
 def execute(plan, apply):
     for row in plan:
         act = row["action"]
+        if act == "backport_route":
+            backport_route(row, apply)
+            continue
         if act in (None, "none", "skip", "escalate", "deep_review"):
             continue  # deep_review is recorded separately after the review runs
         ci_tmpl = FAIL_TMPL if row.get("notify_kind") == "post_azp" else CI_FIX_TMPL

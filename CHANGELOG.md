@@ -142,3 +142,9 @@ Part of the review-tracking policy — see [POLICY.md](POLICY.md) for scope, def
     `supervisord`.
   - **COI gate:** reuses the sorted latest-review logic.
   - **Pending-merge loop:** survives a single PR failing.
+- **2026-12-10 (later)** — **Rule 12: backports go to the release managers.** A PR
+  in our queue whose base isn't `master`/`main` is checked first in the decision
+  order. The sweep requests a review from `sonic-net/release-manager-<branch>`,
+  assigns its members, removes `triage-Nexthop`, and records `backport_route` once.
+  It posts no comment and touches no branch labels. If the branch has no visible
+  team, it escalates to the human. The PR then leaves our queue.
