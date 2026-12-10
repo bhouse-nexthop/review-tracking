@@ -134,9 +134,10 @@ paths?" (finding a cross-company reviewer, Rule 8), "does `show <cmd>` at the
 3. **Isolated trees.** Each agent works in its own worktree of a sonic-mgmt
    clone under a **session-scoped** root
    (`~/.cache/review-tracking/<session-id>/<pr>/wt-<lens>`), and the `product`
-   agent in its own worktree of the buildimage clone (`ng git clone
+   agent reads the shared buildimage clone **in place, read-only** (`ng git clone
    sonic-net/sonic-buildimage $ROOT/bi --ref <base-branch> --submodules`, made
-   once per review by the orchestrator: see [review-checklist.md](review-checklist.md)). Every agent first checks
+   once per review by the orchestrator; worktrees would lack the submodules, see
+   [review-checklist.md](review-checklist.md)). No agent checks out or modifies it. Every agent first checks
    `git rev-parse HEAD` == the PR head. Never `rm -rf` outside your own session
    root: concurrent sessions share `~/.cache`.
 

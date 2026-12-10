@@ -35,8 +35,9 @@ Part of the review-tracking policy — see [POLICY.md](../POLICY.md) for scope, 
     so it is the revision to check facts against. For a backport, clone (or
     `--ref`) the target branch as well. `$ROOT` is the review's session-scoped
     root ([deep-review.md](deep-review.md) § Brief once, then fan out). Clone
-    once per review, have every agent use worktrees of that clone, and delete
-    it with the rest of `$ROOT` when the review ends. Don't trust an older local
+    once per review. Agents **read it in place**: it is read-only for reviews,
+    and `git worktree add` would not populate the submodules. Delete it with the
+    rest of `$ROOT` when the review ends. Don't trust an older local
     checkout such as `~/git/sonic-buildimage*`: a stale tree gives confidently
     wrong answers.
   - **One fact, no clone:** for a single lookup,
