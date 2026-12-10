@@ -128,3 +128,17 @@ Part of the review-tracking policy — see [POLICY.md](POLICY.md) for scope, def
   old "flip the label on approval" step. The approval summary carries at most a
   one-line applicability note when the review found a problem. `--branch-eval` is now
   information-only, and the label-lookup helpers were removed.
+- **2026-12-10 (later)** — **`sweep.py` gate hardening from an adversarial review.**
+  - **Bots:** Copilot, policy and CLA bots are recognised by login and by REST
+    `user.type=Bot`, with logins lowercased, so they no longer block the
+    participant-approval gate.
+  - **Changed files:** the full list is now fetched via paginated REST
+    (`gh pr view --json files` stops at 100). The gates fail closed on a partial
+    list.
+  - **Chassis issue guard:** `--close-issues` now sees labels.
+  - **Merge pinning:** the merge is pinned to the evaluated head SHA, so GitHub
+    returns 409 if the author pushed since.
+  - **`CHASSIS_RE`:** now catches `voq_*` and "line card", and no longer matches
+    `supervisord`.
+  - **COI gate:** reuses the sorted latest-review logic.
+  - **Pending-merge loop:** survives a single PR failing.

@@ -38,7 +38,8 @@ TRIAGE_LABEL = os.environ.get("REVIEW_TRIAGE_LABEL", "triage-Nexthop")
 # Rule 10 — any Ansible change (topology, testbed deploy, roles, modules): higher blast radius.
 TOPO_FILE_RE = re.compile(r'^ansible/')
 # Rule 11 — chassis-team-owned PRs (heuristic; confirm by reading the PR).
-CHASSIS_RE = re.compile(r'chassis|supervisor|line_?card|\bvoq\b|topo_t2|(^|[^a-z0-9])t2([^a-z0-9]|$)', re.I)
+CHASSIS_RE = re.compile(r'chassis|supervisor(?!d|ctl)|line[-_ ]?card|(^|[^a-z0-9])voq([^a-z0-9]|$)|'
+                        r'topo_t2|(^|[^a-z0-9])t2([^a-z0-9]|$)', re.I)
 ESCALATE_DAYS = 14
 
 PING_TMPL = ("Hi @{author}, this PR currently has merge conflicts with the target "
@@ -622,6 +623,29 @@ def compose_squash_message(d, commits):
     return subject, body
 
 
+def pr_files(pr, expected=None):
+    """Every changed path via REST (gh pr view --json files stops at 100). Fails
+    closed: raises if fewer paths come back than the PR's changed_files count."""
+    out = gh_json(["api", "--paginate", f"repos/{REPO}/pulls/{pr}/files?per_page=100"]) or []
+    files = [f["filename"] for f in out]
+    if expected is None:
+        expected = (gh_json(["api", f"repos/{REPO}/pulls/{pr}"]) or {}).get("changed_files")
+    if expected is not None and len(files) < expected:
+        raise SystemExit(f"#{pr}: got {len(files)} of {expected} changed files — refusing to "
+                         "evaluate gates on a partial file list")
+    return files
+
+
+def latest_review_states(reviews):
+    """login(lowercase) -> latest non-COMMENTED review state, in submittedAt order."""
+    latest = {}
+    for rv in sorted(reviews or [], key=lambda r: r.get("submittedAt") or ""):
+        who = ((rv.get("author") or {}).get("login") or "").lower()
+        if who and rv.get("state") not in ("COMMENTED", "PENDING"):
+            latest[who] = rv.get("state")
+    return latest
+
+
 def is_topology_pr(files):
     """Rule 10: paths under ansible/ the PR touches."""
     return [f for f in files if TOPO_FILE_RE.search(f)]
@@ -640,28 +664,31 @@ def is_chassis_pr(d, files):
 def unapproved_participants(pr, d):
     """Rule 8 precondition 6: humans other than the author and us who reviewed or
     commented (incl. inline line comments) but whose latest review isn't APPROVED."""
-    author = (d.get("author") or {}).get("login", "")
-    latest, people = {}, set()
-    for rv in sorted(d.get("reviews") or [], key=lambda r: r.get("submittedAt") or ""):
-        who = (rv.get("author") or {}).get("login")
-        if who and rv.get("state") != "COMMENTED":
-            latest[who] = rv.get("state")
-        people.add(who)
+    author = ((d.get("author") or {}).get("login") or "").lower()
+    latest = latest_review_states(d.get("reviews"))
+    people, bots = set(latest), set()
+    for rv in (d.get("reviews") or []):
+        people.add(((rv.get("author") or {}).get("login") or "").lower())
     for c in (d.get("comments") or []):
-        people.add((c.get("author") or {}).get("login"))
+        people.add(((c.get("author") or {}).get("login") or "").lower())
     inline = gh_json(["api", "--paginate", f"repos/{REPO}/pulls/{pr}/comments"]) or []
     for c in inline:
-        people.add((c.get("user") or {}).get("login"))
+        u = c.get("user") or {}
+        login = (u.get("login") or "").lower()
+        people.add(login)
+        if u.get("type") == "Bot":
+            bots.add(login)
     return sorted(w for w in people
-                  if w and w not in (author, REVIEWER) and not is_bot(w)
-                  and latest.get(w) != "APPROVED")
+                  if w and w not in (author, REVIEWER.lower()) and w not in bots
+                  and not is_bot(w) and latest.get(w) != "APPROVED")
 
 
 def merge_pr(pr, apply, topology_validated=False):
     """Squash-merge (or rebase for large auditable PRs) after verifying preconditions."""
     d = gh_json(["pr", "view", str(pr), "--repo", REPO, "--json",
                  "title,author,mergeable,reviewDecision,isDraft,statusCheckRollup,"
-                 "additions,deletions,headRefName,baseRefName,reviews,comments,labels,files"])
+                 "additions,deletions,headRefName,baseRefName,reviews,comments,labels,"
+                 "changedFiles,headRefOid"])
     if not d:
         raise SystemExit(f"PR #{pr} not found")
     # mergeable is lazy: re-poll a few times if UNKNOWN
@@ -686,17 +713,13 @@ def merge_pr(pr, apply, topology_validated=False):
     # Cross-company (COI) gate: a NextHop-authored PR needs a non-NextHop approval
     author_login = (d.get("author") or {}).get("login", "")
     if is_nexthop(author_login):
-        latest = {}
-        for rv in (d.get("reviews") or []):
-            who = (rv.get("author") or {}).get("login")
-            if who:
-                latest[who] = rv.get("state")
+        latest = latest_review_states(d.get("reviews"))
         approvers = [w for w, s in latest.items() if s == "APPROVED"]
         cross = [w for w in approvers if not is_nexthop(w)]
         if not cross:
             miss.append(f"NextHop-authored PR ({author_login}) lacks a non-NextHop "
                         f"approval (COI) — run: sweep.py --suggest-reviewers {pr}")
-    files = [f["path"] for f in (d.get("files") or [])]
+    files = pr_files(pr, d.get("changedFiles"))
     # Rule 11 — chassis PRs: review only, never merge (chassis team's call).
     chassis = is_chassis_pr(d, files)
     if chassis:
@@ -734,7 +757,8 @@ def merge_pr(pr, apply, topology_validated=False):
     # Use the REST merge endpoint (PUT .../merge), not `gh pr merge` (GraphQL):
     # GraphQL mutations are the first to get throttled/401'd under load, while REST
     # stays available. Retry a few times for transient auth blips.
-    payload = {"merge_method": "rebase" if rebase else "squash"}
+    # Pin the head we evaluated: GitHub returns 409 if the author pushed since.
+    payload = {"merge_method": "rebase" if rebase else "squash", "sha": d["headRefOid"]}
     if not rebase:
         payload["commit_title"] = subject
         payload["commit_message"] = body
@@ -1051,9 +1075,9 @@ def close_issues_for_merged_pr(pr, apply):
         raise SystemExit(f"PR #{pr} not found")
     if not d.get("mergedAt"):
         raise SystemExit(f"PR #{pr} is not merged ({d.get('state')}); refusing to close issues")
-    files = [f["path"] for f in (gh_json(["pr", "view", str(pr), "--repo", REPO,
-                                          "--json", "files,labels"]) or {}).get("files") or []]
-    if is_chassis_pr(d, files):
+    d["labels"] = (gh_json(["pr", "view", str(pr), "--repo", REPO,
+                            "--json", "labels"]) or {}).get("labels") or []
+    if is_chassis_pr(d, pr_files(pr)):
         print(f"#{pr}: chassis-team PR — leaving its linked issues to the chassis team (Rule 11)")
         return
     refs = extract_issue_refs(d.get("body"), d.get("title"))
@@ -1130,13 +1154,17 @@ def latest_action(pr, ledger):
 
 
 BOTS = {"mssonicbld", "azure-pipelines", "github-actions",
-        "github-advanced-security", "coderabbitai", "dependabot", "mssonicbld[bot]"}
+        "github-advanced-security", "coderabbitai", "dependabot", "mssonicbld[bot]",
+        # GraphQL drops the [bot] suffix; REST reports Copilot inline comments as "Copilot".
+        "copilot", "copilot-pull-request-reviewer", "copilot-swe-agent",
+        "microsoft-github-policy-service", "linux-foundation-easycla", "codecov"}
 
 
 def is_bot(login):
     """True for automation/self accounts that shouldn't count as a human response."""
     if not login:
         return True
+    login = login.lower()
     return login.endswith("[bot]") or login in BOTS
 
 
@@ -1381,7 +1409,10 @@ def main():
     if pending_merge:
         print(f"\napproved but still open (pending merge — attempting per Rule 8): {sorted(pending_merge)}")
         for n in sorted(pending_merge):
-            merge_pr(n, args.apply)
+            try:
+                merge_pr(n, args.apply)
+            except SystemExit as e:     # one failing PR must not stop the others
+                print(f"  #{n}: merge attempt aborted: {e}")
 
     if not args.apply:
         print("\n(dry-run — pass --apply to post comments/ticklers/merges)")
