@@ -925,3 +925,6 @@
 {"pr": 29827, "action": "changes_requested", "date": "2026-12-10", "sha": "b99dd7b5247bb8fed4064e0818a7c0e751780edc", "detail": "https://github.com/sonic-net/sonic-mgmt/pull/29827#pullrequestreview-6283001983", "ts": "2026-12-10T15:34:44Z"}
 {"pr": 29829, "action": "deep_review", "date": "2026-12-10", "sha": "77e67cddbada815f458f23baec4fa376506c19cf", "detail": "/home/bhouse/.cache/review-tracking/975226037316/29829/synthesis.md", "ts": "2026-12-10T15:35:02Z"}
 {"pr": 29829, "action": "review_comment", "date": "2026-12-10", "sha": "77e67cddbada815f458f23baec4fa376506c19cf", "detail": "https://github.com/sonic-net/sonic-mgmt/pull/29829#pullrequestreview-6283007528", "ts": "2026-12-10T15:35:02Z"}
+{"pr": 26530, "action": "correction", "date": "2026-12-10", "detail": "retract ci_fail_notify (infra failure) https://github.com/sonic-net/sonic-mgmt/pull/26530#issuecomment-7594839847", "ts": "2026-12-10T17:38:00Z"}
+{"pr": 27992, "action": "correction", "date": "2026-12-10", "detail": "retract ci_fail_notify (infra failure) https://github.com/sonic-net/sonic-mgmt/pull/27992#issuecomment-7594841647", "ts": "2026-12-10T17:38:04Z"}
+{"pr": 28405, "action": "correction", "date": "2026-12-10", "detail": "retract ci_fail_notify (infra failure) https://github.com/sonic-net/sonic-mgmt/pull/28405#issuecomment-7594843446", "ts": "2026-12-10T17:38:08Z"}
