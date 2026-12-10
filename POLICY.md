@@ -539,7 +539,7 @@ only nudge authors and surface state, they never render a positive verdict.)
      We never merge over another participant's silence, and never because their
      comment "looks addressed" to us.
   7. **Not a chassis PR** (Rule 11) — those are never merged by us.
-  8. **Topology changes carry their extra evidence** (Rule 10).
+  8. **Ansible/topology changes carry their extra evidence** (Rule 10).
   The agent never merges on a third-party approval alone without these met; when
   in doubt, leave it for the human.
 - **Finding a cross-company reviewer (for our own PRs).** When a NextHop-authored
@@ -646,38 +646,39 @@ message is what we *prefer* for the permanent record, so encourage good ones.
 - Record a `commit_msg_notice` when we leave a policy comment (idempotent: once
   per PR unless the messages regress).
 
-### Rule 10 — Topology files: stricter review (higher blast radius)
-A topology change is riskier than a test change: it alters how testbeds are
-deployed and what every test running on that topology sees, so a mistake breaks
+### Rule 10 — Ansible / topology changes: stricter review (higher blast radius)
+An Ansible change is riskier than a test change: `ansible/` is what deploys
+testbeds, defines topologies, and configures DUTs and VMs, so a mistake there breaks
 many tests on many testbeds at once — and the PR-gate CI deploys only a few
 topologies, so a green check says little.
 
-- **What counts:** any PR that adds or modifies topology definitions or the code
-  that builds them — `ansible/vars/topo_*.yml`, `ansible/vars/topology/**`,
-  testbed definitions (`ansible/testbed*.{csv,yaml}`, `ansible/vars/testbed*`),
-  topology generation/deploy code (`ansible/library/topo_facts.py`,
-  `ansible/roles/vm_set/**`, `ansible/testbed-cli.sh`, `ansible/config_sonic_basedon_testbed.yml`),
-  and topology-keyed defaults (`ansible/group_vars/**` entries keyed by topo).
-  `sweep.py` flags these (`TOPO_FILE_RE`); confirm by reading the diff.
+- **What counts:** **any** change under `ansible/` — topology definitions
+  (`ansible/vars/topo_*.yml`), testbed definitions, roles, playbooks, modules
+  (`ansible/library/**`), plugins, templates, `group_vars`/`host_vars`, and
+  `testbed-cli.sh`. `sweep.py` flags every such PR (`TOPO_FILE_RE = ^ansible/`).
 - **Always a deep review**, whatever the size — never a skim, never "trivial".
 - **No vendor-own-hardware or trust shortcut.** The Rule 4 vendor-own-hardware
   exception and a High/Expert author trust level do **not** waive anything here.
-  The only exception is a **brand-new topology file** that no existing testbed,
-  test or conditional mark references yet, which can't break anyone.
-- **Modifying an existing topology → check who uses it.** List the testbeds and
-  tests keyed on that topology (grep `topo_name`/`topology(...)`/conditional
-  marks), and judge whether the change alters VM/port/VLAN/IP layout those
-  depend on. A layout change to a shared topology is **Get another opinion** at
-  minimum, with the topology's owners recruited.
-- **Evidence required before merge:** proof the topology actually deploys
-  (`add-topo`/`deploy-mg` succeeding on a real or KVM testbed) **and** a passing
-  sanity run on it. If CI deployed that exact topology, name the job instead.
-  Without it, post a blocking `evidence_request`.
-- **Backports of topology changes** follow the same bar; the verified-backport
-  exception still requires the target branch to have every topology dependency.
-- **Merge:** `sweep.py --merge` refuses a topology PR unless `--topology-validated`
-  is passed, which the agent only passes once the evidence above is recorded in
-  the approval summary.
+  The only exception is a **brand-new file** (e.g. a new topology definition)
+  that nothing existing references yet, which can't break anyone.
+- **Modifying something shared → check who uses it.** For a topology, list the
+  testbeds and tests keyed on it (grep `topo_name`/`topology(...)`/conditional
+  marks) and judge whether the VM/port/VLAN/IP layout they depend on changes. For
+  a role, playbook, module or template, find every playbook, test fixture and
+  topology that invokes it and check the change is safe for all of them, not just
+  the author's case. A layout change to a shared topology, or a behavior change
+  to a widely-used role/module, is **Get another opinion** at minimum, with its
+  owners recruited.
+- **Evidence required before merge:** proof the affected deploy/config path
+  actually works — `add-topo`/`deploy-mg` (or the changed playbook) succeeding on
+  a real or KVM testbed — **and** a passing sanity run after it. If CI exercised
+  that exact path and topology, name the job instead. Without it, post a blocking
+  `evidence_request`.
+- **Backports of Ansible changes** follow the same bar; the verified-backport
+  exception still requires the target branch to have every dependency.
+- **Merge:** `sweep.py --merge` refuses any PR touching `ansible/` unless
+  `--topology-validated` is passed, which the agent only passes once the evidence
+  above is recorded in the approval summary.
 
 ### Rule 11 — Chassis PRs belong to the chassis team: review, never merge
 Chassis-related PRs (and their linked issues) are owned by the chassis team.
@@ -937,3 +938,7 @@ of our actions it follows**, so the re-evaluation is actionable at a glance.
   test instead. Genuine applicability gates are still allowed. (5) **Scope (§1):** the
   sweep also takes in every open PR labelled `triage-Nexthop`, which routes the PR to
   NextHop, whether or not we were requested as a reviewer.
+- **2026-12-10 (later)** — **Rule 10 widened to all of `ansible/`.** The stricter
+  topology ruleset now covers any Ansible change (roles, playbooks, modules,
+  templates, vars), not only topology definitions, because all of it deploys or
+  configures testbeds shared by every test. `TOPO_FILE_RE` is now `^ansible/`.

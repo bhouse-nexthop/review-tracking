@@ -35,11 +35,8 @@ LEDGER = os.path.join(ROOT, "actions.jsonl")
 
 STALE_DAYS = 14
 TRIAGE_LABEL = os.environ.get("REVIEW_TRIAGE_LABEL", "triage-Nexthop")
-# Rule 10 — topology definitions / testbed-deploy code (higher blast radius).
-TOPO_FILE_RE = re.compile(
-    r'^ansible/(vars/topo_[^/]*\.ya?ml$|vars/topology/|testbed[^/]*\.(csv|ya?ml)$|'
-    r'vars/testbed|library/topo_facts\.py$|roles/vm_set/|testbed-cli\.sh$|'
-    r'config_sonic_basedon_testbed\.yml$)')
+# Rule 10 — any Ansible change (topology, testbed deploy, roles, modules): higher blast radius.
+TOPO_FILE_RE = re.compile(r'^ansible/')
 # Rule 11 — chassis-team-owned PRs (heuristic; confirm by reading the PR).
 CHASSIS_RE = re.compile(r'chassis|supervisor|line_?card|\bvoq\b|topo_t2|(^|[^a-z0-9])t2([^a-z0-9]|$)', re.I)
 ESCALATE_DAYS = 14
@@ -626,7 +623,7 @@ def compose_squash_message(d, commits):
 
 
 def is_topology_pr(files):
-    """Rule 10: paths of topology/testbed files the PR touches."""
+    """Rule 10: paths under ansible/ the PR touches."""
     return [f for f in files if TOPO_FILE_RE.search(f)]
 
 
@@ -714,7 +711,7 @@ def merge_pr(pr, apply, topology_validated=False):
     # Rule 10 — topology changes need recorded deploy+sanity evidence.
     topo = is_topology_pr(files)
     if topo and not topology_validated:
-        miss.append(f"topology files changed ({', '.join(topo[:3])}) — Rule 10 evidence "
+        miss.append(f"ansible/ files changed ({', '.join(topo[:3])}) — Rule 10 evidence "
                     "required; pass --topology-validated once recorded")
     if miss:
         print(f"#{pr}: NOT merging — preconditions unmet: {'; '.join(miss)}")
