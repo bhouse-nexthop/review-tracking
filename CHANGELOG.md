@@ -118,3 +118,7 @@ Part of the review-tracking policy — see [POLICY.md](POLICY.md) for scope, def
   and posts. Targeted research agents are used for single heavy questions
   (xfail issue liveness, backport parity, reviewer search, product facts at a
   pin).
+- **2026-12-10 (later)** — **Get buildimage via `ng git clone … --ref <branch>
+  --submodules`** (local git proxy, parallel; fastest). One clone per review under the
+  session root, at the PR's base branch, so every submodule sits at that branch's pin.
+  Agents use worktrees of it. Older local checkouts are no longer the reference.

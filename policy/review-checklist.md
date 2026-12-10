@@ -21,14 +21,25 @@ Part of the review-tracking policy — see [POLICY.md](../POLICY.md) for scope, 
   revision the test actually runs against:
   - **Which source.** Upstream `sonic-net/sonic-buildimage` and its submodules
     are the authority for `sonic-net/sonic-mgmt`. Our private forks and the
-    `nexthop-ai/*` mirrors are **not** the authority. Local checkout:
-    `~/git/sonic-buildimage-upstream`. `git fetch` it and check out the PR's
-    base branch (`master`, or `202411`/`202505`/… for a branch PR) before using
-    it, because a stale tree gives confidently wrong answers. Submodules are
-    not initialized there; init only the one you need with
-    `git submodule update --init src/<component>`, which lands it at the commit
-    **buildimage pins**. That pin, not the submodule's own `master`, is what
-    ships. For a quick lookup without a checkout:
+    `nexthop-ai/*` mirrors are **not** the authority.
+  - **Get the tree with `ng git clone`, all submodules, at the PR's base
+    branch.** It pulls through the local Nexthop git proxy in parallel. This is
+    the fastest route, faster than initializing submodules one at a time in an
+    existing checkout or fetching from GitHub:
+    ```bash
+    ng git clone sonic-net/sonic-buildimage "$ROOT/bi" --ref <base-branch> --submodules
+    ```
+    `<base-branch>` is the sonic-mgmt PR's base (`master`, `202411`, `202505`,
+    …). `--ref` + `--submodules` checks out every submodule at the commit that
+    branch **pins**. That pin, not the submodule's own `master`, is what ships,
+    so it is the revision to check facts against. For a backport, clone (or
+    `--ref`) the target branch as well. `$ROOT` is the review's session-scoped
+    root ([deep-review.md](deep-review.md) § Brief once, then fan out). Clone
+    once per review, have every agent use worktrees of that clone, and delete
+    it with the rest of `$ROOT` when the review ends. Don't trust an older local
+    checkout such as `~/git/sonic-buildimage*`: a stale tree gives confidently
+    wrong answers.
+  - **One fact, no clone:** for a single lookup,
     `gh api repos/sonic-net/sonic-buildimage/contents/src/<component>?ref=<branch> --jq .sha`
     gives the pin; then read the file at that SHA from `sonic-net/<component>`.
   - **Where things live:** CLI commands and their output → `src/sonic-utilities`
