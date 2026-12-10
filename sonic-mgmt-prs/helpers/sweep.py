@@ -1105,15 +1105,6 @@ TICKLER_MSG = {
 _repo_labels = None
 
 
-def repo_label_names():
-    global _repo_labels
-    if _repo_labels is None:
-        out = subprocess.run(["gh", "api", f"repos/{REPO}/labels", "--paginate",
-                              "--jq", ".[].name"], capture_output=True, text=True)
-        _repo_labels = [x for x in out.stdout.splitlines() if x.strip()]
-    return _repo_labels
-
-
 def branch_requests(d):
     """Branch tokens with an open 'Request for <branch> branch' label on the PR."""
     reqs = []
@@ -1122,15 +1113,6 @@ def branch_requests(d):
         if m:
             reqs.append(m.group(1))
     return reqs
-
-
-def branch_label(prefix, token):
-    """The repo's actual label name for '<prefix> for <token> branch' (case-insensitive)."""
-    want = re.compile(rf"^{prefix} for {re.escape(token)} branch$", re.I)
-    for name in repo_label_names():
-        if want.match(name):
-            return name
-    return None
 
 
 def we_approved(d):
@@ -1284,7 +1266,7 @@ def main():
     ap.add_argument("--findings-list", action="store_true",
                     help="list PRs that currently belong in review-findings.md (awaiting our action)")
     ap.add_argument("--branch-eval", type=int, metavar="PR",
-                    help="list a PR's backport branch requests + the Approved/Reject labels to apply (Rule 8)")
+                    help="list a PR's backport branch requests (info only — never label; release managers own them, Rule 8)")
     ap.add_argument("--scaffold-review", type=int, metavar="PR",
                     help="print a deep-review brief skeleton for PR with all mechanical fields pre-filled (Rule 4)")
     ap.add_argument("--scaffold-eligible", action="store_true",
@@ -1304,10 +1286,8 @@ def main():
         if not reqs:
             print("  (none)")
         for tok in reqs:
-            appr = branch_label("Approved", tok) or f"Approved for {tok} branch (label missing!)"
-            rej = branch_label("Reject", tok) or f"Reject for {tok} branch (none)"
-            print(f"  {tok}: evaluate validity → if valid add label '{appr}'; if not, '{rej}'")
-        print("  apply with: gh pr edit <PR> --repo " + REPO + " --add-label '<label>'")
+            print(f"  {tok}: requested — check applicability for the approval-summary note only")
+        print("  NEVER add/remove Approved/Reject/Request branch labels — release managers own them (Rule 8).")
         return
     if args.findings_list:
         ledger = load_ledger()

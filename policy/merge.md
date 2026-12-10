@@ -97,8 +97,11 @@ only nudge authors and surface state, they never render a positive verdict.)
   rationale is on the public record and others can see what our approval did (and
   didn't) rest on. Include:
   1. **PR type** — bug fix / feature / new test / test improvement / backport / doc.
-  1b. **Backport branches** — for each `Request for <branch>` label, which we
-     approved (flipped to `Approved for <branch>`) vs rejected, and why.
+  1b. **Backport requests (information only)**: if a `Request for <branch>
+     branch` label is present and our review found the change does **not**
+     apply to that branch (code path absent there, depends on newer-only
+     functionality), say so in one line for the release managers. Never as a
+     label (see below).
   2. **Did CI actually run the test and pass?** — the crucial item. If **yes**,
      say so and name the job/topology (e.g. "exercised on the t1-lag-vpp PR-gate
      job"). If CI does **not** exercise the test (Rule 4 field 9b — hardware-only,
@@ -109,22 +112,19 @@ only nudge authors and surface state, they never render a positive verdict.)
   Keep it brief. This is what makes an approval auditable and stops a misleading
   green check from being mistaken for validation. (The summary lives on the PR;
   GitHub records the approval — no ledger entry needed.)
-- **Backport branch labels — evaluate the request and flip it on approval.** SONiC
-  uses `Request for <branch> branch` (backport requested) → `Approved for <branch>
-  branch` (a maintainer OK'd it; the `mssonicbld` cherry-pick bot acts on the
-  *Approved* labels at merge) or `Reject for <branch> branch`. **When we approve a
-  PR, for each `Request for <branch>` label:**
-  1. **Evaluate validity** — is `<branch>` an active/supported release branch, does
-     the change actually apply there (the bug/code path exists; it's an appropriate
-     bug/test fix for a stable branch, not a feature into a frozen one), and is the
-     author's backport intent reasonable?
-  2. **Valid →** add the matching `Approved for <branch> branch` label so the bot
-     cherry-picks on merge. **Invalid →** add `Reject for <branch> branch` and say
-     why (branch EOL, change doesn't apply, not backport-appropriate).
-  3. Record the per-branch decisions in the approval summary comment.
-  Don't approve a backport branch we haven't actually vetted. `sweep.py --branch-eval
-  <PR>` lists the requested branches and the exact label names to apply;
-  `gh pr edit <PR> --add-label '<label>'` applies them.
+- **Backport branch labels are the release managers' call — NEVER touch them.**
+  SONiC tracks backports with `Request for <branch> branch` →
+  `Approved for <branch> branch` / `Reject for <branch> branch` labels (the
+  `mssonicbld` bot cherry-picks on the *Approved* ones at merge). Deciding which
+  branches a change goes to belongs to the **release managers**, not to us. So we
+  **never add, remove or change** an `Approved for …`, `Reject for …` or
+  `Request for …` label, on any PR, for any reason: not on approval, not on
+  merge, not because the author asked us to, and not when the backport looks
+  obviously right. If an author asks us to approve a backport, point them to
+  the release managers. Our only input is the one-line applicability note in the
+  approval summary (1b above), and only when the review actually found a
+  problem. `sweep.py --branch-eval <PR>` lists the requested branches for that
+  note. It never applies labels.
 - **Remove from tracking once approved.** As soon as we approve a PR, it **drops
   out of `review-findings.md`** (the single human doc) — see §10. We don't keep
   stale "approved"/"merged" rows; the approval summary comment, GitHub's record, and

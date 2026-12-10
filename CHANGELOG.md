@@ -122,3 +122,9 @@ Part of the review-tracking policy — see [POLICY.md](POLICY.md) for scope, def
   --submodules`** (local git proxy, parallel; fastest). One clone per review under the
   session root, at the PR's base branch, so every submodule sits at that branch's pin.
   Agents use worktrees of it. Older local checkouts are no longer the reference.
+- **2026-12-10 (later)** — **Backport labels belong to the release managers (Rule 8).**
+  We never add, remove or change `Request for` / `Approved for` / `Reject for <branch>
+  branch` labels on any PR, even on approval or when the author asks. This reverses the
+  old "flip the label on approval" step. The approval summary carries at most a
+  one-line applicability note when the review found a problem. `--branch-eval` is now
+  information-only, and the label-lookup helpers were removed.
