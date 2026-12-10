@@ -17,7 +17,8 @@ Action types: `conflict_ping`, `azp_run`, `ci_fail_notify`, `deep_review`,
 `escalate`, `issue_close`, `misleading_flag`, `commit_msg_notice`, `merge`,
 `changes_requested`, `evidence_request`, `opinion_request`, `participant_ask` /
 `participant_cleared` (Rule 8 precondition 6), `chassis_handoff` / `chassis_override` (Rule 11),
-`backport_route` (Rule 12), `review_comment` (a posted non-blocking brb review;
+`backport_route` (Rule 12), `ci_infra_hold` (infra CI failure held, no author
+notice; nudges.md), `review_comment` (a posted non-blocking brb review;
 not a hand-off). (Approval is recorded
 on GitHub, not the ledger.) The "handed-off" subset — `changes_requested`,
 `evidence_request`, `opinion_request`, `conflict_ping`, `azp_run`, `ci_fail_notify`,

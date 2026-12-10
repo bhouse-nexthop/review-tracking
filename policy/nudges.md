@@ -56,8 +56,34 @@ Part of the review-tracking policy — see [POLICY.md](../POLICY.md) for scope, 
   or next sweep — no separate action needed.
 - **No repeats:** one notify per failing episode; re-notify only on a *newer*
   failing run.
-- **Future enhancement (not yet implemented):** before notifying, pull the
-  failing job logs and match against known sonic-mgmt **spurious-failure
-  patterns**; if the failure matches a known flake, `/azp run` again (within a
-  retry cap) instead of bothering the author, and only notify on a
-  non-spurious / persistent failure.
+- **Infrastructure failures are never the author's problem** (see below). The
+  CI-fail notice is only sent for a failure classified as a real test failure.
+
+### Infrastructure failures: check before notifying; re-run only after recovery
+Before any `ci_fail_notify` (Rules 3 and 5), classify the PR's failing Azure run.
+This is mechanical, from the build's **public timeline**
+(`dev.azure.com/mssonic/<project>/_apis/build/builds/<id>/timeline`, `buildId`
+taken from the failing check's `detailsUrl`):
+
+- **INFRA:** *every* failed step's error matches a known infrastructure
+  signature (`INFRA_SIGNATURES` in `sweep.py`), for example "Microsoft is
+  blocking all new self-hosted Azure DevOps pools" / "Agent Pool Validation"
+  (the Dec 2026 outage), no agent found, agent lost communication, cancelled
+  operation, out of disk, DNS/TLS/5xx errors, or Elastictest testbed lock or
+  allocation failures. Add new signatures as they're seen.
+- **UNKNOWN:** the timeline can't be read (expired or inaccessible build).
+  Treated like INFRA: no author notice.
+- **TEST:** anything else, including any failure from a non-Azure check such as
+  CodeQL. Only this sends the CI-fail notice.
+
+For INFRA or UNKNOWN:
+1. **No comment to the author.** Record `ci_infra_hold` (detail = build id), once
+   per failing build.
+2. **Re-run once, only after the infrastructure has recovered.** "Recovered"
+   means the same pipeline's **3 most recent completed builds after the failed
+   one** (on any PR) all succeeded or failed for TEST reasons, with no infra
+   signature (`infra_recovered()`). Then post a single `/azp run`, logged as
+   `azp_run` with detail `infra-rerun:<build>`. This allowance is separate from
+   the Rule 2/3 once-per-episode re-run, and is once per failing build.
+3. If the re-run also fails on infrastructure, the cycle repeats for the new
+   build. If it fails on a real test failure, the normal Rule 3/5 notice applies.

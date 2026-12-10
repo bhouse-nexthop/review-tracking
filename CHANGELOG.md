@@ -217,3 +217,14 @@ Part of the review-tracking policy — see [POLICY.md](POLICY.md) for scope, def
   - **Pinning and ledger:** each review is pinned to the reviewed head SHA. New
     ledger type `review_comment` (not a hand-off). The Rule 8 approval-summary
     comment also carries the brb line.
+- **2026-12-10 (later)** — **CI failures are checked for infrastructure causes before
+  anyone is notified** (`policy/nudges.md`). Prompted by the Dec 2026 Azure outage:
+  "Microsoft is blocking all new self-hosted Azure DevOps pools" failed the
+  Agent Pool Validation step of every PR run, so authors were being told to fix
+  failures they didn't cause (3 of 7 notices in this sweep).
+  - **Classification:** each failing Azure build is classified from its public
+    timeline as INFRA, TEST or UNKNOWN (`classify_build`, `INFRA_SIGNATURES`).
+  - **INFRA and UNKNOWN:** no author notice. The sweep records `ci_infra_hold`.
+  - **Re-run after recovery:** a single `/azp run` (`infra-rerun:<build>`) once
+    the same pipeline's 3 most recent later builds are all healthy
+    (`infra_recovered`).

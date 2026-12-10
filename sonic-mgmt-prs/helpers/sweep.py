@@ -367,6 +367,82 @@ def has_write_access(login):
 
 CI_PIPELINE_PREFIX = "Azure.sonic-mgmt"   # the real PR-test pipeline
 
+# --- Infrastructure-failure detection (policy/nudges.md, "Infrastructure failures") ---
+# A failing Azure run is classified from its public build timeline: if EVERY failed
+# step's error matches a known infrastructure signature, the failure is not the
+# author's and must never produce a ci_fail_notify. We hold, and re-run once only
+# after the pipeline has demonstrably recovered on other PRs.
+AZ_ORG = "https://dev.azure.com/mssonic/be1b070f-be15-4154-aade-b1d3bfb17054"
+INFRA_SIGNATURES = re.compile(
+    r"blocking all new self-hosted Azure DevOps pools|Agent Pool Validation|No agent found in pool|"
+    r"lost communication with the server|agent .* did not respond|could not be assigned to an agent|"
+    r"The operation was canceled|exceeded the maximum execution time|No space left on device|"
+    r"Could not resolve host|TLS handshake timeout|Service Unavailable|HTTP 50[234]|"
+    r"Elastictest.*(lock|allocat|testbed).*(fail|timeout|unavailable)", re.I)
+INFRA_RECOVERY_BUILDS = 3      # this many consecutive healthy completed builds = recovered
+_tl_cache, _recovery_cache = {}, {}
+
+
+def _az_json(path):
+    import urllib.request
+    try:
+        with urllib.request.urlopen(f"{AZ_ORG}/_apis/{path}", timeout=30) as r:
+            return json.load(r)
+    except Exception:
+        return None
+
+
+def classify_build(bid):
+    """('INFRA'|'TEST'|'UNKNOWN', signature) for one Azure build, from its timeline."""
+    if bid in _tl_cache:
+        return _tl_cache[bid]
+    d = _az_json(f"build/builds/{bid}/timeline?api-version=7.0")
+    if not d:
+        res = ("UNKNOWN", "timeline unavailable")
+    else:
+        msgs = [i.get("message", "") for r in d.get("records", []) if r.get("result") == "failed"
+                for i in (r.get("issues") or [])]
+        infra = [m for m in msgs if INFRA_SIGNATURES.search(m)]
+        res = ("INFRA", infra[0][:120]) if msgs and len(infra) == len(msgs) else \
+              ("TEST", (msgs or [""])[0][:120])
+    _tl_cache[bid] = res
+    return res
+
+
+def ci_failure_kind(checks):
+    """(kind, build_id, signature) for the PR's failing Azure pipeline run. 'TEST' when the
+    failure is real (or not from the Azure pipeline at all, e.g. CodeQL)."""
+    bids = sorted({m.group(1) for c in checks or []
+                   if (c.get("conclusion") or c.get("state")) in ("FAILURE", "ERROR", "TIMED_OUT")
+                   for m in [re.search(r"buildId=(\d+)", c.get("detailsUrl") or c.get("targetUrl") or "")] if m})
+    if not bids:
+        return ("TEST", None, "no failing Azure build")
+    kinds = [(classify_build(b), b) for b in bids]
+    if any(k[0] == "TEST" for k, _ in kinds):
+        (k, sig), b = next(x for x in kinds if x[0][0] == "TEST")
+        return ("TEST", b, sig)
+    (k, sig), b = kinds[-1]
+    return (k, b, sig)       # INFRA or UNKNOWN
+
+
+def infra_recovered(bid):
+    """True once the pipeline that hit the infra failure has run healthily on other PRs
+    since: the most recent INFRA_RECOVERY_BUILDS completed builds of that definition
+    (finished after this build) all succeeded or failed for TEST reasons."""
+    b = _az_json(f"build/builds/{bid}?api-version=7.0") or {}
+    defn, since = (b.get("definition") or {}).get("id"), b.get("finishTime")
+    if not defn or not since:
+        return False
+    key = (defn, since[:13])
+    if key not in _recovery_cache:
+        lst = (_az_json(f"build/builds?definitions={defn}&statusFilter=completed&minTime={since}"
+                        f"&queryOrder=finishTimeDescending&$top=15&api-version=7.0") or {}).get("value", [])
+        recent = [x for x in lst if str(x.get("id")) != str(bid)][:INFRA_RECOVERY_BUILDS]
+        ok = len(recent) >= INFRA_RECOVERY_BUILDS and all(
+            x.get("result") == "succeeded" or classify_build(str(x["id"]))[0] == "TEST" for x in recent)
+        _recovery_cache[key] = ok
+    return _recovery_cache[key]
+
 
 def ci_freshness_ts(checks):
     """When the real test pipeline last completed. Bot/meta checks (EasyCLA,
@@ -525,9 +601,22 @@ def classify_and_plan(detail, ledger):
             already_notified = notify_ts and fail_ts <= notify_ts
             cmp_last = last or ""
             recent = days_since(last) <= STALE_DAYS          # failing run ran recently, on current code
+            kind, fbid, fsig = ci_failure_kind(d.get("statusCheckRollup"))
             if azp_ts and azp_ts > cmp_last:
                 # we re-ran after this failure; a newer run should be in flight -> wait
                 row["action"] = "none"; row["reason"] = "re-run triggered; awaiting new result"
+            elif kind != "TEST":
+                # Infrastructure failure (or unclassifiable): never the author's problem.
+                tag = f"infra-rerun:{fbid}"
+                if any(e["pr"] == pr and e["action"] == "azp_run" and (e.get("detail") or "").startswith(tag)
+                       for e in ledger):
+                    row["action"] = "none"; row["reason"] = f"infra re-run already triggered for build {fbid}"
+                elif fbid and infra_recovered(fbid):
+                    row["action"] = "azp_run"; row["detail_tag"] = tag
+                    row["reason"] = f"{kind} CI failure (build {fbid}: {fsig[:60]}) and pipeline has recovered -> re-run once"
+                else:
+                    row["action"] = "ci_infra_hold"; row["build"] = fbid
+                    row["reason"] = f"{kind} CI failure (build {fbid}: {fsig[:60]}) — holding until infra recovers; no author notice"
             elif recent:
                 # CI ran recently on the current code and failed -> re-running won't help;
                 # ask the author to fix. (Covers Rule 5 'failed after our /azp run' AND a
@@ -652,6 +741,14 @@ def execute(plan, apply):
         if act == "backport_route":
             backport_route(row, apply)
             continue
+        if act == "ci_infra_hold":
+            # ledger-only, once per failing build; never a comment to the author
+            if not any(e["pr"] == row["pr"] and e["action"] == "ci_infra_hold" and e.get("detail") == str(row.get("build"))
+                       for e in load_ledger()):
+                if apply:
+                    append_ledger({"pr": row["pr"], "action": "ci_infra_hold", "date": today(), "detail": str(row.get("build"))})
+                print(f"  {'DID ' if apply else 'WOULD'} ci_infra_hold  #{row['pr']}: {row['reason'][:90]}")
+            continue
         if act in (None, "none", "skip", "escalate", "deep_review"):
             continue  # deep_review is recorded separately after the review runs
         ci_tmpl = FAIL_TMPL if row.get("notify_kind") == "post_azp" else CI_FIX_TMPL
@@ -663,7 +760,8 @@ def execute(plan, apply):
             continue
         url = post_comment(row["pr"], body)
         if url:
-            append_ledger({"pr": row["pr"], "action": act, "date": today(), "detail": url})
+            detail = f"{row['detail_tag']} {url}" if row.get("detail_tag") else url
+            append_ledger({"pr": row["pr"], "action": act, "date": today(), "detail": detail})
             print(f"  DID  {act:14} #{row['pr']}: {url}")
 
 
