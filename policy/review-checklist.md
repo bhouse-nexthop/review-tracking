@@ -40,9 +40,13 @@ Part of the review-tracking policy — see [POLICY.md](../POLICY.md) for scope, 
     rest of `$ROOT` when the review ends. Don't trust an older local
     checkout such as `~/git/sonic-buildimage*`: a stale tree gives confidently
     wrong answers.
-  - **One fact, no clone:** for a single lookup,
+  - **One fact, no clone:** for a single lookup in a **submodule**,
     `gh api repos/sonic-net/sonic-buildimage/contents/src/<component>?ref=<branch> --jq .sha`
-    gives the pin; then read the file at that SHA from `sonic-net/<component>`.
+    gives the pin (the response has `type=submodule`); then read the file at that
+    SHA from `sonic-net/<component>`. **In-tree** components (`src/sonic-yang-models`,
+    `src/sonic-frr` around its `frr/` submodule, `src/sonic-py-common`, …) have no pin: read
+    them from sonic-buildimage itself at `?ref=<branch>`. For those paths the call
+    returns a directory listing (an array), not a SHA.
   - **Where things live:** CLI commands and their output → `src/sonic-utilities`
     (`show/`, `config/`, `scripts/`); CONFIG_DB tables and fields →
     `src/sonic-yang-models` (`yang-models/sonic-<feature>.yang`,

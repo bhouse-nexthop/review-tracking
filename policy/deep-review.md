@@ -108,11 +108,11 @@ touches, check sibling copies, and check product facts against buildimage.
 
 | Agent | Model | Lens | Reads |
 |---|---|---|---|
-| `intent` | opus | Description vs. effect (both directions); linked issues and Rule 6 disposition; scope creep; title/description/commit hygiene (Rules 7, 9) | [issues.md](issues.md), [pr-hygiene.md](pr-hygiene.md) |
-| `tests` | opus | The decisive-test lens: would it fail if the bug came back, does it assert the thing, topology/platform markers, determinism and sleeps, failure-path cleanup, skip-to-green, CI-coverage verdict (field 9b) | [review-checklist.md](review-checklist.md) § General sonic-mgmt review rules + § Red flags |
+| `intent` | opus | Affiliation-aware reviewing (defer on the author's own hardware); description vs. effect (both directions); linked issues and Rule 6 disposition; scope creep; title/description/commit hygiene (Rules 7, 9) | [issues.md](issues.md), [pr-hygiene.md](pr-hygiene.md) |
+| `tests` | opus | The hardware-evidence rule (field 9b → evidence request, vendor-own-hardware and verified-backport exceptions), plus the decisive-test lens: would it fail if the bug came back, does it assert the thing, topology/platform markers, determinism and sleeps, failure-path cleanup, skip-to-green, CI-coverage verdict (field 9b) | [review-checklist.md](review-checklist.md) § General sonic-mgmt review rules + § Red flags |
 | `product` | opus | Product-source legitimacy: every CLI/DB/syslog/default/hwsku fact the test relies on, checked in `sonic-net/sonic-buildimage` at the pinned submodule commit for the PR's branch; product-PR merge and bump ordering; backport-branch pins | [review-checklist.md](review-checklist.md) § Legitimacy against the product source |
 | `impact` | opus | Blast radius: the call-site sweep over `tests/common`, `conftest.py` and fixtures; sibling copies; multi-ASIC; Rule 10 consumers for `ansible/`; overlap with other open PRs | [review-checklist.md](review-checklist.md), [ansible-topology.md](ansible-topology.md) |
-| `threads` | sonnet | Existing reviews and inline threads: is each addressed in the current code, or still open? Unresolved maintainer asks | [deep-review.md](deep-review.md) § inline comments |
+| `threads` | sonnet | Existing reviews and inline threads: is each addressed in the current code, or still open? Unresolved maintainer asks; participants who haven't approved (Rule 8 precondition 6) | the "Read the INLINE review comments" item above |
 
 Targeted **research agents** can also be spawned outside a full review, for one
 question that needs a lot of reading: "is issue #N still live?" (the xfail red
@@ -131,14 +131,17 @@ paths?" (finding a cross-company reviewer, Rule 8), "does `show <cmd>` at the
    the shared constraints below, then the brief, then the lens's reference
    sections, then the lens-specific ask last. A PR number or lens name in the
    opening line breaks caching for every agent.
-3. **Isolated trees.** Each agent works in its own worktree of a sonic-mgmt
-   clone under a **session-scoped** root
-   (`~/.cache/review-tracking/<session-id>/<pr>/wt-<lens>`), and the `product`
+3. **Isolated trees.** `$ROOT` is **per PR, per session**:
+   `~/.cache/review-tracking/<session-id>/<pr>`, where `<session-id>` is the last
+   path component of the session's scratchpad parent. Each agent works in its own
+   worktree of a sonic-mgmt clone at `$ROOT/wt-<lens>`, and the `product`
    agent reads the shared buildimage clone **in place, read-only** (`ng git clone
    sonic-net/sonic-buildimage $ROOT/bi --ref <base-branch> --submodules`, made
    once per review by the orchestrator; worktrees would lack the submodules, see
-   [review-checklist.md](review-checklist.md)). No agent checks out or modifies it. Every agent first checks
-   `git rev-parse HEAD` == the PR head. Never `rm -rf` outside your own session
+   [review-checklist.md](review-checklist.md)). No agent checks out or modifies it. Every agent first checks its sonic-mgmt
+   worktree's `git rev-parse HEAD` == the PR head; the `product` agent checks
+   instead that `$ROOT/bi` is at the expected base-branch commit recorded in the
+   brief. Never `rm -rf` outside your own session
    root: concurrent sessions share `~/.cache`.
 
 ### Shared constraints (first lines of every agent prompt)
@@ -177,8 +180,9 @@ paths?" (finding a cross-company reviewer, Rule 8), "does `show <cmd>` at the
 
 ### Concurrency across the queue
 
-Up to two or three PRs are reviewed in parallel, each with its own fan-out.
-Stay within the session's agent-count guideline (typically ≤ 10 agents at once).
+PRs are reviewed in parallel, each with its own fan-out, within the session's
+agent-count guideline (typically ≤ 10 agents at once). That's two Full reviews
+(5 agents each), or e.g. one Full and two Focused (5 + 2 + 2). Count agents, not PRs.
 If a sweep's eligible set would exceed it, queue the PRs instead of widening the
 fan-out, and say so in the report to the human.
 

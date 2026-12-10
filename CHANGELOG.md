@@ -148,3 +148,26 @@ Part of the review-tracking policy — see [POLICY.md](POLICY.md) for scope, def
   assigns its members, removes `triage-Nexthop`, and records `backport_route` once.
   It posts no comment and touches no branch labels. If the branch has no visible
   team, it escalates to the human. The PR then leaves our queue.
+- **2026-12-10 (later)** — **Fixes from the adversarial policy review.**
+  - **Rule 8:** "approve ⇒ merge" now lists every hard gate. A blocked approval
+    is **merge-pending**: it stays in `review-findings.md` and is retried each
+    sweep. Gates are never bypassed to avoid approve-and-leave.
+  - **New ledger type `participant_ask`:** a hand-off, once per participant per
+    head SHA.
+  - **Rule 11:**
+    - The generic platform-API `chassis` class and supervisord are excluded
+      (`CHASSIS_EXCLUDE_RE`).
+    - A human-only `--not-chassis "<reason>"` override is logged as
+      `chassis_override`.
+    - A `chassis_handoff` entry keeps approved chassis PRs out of the findings
+      doc for good.
+    - Rule 11 takes precedence over `triage-Nexthop`.
+    - Removed "macsec on chassis".
+  - **Deep review:**
+    - `$ROOT` is defined (per PR, per session).
+    - The `product` agent checks the buildimage commit rather than the PR head.
+    - The agent budget is counted per agent.
+    - Hardware evidence and affiliation-aware reviewing are assigned to lenses.
+    - Fixed a dangling section reference.
+  - **Checklist:** only submodule paths return a pin SHA. In-tree components
+    (`sonic-yang-models`, `sonic-frr`) are read from buildimage at the branch.

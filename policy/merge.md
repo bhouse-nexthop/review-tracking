@@ -16,14 +16,18 @@ single most important boundary in this policy — do not cross it.
 
 **Approve ⇒ merge — they are one step.** This governs what happens *once a human has
 told us to approve* a PR: we don't merely file the APPROVE review and walk away — we
-approve **and** merge it as one action (preconditions permitting). Never
-approve-and-leave; a human-directed approval we didn't merge is a bug. The merge is
-still blocked by the cross-company COI gate: a **NextHop-authored PR with no approval
-from a different company** must not be merged (nor approved-to-completion) — it stays
-**Blocked (COI)** until a non-NextHop reviewer approves. A NextHop PR that **does**
-have a cross-company approval merges like any other. (Everything else — CI not running
-the test, etc. — is weighed by the human when they decide to approve; once they
-instruct it, it merges.)
+approve **and** merge it as one action, **provided every precondition below
+(1–8) holds**. Those are hard gates: COI (4), every other participant approved (6),
+not a chassis PR (7), Ansible evidence (8), plus green CI, mergeable and not draft.
+If any gate blocks, the PR is **merge-pending**. It stays in `review-findings.md`
+with its blockers listed, and the sweep retries the merge every cycle until the
+gates clear. Merge-pending is the correct state, not a bug: **never weaken, bypass
+or "satisfy by judgment" a gate to avoid leaving an approval unmerged.** That
+means never passing `--topology-validated` without the evidence recorded, and never
+deciding a participant's comment "looks addressed". Chassis PRs are the exception:
+there, approval is the whole job and the merge is the chassis team's (Rule 11).
+(Softer concerns, like CI not running the test, are weighed by the human when they
+decide to approve. Once they instruct it and the gates hold, it merges.)
 
 So: **the human decides to approve; the agent then executes approval + merge together**,
 applying the rules below. (The mechanical hygiene actions — `conflict_ping`, `azp_run`,
@@ -51,6 +55,9 @@ only nudge authors and surface state, they never render a positive verdict.)
      not signed off; a later APPROVE from someone else does not cover them. Until
      each one approves, the PR is **Blocked (awaiting <login>)**: ask them
      directly whether their concerns are resolved and whether they'll approve.
+     Record the ask as `participant_ask` (detail = logins + head SHA). Ask **once
+     per participant per head SHA**; a new push may justify one new ask. It's a
+     hand-off: the PR returns to us when they respond.
      We never merge over another participant's silence, and never because their
      comment "looks addressed" to us.
   7. **Not a chassis PR** (Rule 11) — those are never merged by us.

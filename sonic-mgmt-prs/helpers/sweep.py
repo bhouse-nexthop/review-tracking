@@ -41,6 +41,9 @@ TOPO_FILE_RE = re.compile(r'^ansible/')
 # Rule 11 — chassis-team-owned PRs (heuristic; confirm by reading the PR).
 CHASSIS_RE = re.compile(r'chassis|supervisor(?!d|ctl)|line[-_ ]?card|(^|[^a-z0-9])voq([^a-z0-9]|$)|'
                         r'topo_t2|(^|[^a-z0-9])t2([^a-z0-9]|$)', re.I)
+# Known generic hits that aren't chassis work: the platform-API `chassis` class every
+# fixed switch implements, and supervisord (process manager) config.
+CHASSIS_EXCLUDE_RE = re.compile(r'platform_api/|platform_tests/api/|supervisor(d|ctl)|update_supervisor', re.I)
 ESCALATE_DAYS = 14
 
 PING_TMPL = ("Hi @{author}, this PR currently has merge conflicts with the target "
@@ -719,7 +722,8 @@ def is_chassis_pr(d, files):
            if "chassis" in l.get("name", "").lower()]
     if CHASSIS_RE.search(d.get("title") or ""):
         why.append("title")
-    why += [f"file {f}" for f in files if CHASSIS_RE.search(f)]
+    why += [f"file {f}" for f in files
+            if CHASSIS_RE.search(f) and not CHASSIS_EXCLUDE_RE.search(f)]
     return why
 
 
@@ -745,7 +749,7 @@ def unapproved_participants(pr, d):
                   and not is_bot(w) and latest.get(w) != "APPROVED")
 
 
-def merge_pr(pr, apply, topology_validated=False):
+def merge_pr(pr, apply, topology_validated=False, not_chassis=None):
     """Squash-merge (or rebase for large auditable PRs) after verifying preconditions."""
     d = gh_json(["pr", "view", str(pr), "--repo", REPO, "--json",
                  "title,author,mergeable,reviewDecision,isDraft,statusCheckRollup,"
@@ -783,10 +787,18 @@ def merge_pr(pr, apply, topology_validated=False):
                         f"approval (COI) — run: sweep.py --suggest-reviewers {pr}")
     files = pr_files(pr, d.get("changedFiles"))
     # Rule 11 — chassis PRs: review only, never merge (chassis team's call).
-    chassis = is_chassis_pr(d, files)
+    if not_chassis and apply:
+        append_ledger({"pr": pr, "action": "chassis_override", "date": today(),
+                       "detail": not_chassis})
+    overridden = not_chassis or any(e["pr"] == pr and e["action"] == "chassis_override"
+                                    for e in ledger)
+    chassis = [] if overridden else is_chassis_pr(d, files)
     if chassis:
         print(f"#{pr}: NOT merging — chassis-team PR (Rule 11: review, never merge): "
-              f"{', '.join(chassis[:5])}")
+              f"{', '.join(chassis[:5])}  (human can clear with --not-chassis '<reason>')")
+        if apply and we_approved(d) and not any_action(ledger, pr, "chassis_handoff"):
+            append_ledger({"pr": pr, "action": "chassis_handoff", "date": today(),
+                           "detail": "approved; merge left to the chassis team"})
         return
     # Rule 8 precondition 6 — every other human participant must have approved.
     pending = unapproved_participants(pr, d)
@@ -1170,7 +1182,8 @@ def close_issues_for_merged_pr(pr, apply):
 
 TICKLER_DAYS = 14
 HANDOFF = {"conflict_ping", "azp_run", "ci_fail_notify", "changes_requested",
-           "evidence_request", "opinion_request", "escalate", "tickler"}
+           "evidence_request", "opinion_request", "escalate", "tickler",
+           "participant_ask"}
 # Only *subjective asks the author must act on* are tickled. conflict_ping and
 # ci_fail_notify are deliberately EXCLUDED: they carry per-episode idempotency
 # (Rule 1 "never auto-re-ping" a conflict — escalate to the human instead; Rule 5
@@ -1291,7 +1304,9 @@ def needs_our_action(d, ledger):
     review OR the author/reviewer has responded since our hand-off."""
     pr = d["number"]
     if we_approved(d):
-        return False
+        # Approved but still open = merge-pending (Rule 8): stays visible with its
+        # blockers until the gates clear, except chassis PRs handed to their team.
+        return not any_action(ledger, pr, "chassis_handoff")
     if not any(e["pr"] == pr and e["action"] == "deep_review" for e in ledger):
         return False                                    # not yet reviewed -> not in findings
     last = latest_action(pr, ledger)
@@ -1345,6 +1360,8 @@ def main():
                     help="after MERGE: close the manual-close issue candidates for PR + log issue_close")
     ap.add_argument("--merge", type=int, metavar="PR",
                     help="squash-merge (rebase if large+auditable) PR after checking preconditions (Rule 8)")
+    ap.add_argument("--not-chassis", metavar="REASON",
+                    help="with --merge: HUMAN-ONLY override of a false-positive chassis flag (Rule 11); logged")
     ap.add_argument("--topology-validated", action="store_true",
                     help="with --merge: Rule 10 deploy+sanity evidence for a topology PR is recorded")
     ap.add_argument("--commits", action="store_true",
@@ -1395,7 +1412,8 @@ def main():
         return
 
     if args.merge:
-        merge_pr(args.merge, args.apply, topology_validated=args.topology_validated)
+        merge_pr(args.merge, args.apply, topology_validated=args.topology_validated,
+                 not_chassis=args.not_chassis)
         return
     if args.suggest_reviewers:
         suggest_reviewers(args.suggest_reviewers)

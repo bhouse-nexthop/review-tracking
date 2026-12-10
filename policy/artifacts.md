@@ -35,8 +35,11 @@ Part of the review-tracking policy — see [POLICY.md](../POLICY.md) for scope, 
 Regeneration includes a PR **iff** it currently needs our action — i.e. it has a
 `deep_review` (or is review-eligible) and its latest ledger action is **not** one of
 the "handed-off" types (`approve`*/`merge`, `changes_requested`, `evidence_request`,
-`opinion_request`, `conflict_ping`, `azp_run`, `ci_fail_notify`, `escalate`), and we
-have not approved it. When the author responds, it re-enters on the next
+`opinion_request`, `conflict_ping`, `azp_run`, `ci_fail_notify`, `escalate`,
+`participant_ask`). **Exception, merge-pending:** a PR we approved that is still open
+stays listed with its blocking gates (Rule 8) until it merges. The one exclusion is
+a chassis PR with `chassis_handoff` (Rule 11), which never comes back. Backport PRs
+routed under Rule 12 never appear. When the author responds, it re-enters on the next
 regeneration. (*approval is detected from our GitHub review, not a ledger row.)
 
 **"Responded" means a genuine human response — not an `updatedAt` bump.** A PR
