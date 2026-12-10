@@ -652,3 +652,242 @@
 {"pr": 28837, "action": "azp_run", "date": "2026-12-10", "detail": "https://github.com/sonic-net/sonic-mgmt/pull/28837#issuecomment-7589167087", "ts": "2026-12-10T14:25:26Z"}
 {"pr": 28858, "action": "azp_run", "date": "2026-12-10", "detail": "https://github.com/sonic-net/sonic-mgmt/pull/28858#issuecomment-7589171456", "ts": "2026-12-10T14:25:35Z"}
 {"pr": 28860, "action": "azp_run", "date": "2026-12-10", "detail": "https://github.com/sonic-net/sonic-mgmt/pull/28860#issuecomment-7589175565", "ts": "2026-12-10T14:25:44Z"}
+{"pr": 29034, "action": "deep_review", "date": "2026-12-10", "sha": "2f858b7f5c5f34287c2b4d491bd0dacd7c08ce80", "detail": "/home/bhouse/.cache/review-tracking/975226037316/29034/synthesis.md", "ts": "2026-12-10T14:29:48Z"}
+{"pr": 29034, "action": "review_comment", "date": "2026-12-10", "sha": "2f858b7f5c5f34287c2b4d491bd0dacd7c08ce80", "detail": "https://github.com/sonic-net/sonic-mgmt/pull/29034#pullrequestreview-6281786984", "ts": "2026-12-10T14:29:48Z"}
+{"pr": 28988, "action": "deep_review", "date": "2026-12-10", "sha": "011dcd4c411d6f038c2ecf38d3bb8a773f8335ab", "detail": "/home/bhouse/.cache/review-tracking/975226037316/28988/synthesis.md", "ts": "2026-12-10T14:29:59Z"}
+{"pr": 28988, "action": "changes_requested", "date": "2026-12-10", "sha": "011dcd4c411d6f038c2ecf38d3bb8a773f8335ab", "detail": "https://github.com/sonic-net/sonic-mgmt/pull/28988#pullrequestreview-6281790179", "ts": "2026-12-10T14:29:59Z"}
+{"pr": 28936, "action": "deep_review", "date": "2026-12-10", "sha": "1f23c3c8906dbe109074ba7e104e19e6c57d5287", "detail": "/home/bhouse/.cache/review-tracking/975226037316/28936/synthesis.md", "ts": "2026-12-10T14:30:10Z"}
+{"pr": 28936, "action": "changes_requested", "date": "2026-12-10", "sha": "1f23c3c8906dbe109074ba7e104e19e6c57d5287", "detail": "https://github.com/sonic-net/sonic-mgmt/pull/28936#pullrequestreview-6281793386", "ts": "2026-12-10T14:30:10Z"}
+{"pr": 28994, "action": "deep_review", "date": "2026-12-10", "sha": "ba3a2a0e8ca536449352e71ea176db036a4ddbdf", "detail": "/home/bhouse/.cache/review-tracking/975226037316/28994/synthesis.md", "ts": "2026-12-10T14:30:31Z"}
+{"pr": 28994, "action": "changes_requested", "date": "2026-12-10", "sha": "ba3a2a0e8ca536449352e71ea176db036a4ddbdf", "detail": "https://github.com/sonic-net/sonic-mgmt/pull/28994#pullrequestreview-6281799534", "ts": "2026-12-10T14:30:31Z"}
+{"pr": 29035, "action": "deep_review", "date": "2026-12-10", "sha": "f0799da07114874f8643aa6c04435029ae78835c", "detail": "/home/bhouse/.cache/review-tracking/975226037316/29035/synthesis.md", "ts": "2026-12-10T14:35:07Z"}
+{"pr": 29035, "action": "changes_requested", "date": "2026-12-10", "sha": "f0799da07114874f8643aa6c04435029ae78835c", "detail": "https://github.com/sonic-net/sonic-mgmt/pull/29035#pullrequestreview-6281884481", "ts": "2026-12-10T14:35:07Z"}
+{"pr": 29111, "action": "deep_review", "date": "2026-12-10", "sha": "e869d222cf45108586736d7bb1961b69ae2be640", "detail": "/home/bhouse/.cache/review-tracking/975226037316/29111/synthesis.md", "ts": "2026-12-10T14:37:48Z"}
+{"pr": 29111, "action": "changes_requested", "date": "2026-12-10", "sha": "e869d222cf45108586736d7bb1961b69ae2be640", "detail": "https://github.com/sonic-net/sonic-mgmt/pull/29111#pullrequestreview-6281938479", "ts": "2026-12-10T14:37:48Z"}
+{"pr": 29142, "action": "deep_review", "date": "2026-12-10", "sha": "3a258fa81497af0a10aa7233a8c1f333249f6b5c", "detail": "/home/bhouse/.cache/review-tracking/975226037316/29142/synthesis.md", "ts": "2026-12-10T14:39:05Z"}
+{"pr": 29142, "action": "changes_requested", "date": "2026-12-10", "sha": "3a258fa81497af0a10aa7233a8c1f333249f6b5c", "detail": "https://github.com/sonic-net/sonic-mgmt/pull/29142#pullrequestreview-6281962872", "ts": "2026-12-10T14:39:05Z"}
+{"pr": 29082, "action": "deep_review", "date": "2026-12-10", "sha": "355d4e3a891ed7733135c561e576ccca61414907", "detail": "/home/bhouse/.cache/review-tracking/975226037316/29082/synthesis.md", "ts": "2026-12-10T14:40:21Z"}
+{"pr": 29082, "action": "changes_requested", "date": "2026-12-10", "sha": "355d4e3a891ed7733135c561e576ccca61414907", "detail": "https://github.com/sonic-net/sonic-mgmt/pull/29082#pullrequestreview-6281988515", "ts": "2026-12-10T14:40:21Z"}
+{"pr": 29143, "action": "deep_review", "date": "2026-12-10", "sha": "72926417e5de0c7df0dd1aeccdaabbeacd517cba", "detail": "/home/bhouse/.cache/review-tracking/975226037316/29143/synthesis.md", "ts": "2026-12-10T14:41:13Z"}
+{"pr": 29143, "action": "changes_requested", "date": "2026-12-10", "sha": "72926417e5de0c7df0dd1aeccdaabbeacd517cba", "detail": "https://github.com/sonic-net/sonic-mgmt/pull/29143#pullrequestreview-6282006647", "ts": "2026-12-10T14:41:13Z"}
+{"pr": 29144, "action": "deep_review", "date": "2026-12-10", "sha": "d6ecb147673ae4c1dd2c5310203a5ffed64448dd", "detail": "/home/bhouse/.cache/review-tracking/975226037316/29144/synthesis.md", "ts": "2026-12-10T14:42:55Z"}
+{"pr": 29144, "action": "changes_requested", "date": "2026-12-10", "sha": "d6ecb147673ae4c1dd2c5310203a5ffed64448dd", "detail": "https://github.com/sonic-net/sonic-mgmt/pull/29144#pullrequestreview-6282040317", "ts": "2026-12-10T14:42:55Z"}
+{"pr": 29146, "action": "deep_review", "date": "2026-12-10", "sha": "1fc3717971de48df685ddd304648f307b14b5872", "detail": "/home/bhouse/.cache/review-tracking/975226037316/29146/synthesis.md", "ts": "2026-12-10T14:43:06Z"}
+{"pr": 29146, "action": "changes_requested", "date": "2026-12-10", "sha": "1fc3717971de48df685ddd304648f307b14b5872", "detail": "https://github.com/sonic-net/sonic-mgmt/pull/29146#pullrequestreview-6282044324", "ts": "2026-12-10T14:43:06Z"}
+{"pr": 29147, "action": "deep_review", "date": "2026-12-10", "sha": "6aa723df93a7392034c73a2c020588c5fc2d2785", "detail": "/home/bhouse/.cache/review-tracking/975226037316/29147/synthesis.md", "ts": "2026-12-10T14:43:50Z"}
+{"pr": 29147, "action": "changes_requested", "date": "2026-12-10", "sha": "6aa723df93a7392034c73a2c020588c5fc2d2785", "detail": "https://github.com/sonic-net/sonic-mgmt/pull/29147#pullrequestreview-6282059130", "ts": "2026-12-10T14:43:50Z"}
+{"pr": 20077, "action": "ci_infra_hold", "date": "2026-12-10", "detail": "926527", "ts": "2026-12-10T14:46:03Z"}
+{"pr": 20818, "action": "ci_fail_notify", "date": "2026-12-10", "detail": "https://github.com/sonic-net/sonic-mgmt/pull/20818#issuecomment-7589833424", "ts": "2026-12-10T14:46:04Z"}
+{"pr": 29299, "action": "deep_review", "date": "2026-12-10", "sha": "18a2b1b6e87bfe88b515b633ead9f5a479dbf508", "detail": "/home/bhouse/.cache/review-tracking/975226037316/29299/synthesis.md", "ts": "2026-12-10T14:46:09Z"}
+{"pr": 29299, "action": "changes_requested", "date": "2026-12-10", "sha": "18a2b1b6e87bfe88b515b633ead9f5a479dbf508", "detail": "https://github.com/sonic-net/sonic-mgmt/pull/29299#pullrequestreview-6282101363", "ts": "2026-12-10T14:46:09Z"}
+{"pr": 22404, "action": "ci_fail_notify", "date": "2026-12-10", "detail": "https://github.com/sonic-net/sonic-mgmt/pull/22404#issuecomment-7589837784", "ts": "2026-12-10T14:46:13Z"}
+{"pr": 22626, "action": "ci_infra_hold", "date": "2026-12-10", "detail": "1052965", "ts": "2026-12-10T14:46:13Z"}
+{"pr": 22638, "action": "ci_fail_notify", "date": "2026-12-10", "detail": "https://github.com/sonic-net/sonic-mgmt/pull/22638#issuecomment-7589842069", "ts": "2026-12-10T14:46:22Z"}
+{"pr": 22791, "action": "ci_fail_notify", "date": "2026-12-10", "detail": "https://github.com/sonic-net/sonic-mgmt/pull/22791#issuecomment-7589846427", "ts": "2026-12-10T14:46:31Z"}
+{"pr": 22792, "action": "ci_fail_notify", "date": "2026-12-10", "detail": "https://github.com/sonic-net/sonic-mgmt/pull/22792#issuecomment-7589850675", "ts": "2026-12-10T14:46:40Z"}
+{"pr": 22880, "action": "ci_fail_notify", "date": "2026-12-10", "detail": "https://github.com/sonic-net/sonic-mgmt/pull/22880#issuecomment-7589854866", "ts": "2026-12-10T14:46:49Z"}
+{"pr": 22941, "action": "ci_fail_notify", "date": "2026-12-10", "detail": "https://github.com/sonic-net/sonic-mgmt/pull/22941#issuecomment-7589859224", "ts": "2026-12-10T14:46:57Z"}
+{"pr": 23296, "action": "ci_infra_hold", "date": "2026-12-10", "detail": "1076180", "ts": "2026-12-10T14:46:57Z"}
+{"pr": 23489, "action": "ci_infra_hold", "date": "2026-12-10", "detail": "1076184", "ts": "2026-12-10T14:46:57Z"}
+{"pr": 23494, "action": "ci_fail_notify", "date": "2026-12-10", "detail": "https://github.com/sonic-net/sonic-mgmt/pull/23494#issuecomment-7589863535", "ts": "2026-12-10T14:47:06Z"}
+{"pr": 23567, "action": "ci_infra_hold", "date": "2026-12-10", "detail": "1288814", "ts": "2026-12-10T14:47:06Z"}
+{"pr": 23911, "action": "ci_fail_notify", "date": "2026-12-10", "detail": "https://github.com/sonic-net/sonic-mgmt/pull/23911#issuecomment-7589867715", "ts": "2026-12-10T14:47:15Z"}
+{"pr": 23946, "action": "ci_infra_hold", "date": "2026-12-10", "detail": "1089571", "ts": "2026-12-10T14:47:15Z"}
+{"pr": 24007, "action": "ci_fail_notify", "date": "2026-12-10", "detail": "https://github.com/sonic-net/sonic-mgmt/pull/24007#issuecomment-7589871983", "ts": "2026-12-10T14:47:24Z"}
+{"pr": 24089, "action": "ci_fail_notify", "date": "2026-12-10", "detail": "https://github.com/sonic-net/sonic-mgmt/pull/24089#issuecomment-7589876295", "ts": "2026-12-10T14:47:32Z"}
+{"pr": 24404, "action": "ci_infra_hold", "date": "2026-12-10", "detail": "1109873", "ts": "2026-12-10T14:47:32Z"}
+{"pr": 24507, "action": "ci_infra_hold", "date": "2026-12-10", "detail": "1135088", "ts": "2026-12-10T14:47:32Z"}
+{"pr": 24537, "action": "ci_fail_notify", "date": "2026-12-10", "detail": "https://github.com/sonic-net/sonic-mgmt/pull/24537#issuecomment-7589880609", "ts": "2026-12-10T14:47:41Z"}
+{"pr": 24651, "action": "ci_infra_hold", "date": "2026-12-10", "detail": "1116572", "ts": "2026-12-10T14:47:41Z"}
+{"pr": 25227, "action": "ci_fail_notify", "date": "2026-12-10", "detail": "https://github.com/sonic-net/sonic-mgmt/pull/25227#issuecomment-7589884866", "ts": "2026-12-10T14:47:50Z"}
+{"pr": 25307, "action": "ci_fail_notify", "date": "2026-12-10", "detail": "https://github.com/sonic-net/sonic-mgmt/pull/25307#issuecomment-7589889234", "ts": "2026-12-10T14:47:59Z"}
+{"pr": 25336, "action": "ci_fail_notify", "date": "2026-12-10", "detail": "https://github.com/sonic-net/sonic-mgmt/pull/25336#issuecomment-7589893610", "ts": "2026-12-10T14:48:08Z"}
+{"pr": 25338, "action": "ci_infra_hold", "date": "2026-12-10", "detail": "1282443", "ts": "2026-12-10T14:48:08Z"}
+{"pr": 25755, "action": "ci_fail_notify", "date": "2026-12-10", "detail": "https://github.com/sonic-net/sonic-mgmt/pull/25755#issuecomment-7589897787", "ts": "2026-12-10T14:48:17Z"}
+{"pr": 25998, "action": "ci_fail_notify", "date": "2026-12-10", "detail": "https://github.com/sonic-net/sonic-mgmt/pull/25998#issuecomment-7589901996", "ts": "2026-12-10T14:48:25Z"}
+{"pr": 26069, "action": "ci_fail_notify", "date": "2026-12-10", "detail": "https://github.com/sonic-net/sonic-mgmt/pull/26069#issuecomment-7589906287", "ts": "2026-12-10T14:48:34Z"}
+{"pr": 29391, "action": "deep_review", "date": "2026-12-10", "sha": "df5801f8251beaf675534af49f3ab82851a7dacf", "detail": "/home/bhouse/.cache/review-tracking/975226037316/29391/synthesis.md", "ts": "2026-12-10T14:48:41Z"}
+{"pr": 29391, "action": "changes_requested", "date": "2026-12-10", "sha": "df5801f8251beaf675534af49f3ab82851a7dacf", "detail": "https://github.com/sonic-net/sonic-mgmt/pull/29391#pullrequestreview-6282147140", "ts": "2026-12-10T14:48:41Z"}
+{"pr": 26075, "action": "ci_fail_notify", "date": "2026-12-10", "detail": "https://github.com/sonic-net/sonic-mgmt/pull/26075#issuecomment-7589910660", "ts": "2026-12-10T14:48:43Z"}
+{"pr": 26274, "action": "ci_fail_notify", "date": "2026-12-10", "detail": "https://github.com/sonic-net/sonic-mgmt/pull/26274#issuecomment-7589914657", "ts": "2026-12-10T14:48:52Z"}
+{"pr": 26389, "action": "ci_fail_notify", "date": "2026-12-10", "detail": "https://github.com/sonic-net/sonic-mgmt/pull/26389#issuecomment-7589919213", "ts": "2026-12-10T14:49:01Z"}
+{"pr": 26530, "action": "azp_run", "date": "2026-12-10", "detail": "infra-rerun:1302013 https://github.com/sonic-net/sonic-mgmt/pull/26530#issuecomment-7589923717", "ts": "2026-12-10T14:49:17Z"}
+{"pr": 26615, "action": "ci_fail_notify", "date": "2026-12-10", "detail": "https://github.com/sonic-net/sonic-mgmt/pull/26615#issuecomment-7589931634", "ts": "2026-12-10T14:49:26Z"}
+{"pr": 29193, "action": "deep_review", "date": "2026-12-10", "sha": "5f1264cd697bb635cb677e9e11df1183f0340da2", "detail": "/home/bhouse/.cache/review-tracking/975226037316/29193/synthesis.md", "ts": "2026-12-10T14:49:34Z"}
+{"pr": 29193, "action": "changes_requested", "date": "2026-12-10", "sha": "5f1264cd697bb635cb677e9e11df1183f0340da2", "detail": "https://github.com/sonic-net/sonic-mgmt/pull/29193#pullrequestreview-6282163874", "ts": "2026-12-10T14:49:34Z"}
+{"pr": 26668, "action": "ci_fail_notify", "date": "2026-12-10", "detail": "https://github.com/sonic-net/sonic-mgmt/pull/26668#issuecomment-7589935941", "ts": "2026-12-10T14:49:34Z"}
+{"pr": 26752, "action": "ci_fail_notify", "date": "2026-12-10", "detail": "https://github.com/sonic-net/sonic-mgmt/pull/26752#issuecomment-7589940331", "ts": "2026-12-10T14:49:43Z"}
+{"pr": 26754, "action": "ci_fail_notify", "date": "2026-12-10", "detail": "https://github.com/sonic-net/sonic-mgmt/pull/26754#issuecomment-7589944699", "ts": "2026-12-10T14:49:52Z"}
+{"pr": 26862, "action": "ci_fail_notify", "date": "2026-12-10", "detail": "https://github.com/sonic-net/sonic-mgmt/pull/26862#issuecomment-7589948845", "ts": "2026-12-10T14:50:01Z"}
+{"pr": 29347, "action": "deep_review", "date": "2026-12-10", "sha": "50932094ed99fa9a0a2c6e2b82fabae29b86fc4e", "detail": "/home/bhouse/.cache/review-tracking/975226037316/29347/synthesis.md", "ts": "2026-12-10T14:50:01Z"}
+{"pr": 29347, "action": "review_comment", "date": "2026-12-10", "sha": "50932094ed99fa9a0a2c6e2b82fabae29b86fc4e", "detail": "https://github.com/sonic-net/sonic-mgmt/pull/29347#pullrequestreview-6282172097", "ts": "2026-12-10T14:50:01Z"}
+{"pr": 27043, "action": "ci_fail_notify", "date": "2026-12-10", "detail": "https://github.com/sonic-net/sonic-mgmt/pull/27043#issuecomment-7589953146", "ts": "2026-12-10T14:50:09Z"}
+{"pr": 27089, "action": "ci_fail_notify", "date": "2026-12-10", "detail": "https://github.com/sonic-net/sonic-mgmt/pull/27089#issuecomment-7589957353", "ts": "2026-12-10T14:50:18Z"}
+{"pr": 27118, "action": "ci_fail_notify", "date": "2026-12-10", "detail": "https://github.com/sonic-net/sonic-mgmt/pull/27118#issuecomment-7589961854", "ts": "2026-12-10T14:50:27Z"}
+{"pr": 27155, "action": "ci_infra_hold", "date": "2026-12-10", "detail": "1222948", "ts": "2026-12-10T14:50:27Z"}
+{"pr": 27167, "action": "ci_infra_hold", "date": "2026-12-10", "detail": "1197339", "ts": "2026-12-10T14:50:27Z"}
+{"pr": 27186, "action": "ci_infra_hold", "date": "2026-12-10", "detail": "1197922", "ts": "2026-12-10T14:50:27Z"}
+{"pr": 27245, "action": "ci_fail_notify", "date": "2026-12-10", "detail": "https://github.com/sonic-net/sonic-mgmt/pull/27245#issuecomment-7589966163", "ts": "2026-12-10T14:50:36Z"}
+{"pr": 27255, "action": "ci_infra_hold", "date": "2026-12-10", "detail": "1222956", "ts": "2026-12-10T14:50:36Z"}
+{"pr": 27748, "action": "ci_fail_notify", "date": "2026-12-10", "detail": "https://github.com/sonic-net/sonic-mgmt/pull/27748#issuecomment-7589970550", "ts": "2026-12-10T14:50:45Z"}
+{"pr": 27779, "action": "ci_fail_notify", "date": "2026-12-10", "detail": "https://github.com/sonic-net/sonic-mgmt/pull/27779#issuecomment-7589975021", "ts": "2026-12-10T14:50:54Z"}
+{"pr": 27823, "action": "ci_fail_notify", "date": "2026-12-10", "detail": "https://github.com/sonic-net/sonic-mgmt/pull/27823#issuecomment-7589979582", "ts": "2026-12-10T14:51:02Z"}
+{"pr": 27858, "action": "ci_infra_hold", "date": "2026-12-10", "detail": "1288727", "ts": "2026-12-10T14:51:02Z"}
+{"pr": 27859, "action": "ci_fail_notify", "date": "2026-12-10", "detail": "https://github.com/sonic-net/sonic-mgmt/pull/27859#issuecomment-7589984128", "ts": "2026-12-10T14:51:11Z"}
+{"pr": 27980, "action": "ci_fail_notify", "date": "2026-12-10", "detail": "https://github.com/sonic-net/sonic-mgmt/pull/27980#issuecomment-7589988600", "ts": "2026-12-10T14:51:20Z"}
+{"pr": 27982, "action": "ci_infra_hold", "date": "2026-12-10", "detail": "1222827", "ts": "2026-12-10T14:51:20Z"}
+{"pr": 27992, "action": "azp_run", "date": "2026-12-10", "detail": "infra-rerun:1301950 https://github.com/sonic-net/sonic-mgmt/pull/27992#issuecomment-7589993086", "ts": "2026-12-10T14:51:29Z"}
+{"pr": 28203, "action": "ci_infra_hold", "date": "2026-12-10", "detail": "1229268", "ts": "2026-12-10T14:51:29Z"}
+{"pr": 28227, "action": "ci_fail_notify", "date": "2026-12-10", "detail": "https://github.com/sonic-net/sonic-mgmt/pull/28227#issuecomment-7589997483", "ts": "2026-12-10T14:51:38Z"}
+{"pr": 28240, "action": "ci_fail_notify", "date": "2026-12-10", "detail": "https://github.com/sonic-net/sonic-mgmt/pull/28240#issuecomment-7590001969", "ts": "2026-12-10T14:51:47Z"}
+{"pr": 28328, "action": "ci_fail_notify", "date": "2026-12-10", "detail": "https://github.com/sonic-net/sonic-mgmt/pull/28328#issuecomment-7590006378", "ts": "2026-12-10T14:51:56Z"}
+{"pr": 28346, "action": "ci_fail_notify", "date": "2026-12-10", "detail": "https://github.com/sonic-net/sonic-mgmt/pull/28346#issuecomment-7590010565", "ts": "2026-12-10T14:52:04Z"}
+{"pr": 28371, "action": "ci_infra_hold", "date": "2026-12-10", "detail": "1239158", "ts": "2026-12-10T14:52:04Z"}
+{"pr": 29418, "action": "deep_review", "date": "2026-12-10", "sha": "838255b38458dfa35a5bcb9cb21e6e69fd29f1f6", "detail": "/home/bhouse/.cache/review-tracking/975226037316/29418/synthesis.md", "ts": "2026-12-10T14:52:09Z"}
+{"pr": 29418, "action": "changes_requested", "date": "2026-12-10", "sha": "838255b38458dfa35a5bcb9cb21e6e69fd29f1f6", "detail": "https://github.com/sonic-net/sonic-mgmt/pull/29418#pullrequestreview-6282211020", "ts": "2026-12-10T14:52:09Z"}
+{"pr": 28405, "action": "azp_run", "date": "2026-12-10", "detail": "infra-rerun:1302052 https://github.com/sonic-net/sonic-mgmt/pull/28405#issuecomment-7590014876", "ts": "2026-12-10T14:52:13Z"}
+{"pr": 28865, "action": "azp_run", "date": "2026-12-10", "detail": "https://github.com/sonic-net/sonic-mgmt/pull/28865#issuecomment-7590019121", "ts": "2026-12-10T14:52:22Z"}
+{"pr": 29430, "action": "deep_review", "date": "2026-12-10", "sha": "24b10a0b6a1cdf0177d79c37e1f496b79c5fcf9f", "detail": "/home/bhouse/.cache/review-tracking/975226037316/29430/synthesis.md", "ts": "2026-12-10T14:52:29Z"}
+{"pr": 29430, "action": "changes_requested", "date": "2026-12-10", "sha": "24b10a0b6a1cdf0177d79c37e1f496b79c5fcf9f", "detail": "https://github.com/sonic-net/sonic-mgmt/pull/29430#pullrequestreview-6282217495", "ts": "2026-12-10T14:52:29Z"}
+{"pr": 28867, "action": "azp_run", "date": "2026-12-10", "detail": "https://github.com/sonic-net/sonic-mgmt/pull/28867#issuecomment-7590023409", "ts": "2026-12-10T14:52:31Z"}
+{"pr": 28870, "action": "ci_infra_hold", "date": "2026-12-10", "detail": "1281478", "ts": "2026-12-10T14:52:31Z"}
+{"pr": 28872, "action": "azp_run", "date": "2026-12-10", "detail": "https://github.com/sonic-net/sonic-mgmt/pull/28872#issuecomment-7590027700", "ts": "2026-12-10T14:52:39Z"}
+{"pr": 28875, "action": "conflict_ping", "date": "2026-12-10", "detail": "https://github.com/sonic-net/sonic-mgmt/pull/28875#issuecomment-7590032097", "ts": "2026-12-10T14:52:48Z"}
+{"pr": 28876, "action": "azp_run", "date": "2026-12-10", "detail": "https://github.com/sonic-net/sonic-mgmt/pull/28876#issuecomment-7590036521", "ts": "2026-12-10T14:52:57Z"}
+{"pr": 29427, "action": "deep_review", "date": "2026-12-10", "sha": "13a833b82b99fa844908d1e67aed3452d240245b", "detail": "/home/bhouse/.cache/review-tracking/975226037316/29427/synthesis.md", "ts": "2026-12-10T14:53:02Z"}
+{"pr": 29427, "action": "changes_requested", "date": "2026-12-10", "sha": "13a833b82b99fa844908d1e67aed3452d240245b", "detail": "https://github.com/sonic-net/sonic-mgmt/pull/29427#pullrequestreview-6282228055", "ts": "2026-12-10T14:53:02Z"}
+{"pr": 28879, "action": "azp_run", "date": "2026-12-10", "detail": "https://github.com/sonic-net/sonic-mgmt/pull/28879#issuecomment-7590040744", "ts": "2026-12-10T14:53:06Z"}
+{"pr": 28882, "action": "azp_run", "date": "2026-12-10", "detail": "https://github.com/sonic-net/sonic-mgmt/pull/28882#issuecomment-7590044953", "ts": "2026-12-10T14:53:15Z"}
+{"pr": 28883, "action": "azp_run", "date": "2026-12-10", "detail": "https://github.com/sonic-net/sonic-mgmt/pull/28883#issuecomment-7590049250", "ts": "2026-12-10T14:53:24Z"}
+{"pr": 28885, "action": "azp_run", "date": "2026-12-10", "detail": "https://github.com/sonic-net/sonic-mgmt/pull/28885#issuecomment-7590053605", "ts": "2026-12-10T14:53:32Z"}
+{"pr": 28886, "action": "azp_run", "date": "2026-12-10", "detail": "https://github.com/sonic-net/sonic-mgmt/pull/28886#issuecomment-7590057945", "ts": "2026-12-10T14:53:41Z"}
+{"pr": 28887, "action": "azp_run", "date": "2026-12-10", "detail": "https://github.com/sonic-net/sonic-mgmt/pull/28887#issuecomment-7590062447", "ts": "2026-12-10T14:53:50Z"}
+{"pr": 28888, "action": "azp_run", "date": "2026-12-10", "detail": "https://github.com/sonic-net/sonic-mgmt/pull/28888#issuecomment-7590067027", "ts": "2026-12-10T14:53:59Z"}
+{"pr": 28891, "action": "azp_run", "date": "2026-12-10", "detail": "https://github.com/sonic-net/sonic-mgmt/pull/28891#issuecomment-7590071354", "ts": "2026-12-10T14:54:08Z"}
+{"pr": 28894, "action": "backport_route", "date": "2026-12-10", "detail": "202511: release-manager-202511 -> vmittal-msft (team review request failed: gh: Reviews may only be requested from collaborators. One or more of the users o)", "ts": "2026-12-10T14:54:10Z"}
+{"pr": 28898, "action": "azp_run", "date": "2026-12-10", "detail": "https://github.com/sonic-net/sonic-mgmt/pull/28898#issuecomment-7590075671", "ts": "2026-12-10T14:54:17Z"}
+{"pr": 29447, "action": "deep_review", "date": "2026-12-10", "sha": "a3e0363c6f95a7ff57535384bb28d26e81b54421", "detail": "/home/bhouse/.cache/review-tracking/975226037316/29447/synthesis.md", "ts": "2026-12-10T14:54:19Z"}
+{"pr": 29447, "action": "changes_requested", "date": "2026-12-10", "sha": "a3e0363c6f95a7ff57535384bb28d26e81b54421", "detail": "https://github.com/sonic-net/sonic-mgmt/pull/29447#pullrequestreview-6282251834", "ts": "2026-12-10T14:54:19Z"}
+{"pr": 28914, "action": "azp_run", "date": "2026-12-10", "detail": "https://github.com/sonic-net/sonic-mgmt/pull/28914#issuecomment-7590080026", "ts": "2026-12-10T14:54:25Z"}
+{"pr": 28944, "action": "azp_run", "date": "2026-12-10", "detail": "https://github.com/sonic-net/sonic-mgmt/pull/28944#issuecomment-7590084373", "ts": "2026-12-10T14:54:34Z"}
+{"pr": 28953, "action": "azp_run", "date": "2026-12-10", "detail": "https://github.com/sonic-net/sonic-mgmt/pull/28953#issuecomment-7590088784", "ts": "2026-12-10T14:54:43Z"}
+{"pr": 28954, "action": "azp_run", "date": "2026-12-10", "detail": "https://github.com/sonic-net/sonic-mgmt/pull/28954#issuecomment-7590093197", "ts": "2026-12-10T14:54:52Z"}
+{"pr": 28955, "action": "azp_run", "date": "2026-12-10", "detail": "https://github.com/sonic-net/sonic-mgmt/pull/28955#issuecomment-7590097443", "ts": "2026-12-10T14:55:01Z"}
+{"pr": 28956, "action": "azp_run", "date": "2026-12-10", "detail": "https://github.com/sonic-net/sonic-mgmt/pull/28956#issuecomment-7590101751", "ts": "2026-12-10T14:55:09Z"}
+{"pr": 28957, "action": "azp_run", "date": "2026-12-10", "detail": "https://github.com/sonic-net/sonic-mgmt/pull/28957#issuecomment-7590106020", "ts": "2026-12-10T14:55:18Z"}
+{"pr": 28966, "action": "azp_run", "date": "2026-12-10", "detail": "https://github.com/sonic-net/sonic-mgmt/pull/28966#issuecomment-7590110178", "ts": "2026-12-10T14:55:27Z"}
+{"pr": 28970, "action": "ci_infra_hold", "date": "2026-12-10", "detail": "1271927", "ts": "2026-12-10T14:55:27Z"}
+{"pr": 28989, "action": "ci_fail_notify", "date": "2026-12-10", "detail": "https://github.com/sonic-net/sonic-mgmt/pull/28989#issuecomment-7590114466", "ts": "2026-12-10T14:55:36Z"}
+{"pr": 29001, "action": "conflict_ping", "date": "2026-12-10", "detail": "https://github.com/sonic-net/sonic-mgmt/pull/29001#issuecomment-7590118534", "ts": "2026-12-10T14:55:45Z"}
+{"pr": 29037, "action": "azp_run", "date": "2026-12-10", "detail": "infra-rerun:1302233 https://github.com/sonic-net/sonic-mgmt/pull/29037#issuecomment-7590122829", "ts": "2026-12-10T14:55:53Z"}
+{"pr": 29051, "action": "azp_run", "date": "2026-12-10", "detail": "https://github.com/sonic-net/sonic-mgmt/pull/29051#issuecomment-7590127204", "ts": "2026-12-10T14:56:02Z"}
+{"pr": 29061, "action": "azp_run", "date": "2026-12-10", "detail": "https://github.com/sonic-net/sonic-mgmt/pull/29061#issuecomment-7590131502", "ts": "2026-12-10T14:56:11Z"}
+{"pr": 29067, "action": "ci_fail_notify", "date": "2026-12-10", "detail": "https://github.com/sonic-net/sonic-mgmt/pull/29067#issuecomment-7590135830", "ts": "2026-12-10T14:56:20Z"}
+{"pr": 29069, "action": "conflict_ping", "date": "2026-12-10", "detail": "https://github.com/sonic-net/sonic-mgmt/pull/29069#issuecomment-7590139901", "ts": "2026-12-10T14:56:29Z"}
+{"pr": 29071, "action": "azp_run", "date": "2026-12-10", "detail": "infra-rerun:1302334 https://github.com/sonic-net/sonic-mgmt/pull/29071#issuecomment-7590144155", "ts": "2026-12-10T14:56:38Z"}
+{"pr": 29074, "action": "ci_infra_hold", "date": "2026-12-10", "detail": "1268548", "ts": "2026-12-10T14:56:38Z"}
+{"pr": 29094, "action": "azp_run", "date": "2026-12-10", "detail": "https://github.com/sonic-net/sonic-mgmt/pull/29094#issuecomment-7590148460", "ts": "2026-12-10T14:56:46Z"}
+{"pr": 29097, "action": "azp_run", "date": "2026-12-10", "detail": "https://github.com/sonic-net/sonic-mgmt/pull/29097#issuecomment-7590152626", "ts": "2026-12-10T14:56:55Z"}
+{"pr": 29098, "action": "ci_infra_hold", "date": "2026-12-10", "detail": "1287825", "ts": "2026-12-10T14:56:55Z"}
+{"pr": 29103, "action": "conflict_ping", "date": "2026-12-10", "detail": "https://github.com/sonic-net/sonic-mgmt/pull/29103#issuecomment-7590156970", "ts": "2026-12-10T14:57:04Z"}
+{"pr": 29105, "action": "ci_infra_hold", "date": "2026-12-10", "detail": "1270154", "ts": "2026-12-10T14:57:04Z"}
+{"pr": 29119, "action": "azp_run", "date": "2026-12-10", "detail": "https://github.com/sonic-net/sonic-mgmt/pull/29119#issuecomment-7590161343", "ts": "2026-12-10T14:57:13Z"}
+{"pr": 29124, "action": "azp_run", "date": "2026-12-10", "detail": "https://github.com/sonic-net/sonic-mgmt/pull/29124#issuecomment-7590165573", "ts": "2026-12-10T14:57:22Z"}
+{"pr": 29155, "action": "ci_infra_hold", "date": "2026-12-10", "detail": "1274332", "ts": "2026-12-10T14:57:22Z"}
+{"pr": 29169, "action": "ci_infra_hold", "date": "2026-12-10", "detail": "1273503", "ts": "2026-12-10T14:57:22Z"}
+{"pr": 29174, "action": "azp_run", "date": "2026-12-10", "detail": "https://github.com/sonic-net/sonic-mgmt/pull/29174#issuecomment-7590169918", "ts": "2026-12-10T14:57:30Z"}
+{"pr": 29176, "action": "ci_infra_hold", "date": "2026-12-10", "detail": "1274786", "ts": "2026-12-10T14:57:30Z"}
+{"pr": 29180, "action": "azp_run", "date": "2026-12-10", "detail": "https://github.com/sonic-net/sonic-mgmt/pull/29180#issuecomment-7590174315", "ts": "2026-12-10T14:57:39Z"}
+{"pr": 29184, "action": "azp_run", "date": "2026-12-10", "detail": "https://github.com/sonic-net/sonic-mgmt/pull/29184#issuecomment-7590178590", "ts": "2026-12-10T14:57:48Z"}
+{"pr": 29201, "action": "ci_infra_hold", "date": "2026-12-10", "detail": "1288658", "ts": "2026-12-10T14:57:48Z"}
+{"pr": 29245, "action": "azp_run", "date": "2026-12-10", "detail": "https://github.com/sonic-net/sonic-mgmt/pull/29245#issuecomment-7590182903", "ts": "2026-12-10T14:57:57Z"}
+{"pr": 29261, "action": "conflict_ping", "date": "2026-12-10", "detail": "https://github.com/sonic-net/sonic-mgmt/pull/29261#issuecomment-7590187159", "ts": "2026-12-10T14:58:05Z"}
+{"pr": 29269, "action": "azp_run", "date": "2026-12-10", "detail": "https://github.com/sonic-net/sonic-mgmt/pull/29269#issuecomment-7590191507", "ts": "2026-12-10T14:58:14Z"}
+{"pr": 29271, "action": "ci_infra_hold", "date": "2026-12-10", "detail": "1287260", "ts": "2026-12-10T14:58:14Z"}
+{"pr": 29274, "action": "ci_infra_hold", "date": "2026-12-10", "detail": "1287273", "ts": "2026-12-10T14:58:14Z"}
+{"pr": 29285, "action": "azp_run", "date": "2026-12-10", "detail": "https://github.com/sonic-net/sonic-mgmt/pull/29285#issuecomment-7590195767", "ts": "2026-12-10T14:58:23Z"}
+{"pr": 29483, "action": "deep_review", "date": "2026-12-10", "sha": "f2ad8e2c03f2d9f16291683a97d426f044e9d18c", "detail": "/home/bhouse/.cache/review-tracking/975226037316/29483/synthesis.md", "ts": "2026-12-10T14:58:23Z"}
+{"pr": 29483, "action": "changes_requested", "date": "2026-12-10", "sha": "f2ad8e2c03f2d9f16291683a97d426f044e9d18c", "detail": "https://github.com/sonic-net/sonic-mgmt/pull/29483#pullrequestreview-6282331075", "ts": "2026-12-10T14:58:23Z"}
+{"pr": 29288, "action": "conflict_ping", "date": "2026-12-10", "detail": "https://github.com/sonic-net/sonic-mgmt/pull/29288#issuecomment-7590200009", "ts": "2026-12-10T14:58:32Z"}
+{"pr": 29298, "action": "azp_run", "date": "2026-12-10", "detail": "infra-rerun:1302218 https://github.com/sonic-net/sonic-mgmt/pull/29298#issuecomment-7590204328", "ts": "2026-12-10T14:58:41Z"}
+{"pr": 29481, "action": "deep_review", "date": "2026-12-10", "sha": "5b02d3bd73447cdcd0d09d5b019805a53092b5c0", "detail": "/home/bhouse/.cache/review-tracking/975226037316/29481/synthesis.md", "ts": "2026-12-10T14:58:44Z"}
+{"pr": 29481, "action": "changes_requested", "date": "2026-12-10", "sha": "5b02d3bd73447cdcd0d09d5b019805a53092b5c0", "detail": "https://github.com/sonic-net/sonic-mgmt/pull/29481#pullrequestreview-6282337542", "ts": "2026-12-10T14:58:44Z"}
+{"pr": 29304, "action": "azp_run", "date": "2026-12-10", "detail": "https://github.com/sonic-net/sonic-mgmt/pull/29304#issuecomment-7590208473", "ts": "2026-12-10T14:58:49Z"}
+{"pr": 29309, "action": "azp_run", "date": "2026-12-10", "detail": "https://github.com/sonic-net/sonic-mgmt/pull/29309#issuecomment-7590212765", "ts": "2026-12-10T14:58:58Z"}
+{"pr": 29312, "action": "ci_infra_hold", "date": "2026-12-10", "detail": "1279152", "ts": "2026-12-10T14:58:58Z"}
+{"pr": 29313, "action": "ci_infra_hold", "date": "2026-12-10", "detail": "1286893", "ts": "2026-12-10T14:58:58Z"}
+{"pr": 29314, "action": "ci_infra_hold", "date": "2026-12-10", "detail": "1286892", "ts": "2026-12-10T14:58:58Z"}
+{"pr": 29316, "action": "azp_run", "date": "2026-12-10", "detail": "https://github.com/sonic-net/sonic-mgmt/pull/29316#issuecomment-7590216920", "ts": "2026-12-10T14:59:07Z"}
+{"pr": 29319, "action": "azp_run", "date": "2026-12-10", "detail": "https://github.com/sonic-net/sonic-mgmt/pull/29319#issuecomment-7590221102", "ts": "2026-12-10T14:59:16Z"}
+{"pr": 29321, "action": "azp_run", "date": "2026-12-10", "detail": "https://github.com/sonic-net/sonic-mgmt/pull/29321#issuecomment-7590225238", "ts": "2026-12-10T14:59:25Z"}
+{"pr": 29323, "action": "azp_run", "date": "2026-12-10", "detail": "https://github.com/sonic-net/sonic-mgmt/pull/29323#issuecomment-7590229395", "ts": "2026-12-10T14:59:33Z"}
+{"pr": 29325, "action": "azp_run", "date": "2026-12-10", "detail": "https://github.com/sonic-net/sonic-mgmt/pull/29325#issuecomment-7590233734", "ts": "2026-12-10T14:59:42Z"}
+{"pr": 29326, "action": "azp_run", "date": "2026-12-10", "detail": "https://github.com/sonic-net/sonic-mgmt/pull/29326#issuecomment-7590237898", "ts": "2026-12-10T14:59:51Z"}
+{"pr": 29330, "action": "azp_run", "date": "2026-12-10", "detail": "https://github.com/sonic-net/sonic-mgmt/pull/29330#issuecomment-7590242107", "ts": "2026-12-10T15:00:00Z"}
+{"pr": 29338, "action": "conflict_ping", "date": "2026-12-10", "detail": "https://github.com/sonic-net/sonic-mgmt/pull/29338#issuecomment-7590246480", "ts": "2026-12-10T15:00:09Z"}
+{"pr": 29343, "action": "ci_fail_notify", "date": "2026-12-10", "detail": "https://github.com/sonic-net/sonic-mgmt/pull/29343#issuecomment-7590250920", "ts": "2026-12-10T15:00:18Z"}
+{"pr": 29349, "action": "azp_run", "date": "2026-12-10", "detail": "https://github.com/sonic-net/sonic-mgmt/pull/29349#issuecomment-7590255228", "ts": "2026-12-10T15:00:27Z"}
+{"pr": 29352, "action": "ci_fail_notify", "date": "2026-12-10", "detail": "https://github.com/sonic-net/sonic-mgmt/pull/29352#issuecomment-7590259929", "ts": "2026-12-10T15:00:36Z"}
+{"pr": 29360, "action": "ci_infra_hold", "date": "2026-12-10", "detail": "1287253", "ts": "2026-12-10T15:00:36Z"}
+{"pr": 29372, "action": "conflict_ping", "date": "2026-12-10", "detail": "https://github.com/sonic-net/sonic-mgmt/pull/29372#issuecomment-7590264421", "ts": "2026-12-10T15:00:45Z"}
+{"pr": 29374, "action": "ci_infra_hold", "date": "2026-12-10", "detail": "1280510", "ts": "2026-12-10T15:00:45Z"}
+{"pr": 29388, "action": "ci_infra_hold", "date": "2026-12-10", "detail": "1287269", "ts": "2026-12-10T15:00:45Z"}
+{"pr": 29390, "action": "ci_infra_hold", "date": "2026-12-10", "detail": "1286890", "ts": "2026-12-10T15:00:45Z"}
+{"pr": 29398, "action": "ci_infra_hold", "date": "2026-12-10", "detail": "1282537", "ts": "2026-12-10T15:00:45Z"}
+{"pr": 29419, "action": "ci_infra_hold", "date": "2026-12-10", "detail": "1282122", "ts": "2026-12-10T15:00:45Z"}
+{"pr": 29423, "action": "conflict_ping", "date": "2026-12-10", "detail": "https://github.com/sonic-net/sonic-mgmt/pull/29423#issuecomment-7590268942", "ts": "2026-12-10T15:00:54Z"}
+{"pr": 29424, "action": "azp_run", "date": "2026-12-10", "detail": "https://github.com/sonic-net/sonic-mgmt/pull/29424#issuecomment-7590273443", "ts": "2026-12-10T15:01:03Z"}
+{"pr": 29445, "action": "ci_infra_hold", "date": "2026-12-10", "detail": "1282668", "ts": "2026-12-10T15:01:03Z"}
+{"pr": 29451, "action": "azp_run", "date": "2026-12-10", "detail": "https://github.com/sonic-net/sonic-mgmt/pull/29451#issuecomment-7590277843", "ts": "2026-12-10T15:01:11Z"}
+{"pr": 29506, "action": "deep_review", "date": "2026-12-10", "sha": "e6087e201efc47d00eb0349c84784489ccb65a13", "detail": "/home/bhouse/.cache/review-tracking/975226037316/29506/synthesis.md", "ts": "2026-12-10T15:01:18Z"}
+{"pr": 29506, "action": "changes_requested", "date": "2026-12-10", "sha": "e6087e201efc47d00eb0349c84784489ccb65a13", "detail": "https://github.com/sonic-net/sonic-mgmt/pull/29506#pullrequestreview-6282383913", "ts": "2026-12-10T15:01:18Z"}
+{"pr": 29490, "action": "azp_run", "date": "2026-12-10", "detail": "https://github.com/sonic-net/sonic-mgmt/pull/29490#issuecomment-7590282286", "ts": "2026-12-10T15:01:20Z"}
+{"pr": 29500, "action": "azp_run", "date": "2026-12-10", "detail": "https://github.com/sonic-net/sonic-mgmt/pull/29500#issuecomment-7590286559", "ts": "2026-12-10T15:01:29Z"}
+{"pr": 29503, "action": "ci_infra_hold", "date": "2026-12-10", "detail": "1286328", "ts": "2026-12-10T15:01:29Z"}
+{"pr": 29508, "action": "ci_infra_hold", "date": "2026-12-10", "detail": "1286713", "ts": "2026-12-10T15:01:29Z"}
+{"pr": 29514, "action": "ci_infra_hold", "date": "2026-12-10", "detail": "1286480", "ts": "2026-12-10T15:01:29Z"}
+{"pr": 29516, "action": "conflict_ping", "date": "2026-12-10", "detail": "https://github.com/sonic-net/sonic-mgmt/pull/29516#issuecomment-7590290977", "ts": "2026-12-10T15:01:38Z"}
+{"pr": 29532, "action": "deep_review", "date": "2026-12-10", "sha": "6846a4db9a6c972b4ff0eae8eb243408b203288b", "detail": "/home/bhouse/.cache/review-tracking/975226037316/29532/synthesis.md", "ts": "2026-12-10T15:01:42Z"}
+{"pr": 29532, "action": "changes_requested", "date": "2026-12-10", "sha": "6846a4db9a6c972b4ff0eae8eb243408b203288b", "detail": "https://github.com/sonic-net/sonic-mgmt/pull/29532#pullrequestreview-6282390879", "ts": "2026-12-10T15:01:42Z"}
+{"pr": 29518, "action": "azp_run", "date": "2026-12-10", "detail": "https://github.com/sonic-net/sonic-mgmt/pull/29518#issuecomment-7590295414", "ts": "2026-12-10T15:01:47Z"}
+{"pr": 29521, "action": "azp_run", "date": "2026-12-10", "detail": "https://github.com/sonic-net/sonic-mgmt/pull/29521#issuecomment-7590299792", "ts": "2026-12-10T15:01:55Z"}
+{"pr": 29530, "action": "azp_run", "date": "2026-12-10", "detail": "https://github.com/sonic-net/sonic-mgmt/pull/29530#issuecomment-7590304207", "ts": "2026-12-10T15:02:04Z"}
+{"pr": 29538, "action": "ci_infra_hold", "date": "2026-12-10", "detail": "1287326", "ts": "2026-12-10T15:02:04Z"}
+{"pr": 29539, "action": "ci_fail_notify", "date": "2026-12-10", "detail": "https://github.com/sonic-net/sonic-mgmt/pull/29539#issuecomment-7590308623", "ts": "2026-12-10T15:02:13Z"}
+{"pr": 29545, "action": "ci_infra_hold", "date": "2026-12-10", "detail": "1287581", "ts": "2026-12-10T15:02:13Z"}
+{"pr": 29551, "action": "conflict_ping", "date": "2026-12-10", "detail": "https://github.com/sonic-net/sonic-mgmt/pull/29551#issuecomment-7590313127", "ts": "2026-12-10T15:02:22Z"}
+{"pr": 29613, "action": "ci_fail_notify", "date": "2026-12-10", "detail": "https://github.com/sonic-net/sonic-mgmt/pull/29613#issuecomment-7590317525", "ts": "2026-12-10T15:02:30Z"}
+{"pr": 29643, "action": "azp_run", "date": "2026-12-10", "detail": "infra-rerun:1302225 https://github.com/sonic-net/sonic-mgmt/pull/29643#issuecomment-7590321879", "ts": "2026-12-10T15:02:39Z"}
+{"pr": 29680, "action": "ci_fail_notify", "date": "2026-12-10", "detail": "https://github.com/sonic-net/sonic-mgmt/pull/29680#issuecomment-7590326162", "ts": "2026-12-10T15:02:48Z"}
+{"pr": 29710, "action": "ci_fail_notify", "date": "2026-12-10", "detail": "https://github.com/sonic-net/sonic-mgmt/pull/29710#issuecomment-7590330511", "ts": "2026-12-10T15:02:57Z"}
+{"pr": 29751, "action": "ci_fail_notify", "date": "2026-12-10", "detail": "https://github.com/sonic-net/sonic-mgmt/pull/29751#issuecomment-7590334787", "ts": "2026-12-10T15:03:06Z"}
+{"pr": 29766, "action": "ci_fail_notify", "date": "2026-12-10", "detail": "https://github.com/sonic-net/sonic-mgmt/pull/29766#issuecomment-7590339109", "ts": "2026-12-10T15:03:15Z"}
+{"pr": 29773, "action": "ci_fail_notify", "date": "2026-12-10", "detail": "https://github.com/sonic-net/sonic-mgmt/pull/29773#issuecomment-7590343535", "ts": "2026-12-10T15:03:23Z"}
+{"pr": 29784, "action": "ci_fail_notify", "date": "2026-12-10", "detail": "https://github.com/sonic-net/sonic-mgmt/pull/29784#issuecomment-7590347847", "ts": "2026-12-10T15:03:32Z"}
+{"pr": 29798, "action": "azp_run", "date": "2026-12-10", "detail": "infra-rerun:1301805 https://github.com/sonic-net/sonic-mgmt/pull/29798#issuecomment-7590352451", "ts": "2026-12-10T15:03:41Z"}
+{"pr": 29806, "action": "azp_run", "date": "2026-12-10", "detail": "infra-rerun:1302023 https://github.com/sonic-net/sonic-mgmt/pull/29806#issuecomment-7590356995", "ts": "2026-12-10T15:03:50Z"}
+{"pr": 29552, "action": "deep_review", "date": "2026-12-10", "sha": "3b38aaca4a5947eb5c3f7ec44ac653b06bb828cf", "detail": "/home/bhouse/.cache/review-tracking/975226037316/29552/synthesis.md", "ts": "2026-12-10T15:03:51Z"}
+{"pr": 29552, "action": "changes_requested", "date": "2026-12-10", "sha": "3b38aaca4a5947eb5c3f7ec44ac653b06bb828cf", "detail": "https://github.com/sonic-net/sonic-mgmt/pull/29552#pullrequestreview-6282431291", "ts": "2026-12-10T15:03:51Z"}
+{"pr": 29807, "action": "azp_run", "date": "2026-12-10", "detail": "infra-rerun:1302045 https://github.com/sonic-net/sonic-mgmt/pull/29807#issuecomment-7590361477", "ts": "2026-12-10T15:03:58Z"}
+{"pr": 29808, "action": "azp_run", "date": "2026-12-10", "detail": "infra-rerun:1302046 https://github.com/sonic-net/sonic-mgmt/pull/29808#issuecomment-7590365894", "ts": "2026-12-10T15:04:07Z"}
+{"pr": 29553, "action": "deep_review", "date": "2026-12-10", "sha": "1f38e1a79df7cc6ecaffe74c225325b5c803a088", "detail": "/home/bhouse/.cache/review-tracking/975226037316/29553/synthesis.md", "ts": "2026-12-10T15:04:11Z"}
+{"pr": 29553, "action": "changes_requested", "date": "2026-12-10", "sha": "1f38e1a79df7cc6ecaffe74c225325b5c803a088", "detail": "https://github.com/sonic-net/sonic-mgmt/pull/29553#pullrequestreview-6282437506", "ts": "2026-12-10T15:04:11Z"}
+{"pr": 29810, "action": "azp_run", "date": "2026-12-10", "detail": "infra-rerun:1302104 https://github.com/sonic-net/sonic-mgmt/pull/29810#issuecomment-7590370374", "ts": "2026-12-10T15:04:16Z"}
+{"pr": 29817, "action": "conflict_ping", "date": "2026-12-10", "detail": "https://github.com/sonic-net/sonic-mgmt/pull/29817#issuecomment-7590374935", "ts": "2026-12-10T15:04:25Z"}
+{"pr": 29821, "action": "azp_run", "date": "2026-12-10", "detail": "infra-rerun:1302286 https://github.com/sonic-net/sonic-mgmt/pull/29821#issuecomment-7590379441", "ts": "2026-12-10T15:04:34Z"}
+{"pr": 29837, "action": "ci_fail_notify", "date": "2026-12-10", "detail": "https://github.com/sonic-net/sonic-mgmt/pull/29837#issuecomment-7590383823", "ts": "2026-12-10T15:04:43Z"}
+{"pr": 29579, "action": "deep_review", "date": "2026-12-10", "sha": "088812f2e8debfba8f968fc9b25f7467ccb61762", "detail": "/home/bhouse/.cache/review-tracking/975226037316/29579/synthesis.md", "ts": "2026-12-10T15:06:41Z"}
+{"pr": 29579, "action": "changes_requested", "date": "2026-12-10", "sha": "088812f2e8debfba8f968fc9b25f7467ccb61762", "detail": "https://github.com/sonic-net/sonic-mgmt/pull/29579#pullrequestreview-6282483616", "ts": "2026-12-10T15:06:41Z"}
+{"pr": 26716, "action": "commit_msg_notice", "date": "2026-12-10", "detail": "https://github.com/sonic-net/sonic-mgmt/pull/26716#issuecomment-7590444073", "ts": "2026-12-10T15:06:43Z"}
+{"pr": 29590, "action": "deep_review", "date": "2026-12-10", "sha": "6983841478cda34f135cac13f4cee88abb6969c2", "detail": "/home/bhouse/.cache/review-tracking/975226037316/29590/synthesis.md", "ts": "2026-12-10T15:08:07Z"}
+{"pr": 29590, "action": "changes_requested", "date": "2026-12-10", "sha": "6983841478cda34f135cac13f4cee88abb6969c2", "detail": "https://github.com/sonic-net/sonic-mgmt/pull/29590#pullrequestreview-6282509936", "ts": "2026-12-10T15:08:07Z"}
+{"pr": 29663, "action": "deep_review", "date": "2026-12-10", "sha": "c36b0b9a9d77320ff9e3960d37db85e9ba3bcce2", "detail": "/home/bhouse/.cache/review-tracking/975226037316/29663/synthesis.md", "ts": "2026-12-10T15:08:38Z"}
+{"pr": 29663, "action": "changes_requested", "date": "2026-12-10", "sha": "c36b0b9a9d77320ff9e3960d37db85e9ba3bcce2", "detail": "https://github.com/sonic-net/sonic-mgmt/pull/29663#pullrequestreview-6282519508", "ts": "2026-12-10T15:08:38Z"}
+{"pr": 29672, "action": "deep_review", "date": "2026-12-10", "sha": "cd53c5609f047d4900c6e50e8355e06c0504f1f6", "detail": "/home/bhouse/.cache/review-tracking/975226037316/29672/synthesis.md", "ts": "2026-12-10T15:10:00Z"}
+{"pr": 29672, "action": "changes_requested", "date": "2026-12-10", "sha": "cd53c5609f047d4900c6e50e8355e06c0504f1f6", "detail": "https://github.com/sonic-net/sonic-mgmt/pull/29672#pullrequestreview-6282545294", "ts": "2026-12-10T15:10:00Z"}
+{"pr": 19020, "action": "tickler", "date": "2026-12-10", "detail": "re:opinion_request https://github.com/sonic-net/sonic-mgmt/pull/19020#issuecomment-7590550027", "ts": "2026-12-10T15:10:15Z"}
+{"pr": 24884, "action": "tickler", "date": "2026-12-10", "detail": "re:evidence_request https://github.com/sonic-net/sonic-mgmt/pull/24884#issuecomment-7590554804", "ts": "2026-12-10T15:10:24Z"}
+{"pr": 29674, "action": "deep_review", "date": "2026-12-10", "sha": "25c9ec189d7613e3967f77bbad3ef7030b9933d2", "detail": "/home/bhouse/.cache/review-tracking/975226037316/29674/synthesis.md", "ts": "2026-12-10T15:10:28Z"}
+{"pr": 29674, "action": "changes_requested", "date": "2026-12-10", "sha": "25c9ec189d7613e3967f77bbad3ef7030b9933d2", "detail": "https://github.com/sonic-net/sonic-mgmt/pull/29674#pullrequestreview-6282553577", "ts": "2026-12-10T15:10:28Z"}
+{"pr": 29661, "action": "deep_review", "date": "2026-12-10", "sha": "51c3b19f2eb9fa5145fd134a40de0438e513dfd1", "detail": "/home/bhouse/.cache/review-tracking/975226037316/29661/synthesis.md", "ts": "2026-12-10T15:10:42Z"}
+{"pr": 29661, "action": "changes_requested", "date": "2026-12-10", "sha": "51c3b19f2eb9fa5145fd134a40de0438e513dfd1", "detail": "https://github.com/sonic-net/sonic-mgmt/pull/29661#pullrequestreview-6282557751", "ts": "2026-12-10T15:10:42Z"}
