@@ -32,6 +32,9 @@ at `backports.md`.
   labelled PR (~740 of ~1,735 open in Dec 2026, applied by the repo's
   `assign_triage_labels` workflow), with **no per-sweep cap**. This is a deliberate
   decision (2026-12-10). The fetch is paginated, so nothing is silently dropped.
+- **Draft PRs are skipped entirely**, in both sets: no nudges, reviews, reminders
+  or routing until the author marks the PR ready. They're excluded at the fetch
+  (`draft:false`), so they never reach the decision order.
 - **Goal:** keep the queue moving — get stuck PRs unstuck (conflicts, stale
   CI), surface failures to authors, and deep-review the PRs that are actually
   ready, while never spamming authors with repeated identical nudges.

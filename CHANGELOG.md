@@ -191,3 +191,7 @@ Part of the review-tracking policy — see [POLICY.md](POLICY.md) for scope, def
   one combined-lens agent, and small PRs may be batched into one agent. Briefs go
   to `$ROOT/brief.md` and are passed as paths. The recommendation is made from
   agent reports alone, and gaps go back to an agent.
+- **2026-12-10 (later)** — **Draft PRs are skipped entirely** (§1). Before this
+  change they were only blocked at merge, so the sweep would have nudged the 111
+  draft `triage-Nexthop` PRs. They're now excluded at the fetch (`draft:false`),
+  leaving 632 labelled PRs.

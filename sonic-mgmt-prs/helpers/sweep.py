@@ -423,9 +423,10 @@ def last_fail_ts(checks):
 def fetch_prs():
     # Scope (POLICY §1): requested-reviewer PRs UNION PRs labelled triage-Nexthop.
     prs = gh_json(["pr", "list", "--repo", REPO, "--search",
-                   f"review-requested:{REVIEWER}", "--state", "open",
+                   f"review-requested:{REVIEWER} draft:false", "--state", "open",
                    "--json", "number", "--limit", "5000"]) or []
-    prs += gh_json(["pr", "list", "--repo", REPO, "--label", TRIAGE_LABEL,
+    # Drafts are out of scope entirely (POLICY §1): no nudges, reviews or reminders.
+    prs += gh_json(["pr", "list", "--repo", REPO, "--label", TRIAGE_LABEL, "--search", "draft:false",
                     "--state", "open", "--json", "number", "--limit", "5000"]) or []   # uncapped (user decision 2026-12-10)
     nums = sorted({p["number"] for p in prs})
     # trigger mergeable computation (lazy), then fetch full detail
