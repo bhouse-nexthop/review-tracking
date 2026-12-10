@@ -205,6 +205,15 @@ Part of the review-tracking policy — see [POLICY.md](../POLICY.md) for scope, 
     the feature). The test: would the test *pass* on that target if the bug were
     fixed? If yes, it's masking a failure → push back. If the feature simply
     doesn't exist there, the gate is legitimate.
+  - **Product bug tracked elsewhere → a human decides, and we strongly
+    discourage it.** If the author argues the failure is a genuine product bug
+    outside sonic-mgmt (e.g. in sonic-swss), tracked by a live issue there, the
+    agent does **not** decide. It still posts the blocking request to fix
+    instead, then **escalates to the human** with the facts: the product bug,
+    the issue and whether it still reproduces (next red flag), and what the
+    skip/xfail hides. The default answer is still "fix it". The agent never
+    recommends Approve on such a PR. Only an explicit human decision lets one
+    through, and the approval summary records that decision.
   - **Removing a skip/xfail** (re-enabling a test) is welcome; review it as a
     normal change.
   - **Reply template:** "This skips/xfails `<test>` on `<target>` rather than
@@ -214,8 +223,8 @@ Part of the review-tracking policy — see [POLICY.md](../POLICY.md) for scope, 
     not supported), please say so in the description and we'll treat it as an
     applicability gate."
 - **Red flag — `xfail`/`skip` justified by an external issue: verify the issue is
-  genuinely still live.** This applies to the narrow cases the rule above leaves
-  standing (e.g. the fix belongs to another repo and is tracked there). A PR that marks a test `xfail`/`skip` "due to issue #N"
+  genuinely still live.** These are the facts the human needs for the escalation
+  above (a product bug tracked in another repo). A PR that marks a test `xfail`/`skip` "due to issue #N"
   is only valid while #N actually reproduces. Don't take a nominally-**open**
   issue at face value — a long-stale issue with little recent community traffic
   (for a bug that, if real, would affect many) is a strong signal it may already be

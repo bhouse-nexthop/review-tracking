@@ -15,8 +15,8 @@ topologies, so a green check says little.
 - **Always a deep review**, whatever the size — never a skim, never "trivial".
 - **No vendor-own-hardware or trust shortcut.** The Rule 4 vendor-own-hardware
   exception and a High/Expert author trust level do **not** waive anything here.
-  The only exception is a **brand-new file** (e.g. a new topology definition)
-  that nothing existing references yet, which can't break anyone.
+  **There are no exceptions to the evidence requirement:** brand-new files
+  (even ones nothing references yet) and verified backports need it too.
 - **Modifying something shared → check who uses it.** For a topology, list the
   testbeds and tests keyed on it (grep `topo_name`/`topology(...)`/conditional
   marks) and judge whether the VM/port/VLAN/IP layout they depend on changes. For
@@ -30,8 +30,10 @@ topologies, so a green check says little.
   a real or KVM testbed — **and** a passing sanity run after it. If CI exercised
   that exact path and topology, name the job instead. Without it, post a blocking
   `evidence_request`.
-- **Backports of Ansible changes** follow the same bar; the verified-backport
-  exception still requires the target branch to have every dependency.
+- **Backports of Ansible changes** follow the same bar: deploy + sanity
+  evidence **on the target branch**. The Rule 4 verified-backport exception does
+  **not** apply to `ansible/`. (In practice, Rule 12 routes backports to the
+  release managers before review.)
 - **Merge:** `sweep.py --merge` refuses any PR touching `ansible/` unless
   `--topology-validated` is passed, which the agent only passes once the evidence
   above is recorded in the approval summary.

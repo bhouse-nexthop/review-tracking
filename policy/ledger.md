@@ -15,8 +15,8 @@ Every action is appended to `<repo>/actions.jsonl`, one JSON object per line:
 
 Action types: `conflict_ping`, `azp_run`, `ci_fail_notify`, `deep_review`,
 `escalate`, `issue_close`, `misleading_flag`, `commit_msg_notice`, `merge`,
-`changes_requested`, `evidence_request`, `opinion_request`, `participant_ask`
-(Rule 8 precondition 6), `chassis_handoff` / `chassis_override` (Rule 11),
+`changes_requested`, `evidence_request`, `opinion_request`, `participant_ask` /
+`participant_cleared` (Rule 8 precondition 6), `chassis_handoff` / `chassis_override` (Rule 11),
 `backport_route` (Rule 12). (Approval is recorded
 on GitHub, not the ledger.) The "handed-off" subset — `changes_requested`,
 `evidence_request`, `opinion_request`, `conflict_ping`, `azp_run`, `ci_fail_notify`,

@@ -60,6 +60,12 @@ only nudge authors and surface state, they never render a positive verdict.)
      hand-off: the PR returns to us when they respond.
      We never merge over another participant's silence, and never because their
      comment "looks addressed" to us.
+     **A comment after approving also blocks.** If a participant comments
+     (top-level, inline, or a COMMENTED review) **after** their latest APPROVED
+     review, the gate blocks until a **human** reads it and clears it with
+     `sweep.py --merge <PR> --participant-ok <login>` (logged as
+     `participant_cleared`; a later comment blocks again). The agent never
+     clears it on its own judgment.
   7. **Not a chassis PR** (Rule 11) — those are never merged by us.
   8. **Ansible/topology changes carry their extra evidence** (Rule 10).
   The agent never merges on a third-party approval alone without these met; when

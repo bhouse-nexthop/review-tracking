@@ -424,9 +424,9 @@ def fetch_prs():
     # Scope (POLICY §1): requested-reviewer PRs UNION PRs labelled triage-Nexthop.
     prs = gh_json(["pr", "list", "--repo", REPO, "--search",
                    f"review-requested:{REVIEWER}", "--state", "open",
-                   "--json", "number", "--limit", "200"]) or []
+                   "--json", "number", "--limit", "5000"]) or []
     prs += gh_json(["pr", "list", "--repo", REPO, "--label", TRIAGE_LABEL,
-                    "--state", "open", "--json", "number", "--limit", "200"]) or []
+                    "--state", "open", "--json", "number", "--limit", "5000"]) or []   # uncapped (user decision 2026-12-10)
     nums = sorted({p["number"] for p in prs})
     # trigger mergeable computation (lazy), then fetch full detail
     for n in nums:
@@ -727,29 +727,53 @@ def is_chassis_pr(d, files):
     return why
 
 
-def unapproved_participants(pr, d):
-    """Rule 8 precondition 6: humans other than the author and us who reviewed or
-    commented (incl. inline line comments) but whose latest review isn't APPROVED."""
+def unapproved_participants(pr, d, ledger=()):
+    """Rule 8 precondition 6. Returns [(login, why)] for humans other than the author
+    and us who reviewed or commented (incl. inline line comments) and either
+    (a) whose latest review isn't APPROVED, or (b) who commented AFTER their latest
+    APPROVED review (a late comment blocks until a human clears it with
+    --participant-ok, logged as participant_cleared)."""
     author = ((d.get("author") or {}).get("login") or "").lower()
     latest = latest_review_states(d.get("reviews"))
-    people, bots = set(latest), set()
+    approved_at, last_said, bots = {}, {}, set()
+    def said(login, when):
+        if login and when and when > last_said.get(login, ""):
+            last_said[login] = when
     for rv in (d.get("reviews") or []):
-        people.add(((rv.get("author") or {}).get("login") or "").lower())
+        who = ((rv.get("author") or {}).get("login") or "").lower()
+        when = rv.get("submittedAt") or ""
+        if rv.get("state") == "APPROVED":
+            approved_at[who] = max(approved_at.get(who, ""), when)
+        else:
+            said(who, when)
+        last_said.setdefault(who, "")
     for c in (d.get("comments") or []):
-        people.add(((c.get("author") or {}).get("login") or "").lower())
+        said(((c.get("author") or {}).get("login") or "").lower(), c.get("createdAt") or "")
     inline = gh_json(["api", "--paginate", f"repos/{REPO}/pulls/{pr}/comments"]) or []
     for c in inline:
         u = c.get("user") or {}
         login = (u.get("login") or "").lower()
-        people.add(login)
+        last_said.setdefault(login, "")
+        said(login, c.get("created_at") or "")
         if u.get("type") == "Bot":
             bots.add(login)
-    return sorted(w for w in people
-                  if w and w not in (author, REVIEWER.lower()) and w not in bots
-                  and not is_bot(w) and latest.get(w) != "APPROVED")
+    cleared = {}
+    for e in ledger:
+        if e.get("pr") == pr and e.get("action") == "participant_cleared":
+            who = (e.get("detail") or "").split(":")[0].strip().lower()
+            cleared[who] = max(cleared.get(who, ""), e.get("ts", ""))
+    out = []
+    for w in sorted(last_said):
+        if not w or w in (author, REVIEWER.lower()) or w in bots or is_bot(w):
+            continue
+        if latest.get(w) != "APPROVED":
+            out.append((w, "not approved"))
+        elif last_said[w] > approved_at.get(w, "") and last_said[w] > cleared.get(w, ""):
+            out.append((w, f"commented after approving ({last_said[w][:16]}) — human must clear"))
+    return out
 
 
-def merge_pr(pr, apply, topology_validated=False, not_chassis=None):
+def merge_pr(pr, apply, topology_validated=False, not_chassis=None, participant_ok=()):
     """Squash-merge (or rebase for large auditable PRs) after verifying preconditions."""
     d = gh_json(["pr", "view", str(pr), "--repo", REPO, "--json",
                  "title,author,mergeable,reviewDecision,isDraft,statusCheckRollup,"
@@ -801,10 +825,18 @@ def merge_pr(pr, apply, topology_validated=False, not_chassis=None):
                            "detail": "approved; merge left to the chassis team"})
         return
     # Rule 8 precondition 6 — every other human participant must have approved.
-    pending = unapproved_participants(pr, d)
+    for who in (participant_ok or []):
+        if apply:   # HUMAN-ONLY: a person read the late comment and judged it non-blocking
+            e = {"pr": pr, "action": "participant_cleared", "date": today(),
+                 "detail": f"{who.lower()}: late comment reviewed by human"}
+            append_ledger(e); ledger.append(dict(e, ts=e.get("ts") or now_ts()))
+        else:
+            ledger = list(ledger) + [{"pr": pr, "action": "participant_cleared",
+                                      "detail": who.lower(), "ts": now_ts()}]
+    pending = unapproved_participants(pr, d, ledger)
     if pending:
-        miss.append("other participant(s) haven't approved: "
-                    + ", ".join("@" + w for w in pending))
+        miss.append("participant gate (Rule 8.6): "
+                    + ", ".join(f"@{w} ({why})" for w, why in pending))
     # Rule 10 — topology changes need recorded deploy+sanity evidence.
     topo = is_topology_pr(files)
     if topo and not topology_validated:
@@ -1360,6 +1392,8 @@ def main():
                     help="after MERGE: close the manual-close issue candidates for PR + log issue_close")
     ap.add_argument("--merge", type=int, metavar="PR",
                     help="squash-merge (rebase if large+auditable) PR after checking preconditions (Rule 8)")
+    ap.add_argument("--participant-ok", metavar="LOGIN", action="append",
+                    help="with --merge: HUMAN-ONLY — clear a participant's post-approval comment (Rule 8.6); logged")
     ap.add_argument("--not-chassis", metavar="REASON",
                     help="with --merge: HUMAN-ONLY override of a false-positive chassis flag (Rule 11); logged")
     ap.add_argument("--topology-validated", action="store_true",
@@ -1413,7 +1447,7 @@ def main():
 
     if args.merge:
         merge_pr(args.merge, args.apply, topology_validated=args.topology_validated,
-                 not_chassis=args.not_chassis)
+                 not_chassis=args.not_chassis, participant_ok=args.participant_ok)
         return
     if args.suggest_reviewers:
         suggest_reviewers(args.suggest_reviewers)

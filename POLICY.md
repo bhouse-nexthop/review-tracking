@@ -28,7 +28,10 @@ at `backports.md`.
      routed to NextHop to own, so it belongs in our queue whether or not anyone
      on our side was requested as a reviewer.
   Every rule applies to both sets identically (the label grants ownership, not
-  an exemption from any gate).
+  an exemption from any gate). That includes the autonomous nudges, on **every**
+  labelled PR (~740 of ~1,735 open in Dec 2026, applied by the repo's
+  `assign_triage_labels` workflow), with **no per-sweep cap**. This is a deliberate
+  decision (2026-12-10). The fetch is paginated, so nothing is silently dropped.
 - **Goal:** keep the queue moving — get stuck PRs unstuck (conflicts, stale
   CI), surface failures to authors, and deep-review the PRs that are actually
   ready, while never spamming authors with repeated identical nudges.

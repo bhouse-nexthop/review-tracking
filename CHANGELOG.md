@@ -171,3 +171,16 @@ Part of the review-tracking policy — see [POLICY.md](POLICY.md) for scope, def
     - Fixed a dangling section reference.
   - **Checklist:** only submodule paths return a pin SHA. In-tree components
     (`sonic-yang-models`, `sonic-frr`) are read from buildimage at the branch.
+- **2026-12-10 (later)** — **Four decisions from the user.**
+  1. **`triage-Nexthop` is uncapped:** every rule, including the autonomous
+     nudges, applies to all ~740 labelled PRs with no per-sweep cap. The fetch is
+     paginated (`--limit 5000`) instead of silently stopping at 200.
+  2. **Skip/xfail for a product bug tracked in another repo:** a **human judgement
+     call, strongly discouraged**. The agent still requests a fix, escalates with
+     the facts, never recommends Approve, and records any human decision in the
+     approval summary.
+  3. **Rule 10 has no exceptions:** brand-new `ansible/` files and verified
+     backports also need deploy + sanity evidence (the latter on the target
+     branch).
+  4. **A comment after approving blocks the participant gate** until a human
+     clears it (`--participant-ok <login>`, logged as `participant_cleared`).
