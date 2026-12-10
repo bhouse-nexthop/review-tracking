@@ -1,12 +1,12 @@
 # review-tracking
 
 Tracking and triage for open-source PRs where a NextHop engineer is a requested
-reviewer. The goal: keep review queues moving (unstick merge conflicts and stale
+reviewer, or that carry the `triage-Nexthop` label (routed to NextHop to own). The goal: keep review queues moving (unstick merge conflicts and stale
 CI, surface failures to authors, deep-review the PRs that are actually ready)
 **without** repeating nudges — every action is recorded and gated.
 
 - **[POLICY.md](POLICY.md)** — the canonical, repo-agnostic policy & procedure
-  (sweep workflow, Rules 1–5, the action-ledger idempotency model, follow-up
+  (sweep workflow, Rules 1–11, the action-ledger idempotency model, follow-up
   procedure, comment templates, affiliation resolution).
 - **Per-target subdirectories** — one per tracked upstream repo. First target:
   - **[sonic-mgmt-prs/](sonic-mgmt-prs/)** — `sonic-net/sonic-mgmt`, reviewer

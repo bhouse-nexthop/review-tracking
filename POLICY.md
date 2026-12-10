@@ -13,9 +13,14 @@ and helpers live under that repo's subdirectory (e.g. `sonic-mgmt-prs/`).
 
 ## 1. Scope
 
-- **Input:** open PRs on a target repo where a configured GitHub login is a
-  *requested reviewer* (first tracked target: `sonic-net/sonic-mgmt`,
-  reviewer `bhouse-nexthop`).
+- **Input:** the union of two sets of open PRs on a target repo (first tracked
+  target: `sonic-net/sonic-mgmt`, reviewer `bhouse-nexthop`):
+  1. PRs where a configured GitHub login is a *requested reviewer*;
+  2. PRs carrying the **`triage-Nexthop`** label. That label means the PR has been
+     routed to NextHop to own, so it belongs in our queue whether or not anyone
+     on our side was requested as a reviewer.
+  Every rule applies to both sets identically (the label grants ownership, not
+  an exemption from any gate).
 - **Goal:** keep the queue moving — get stuck PRs unstuck (conflicts, stale
   CI), surface failures to authors, and deep-review the PRs that are actually
   ready, while never spamming authors with repeated identical nudges.
@@ -27,6 +32,8 @@ and helpers live under that repo's subdirectory (e.g. `sonic-mgmt-prs/`).
   refresh the findings doc + ledger, commit, push, and stop. (The mechanical hygiene
   nudges — conflict pings, `/azp run`, CI-fail and commit-message notices — stay
   autonomous; they surface state and never render a positive verdict.)
+- **Team ownership:** chassis PRs belong to the chassis team — we may review them
+  but never merge them (Rule 11).
 
 ---
 
@@ -97,7 +104,7 @@ repeated pings and repeated `/azp run`. Concretely:
 
 ## 4. Sweep procedure (run each cycle)
 
-1. **Fetch** all requested-reviewer PRs + per-PR CI status, reviews, mergeable,
+1. **Fetch** all requested-reviewer PRs **and** all `triage-Nexthop`-labelled PRs (§1) + per-PR CI status, reviews, mergeable,
    changed files, head SHA.
 2. **Resolve mergeability.** GitHub computes `mergeable` lazily — the first
    query often returns `UNKNOWN`. Query once to trigger computation, then
@@ -319,8 +326,30 @@ elif CI == PENDING:                  -> no-op (a run is in flight; wait for next
     can be too short under load and wastes time otherwise. Please gate it on the
     actual readiness condition instead, e.g. `<until/retries or wait_until>`. Happy
     to re-review once it polls for readiness rather than sleeping."
+- **Red flag — skipping a test is not a fix; fix the test.** A PR that adds a
+  `skip`, `skipif`, `xfail`, `conditional_mark` skip/xfail entry, an
+  `is_vs_device`/platform early-return, or otherwise stops a test from running
+  in order to make a **failing or flaky** test go green is hiding the problem,
+  not solving it. **Request changes** (blocking): ask the author to fix the
+  test (or the product bug it exposes) instead, and name the root cause if the
+  review shows it. Don't recommend Approve on a skip-to-green PR, however small.
+  - **Not a skip-to-green (fine):** an *applicability* gate — the test genuinely
+    does not apply to that platform/topology/ASIC because the feature isn't
+    supported there (e.g. a feature test restricted to the ASICs that implement
+    the feature). The test: would the test *pass* on that target if the bug were
+    fixed? If yes, it's masking a failure → push back. If the feature simply
+    doesn't exist there, the gate is legitimate.
+  - **Removing a skip/xfail** (re-enabling a test) is welcome; review it as a
+    normal change.
+  - **Reply template:** "This skips/xfails `<test>` on `<target>` rather than
+    fixing it, which hides the failure and any future regression there. Please
+    fix the underlying issue (`<root cause if known>`) so the test passes, rather
+    than skipping it. If the test genuinely doesn't apply to `<target>` (feature
+    not supported), please say so in the description and we'll treat it as an
+    applicability gate."
 - **Red flag — `xfail`/`skip` justified by an external issue: verify the issue is
-  genuinely still live.** A PR that marks a test `xfail`/`skip` "due to issue #N"
+  genuinely still live.** This applies to the narrow cases the rule above leaves
+  standing (e.g. the fix belongs to another repo and is tracked there). A PR that marks a test `xfail`/`skip` "due to issue #N"
   is only valid while #N actually reproduces. Don't take a nominally-**open**
   issue at face value — a long-stale issue with little recent community traffic
   (for a bug that, if real, would affect many) is a strong signal it may already be
@@ -500,6 +529,17 @@ only nudge authors and surface state, they never render a positive verdict.)
      PR on NextHop-only approvals. Resolve affiliation per §8; NextHop = profile
      company "NextHop", a `-nexthop` login, or an `@nexthop.ai` email.
   5. Linked issues noted for close-on-merge (Rule 6).
+  6. **Every other human participant has approved.** If anyone besides the PR
+     author and us has engaged on the PR — a review of any state, an inline/line
+     comment, or a top-level comment (bots excluded) — that person's **latest
+     review must be APPROVED** before we merge. A reviewer who only commented has
+     not signed off; a later APPROVE from someone else does not cover them. Until
+     each one approves, the PR is **Blocked (awaiting <login>)**: ask them
+     directly whether their concerns are resolved and whether they'll approve.
+     We never merge over another participant's silence, and never because their
+     comment "looks addressed" to us.
+  7. **Not a chassis PR** (Rule 11) — those are never merged by us.
+  8. **Topology changes carry their extra evidence** (Rule 10).
   The agent never merges on a third-party approval alone without these met; when
   in doubt, leave it for the human.
 - **Finding a cross-company reviewer (for our own PRs).** When a NextHop-authored
@@ -605,6 +645,60 @@ message is what we *prefer* for the permanent record, so encourage good ones.
   and do not merge until resolved.
 - Record a `commit_msg_notice` when we leave a policy comment (idempotent: once
   per PR unless the messages regress).
+
+### Rule 10 — Topology files: stricter review (higher blast radius)
+A topology change is riskier than a test change: it alters how testbeds are
+deployed and what every test running on that topology sees, so a mistake breaks
+many tests on many testbeds at once — and the PR-gate CI deploys only a few
+topologies, so a green check says little.
+
+- **What counts:** any PR that adds or modifies topology definitions or the code
+  that builds them — `ansible/vars/topo_*.yml`, `ansible/vars/topology/**`,
+  testbed definitions (`ansible/testbed*.{csv,yaml}`, `ansible/vars/testbed*`),
+  topology generation/deploy code (`ansible/library/topo_facts.py`,
+  `ansible/roles/vm_set/**`, `ansible/testbed-cli.sh`, `ansible/config_sonic_basedon_testbed.yml`),
+  and topology-keyed defaults (`ansible/group_vars/**` entries keyed by topo).
+  `sweep.py` flags these (`TOPO_FILE_RE`); confirm by reading the diff.
+- **Always a deep review**, whatever the size — never a skim, never "trivial".
+- **No vendor-own-hardware or trust shortcut.** The Rule 4 vendor-own-hardware
+  exception and a High/Expert author trust level do **not** waive anything here.
+  The only exception is a **brand-new topology file** that no existing testbed,
+  test or conditional mark references yet, which can't break anyone.
+- **Modifying an existing topology → check who uses it.** List the testbeds and
+  tests keyed on that topology (grep `topo_name`/`topology(...)`/conditional
+  marks), and judge whether the change alters VM/port/VLAN/IP layout those
+  depend on. A layout change to a shared topology is **Get another opinion** at
+  minimum, with the topology's owners recruited.
+- **Evidence required before merge:** proof the topology actually deploys
+  (`add-topo`/`deploy-mg` succeeding on a real or KVM testbed) **and** a passing
+  sanity run on it. If CI deployed that exact topology, name the job instead.
+  Without it, post a blocking `evidence_request`.
+- **Backports of topology changes** follow the same bar; the verified-backport
+  exception still requires the target branch to have every topology dependency.
+- **Merge:** `sweep.py --merge` refuses a topology PR unless `--topology-validated`
+  is passed, which the agent only passes once the evidence above is recorded in
+  the approval summary.
+
+### Rule 11 — Chassis PRs belong to the chassis team: review, never merge
+Chassis-related PRs (and their linked issues) are owned by the chassis team.
+
+- **What counts:** a PR that touches chassis/VOQ/T2 code or tests — paths or
+  titles matching `chassis`, `supervisor`, `linecard`/`line_card`, `voq`,
+  `t2` topologies (`topo_t2*`, `topology("t2")`), `macsec` on chassis — or that
+  carries a chassis label, or that the chassis team already owns per its
+  reviewers. `sweep.py` flags these (`CHASSIS_RE`); confirm by reading it, since
+  a passing mention of "chassis" in a shared helper doesn't make it theirs.
+- **We may:** deep-review, post review comments, request changes, and run the
+  autonomous hygiene nudges (conflict ping, `/azp run`, CI-fail, commit-message).
+  If a human tells us to approve one, we post the APPROVE review and the approval
+  summary comment.
+- **We never merge it** — not even with every precondition met. "Approve ⇒ merge"
+  (Rule 8) does **not** apply: approval is our review verdict, and the merge is
+  the chassis team's call. Say so in the approval summary ("merge left to the
+  chassis team"). `sweep.py --merge` refuses chassis PRs.
+- **We don't close their linked issues** (Rule 6) — that's the chassis team's call.
+- In `review-findings.md`, tag these rows **[chassis]** and drop them once we've
+  posted our review (approve or request changes) — the rest is theirs.
 
 ## 6. State transitions (lifecycle of one PR)
 
@@ -829,3 +923,17 @@ of our actions it follows**, so the re-evaluation is actionable at a glance.
   comment/review timeline, so a silent rebase/fix would otherwise get nagged
   instead of re-evaluated (this correctly re-surfaced #17940, whose author had
   pushed a fix with no comment). Net effect this sweep: tickler burst 15→2.
+- **2026-12-10** — four rule changes plus a scope change. (1) **Every other participant
+  has to approve before a merge (Rule 8, precondition 6):** if anyone besides the author
+  and us has reviewed or commented, their latest review must be APPROVED before we
+  merge. An APPROVE from someone else doesn't cover them. (2) **Topology files get
+  their own stricter ruleset (Rule 10):** always deep-reviewed, no vendor or trust
+  shortcut, a usage check when an existing topology changes, and deploy-plus-sanity
+  evidence before a merge. `--merge` refuses without `--topology-validated`.
+  (3) **Chassis PRs belong to the chassis team (Rule 11):** we review them and may
+  approve them on human instruction, but we never merge them or close their issues.
+  `--merge` refuses them. (4) **Skipping a test is not a fix (Rule 4 red flag):** a
+  skip or xfail added to turn a failing test green gets a blocking request to fix the
+  test instead. Genuine applicability gates are still allowed. (5) **Scope (§1):** the
+  sweep also takes in every open PR labelled `triage-Nexthop`, which routes the PR to
+  NextHop, whether or not we were requested as a reviewer.

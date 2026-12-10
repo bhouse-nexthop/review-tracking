@@ -34,6 +34,14 @@ ROOT = os.path.dirname(HERE)                       # the per-repo dir (sonic-mgm
 LEDGER = os.path.join(ROOT, "actions.jsonl")
 
 STALE_DAYS = 14
+TRIAGE_LABEL = os.environ.get("REVIEW_TRIAGE_LABEL", "triage-Nexthop")
+# Rule 10 — topology definitions / testbed-deploy code (higher blast radius).
+TOPO_FILE_RE = re.compile(
+    r'^ansible/(vars/topo_[^/]*\.ya?ml$|vars/topology/|testbed[^/]*\.(csv|ya?ml)$|'
+    r'vars/testbed|library/topo_facts\.py$|roles/vm_set/|testbed-cli\.sh$|'
+    r'config_sonic_basedon_testbed\.yml$)')
+# Rule 11 — chassis-team-owned PRs (heuristic; confirm by reading the PR).
+CHASSIS_RE = re.compile(r'chassis|supervisor|line_?card|\bvoq\b|topo_t2|(^|[^a-z0-9])t2([^a-z0-9]|$)', re.I)
 ESCALATE_DAYS = 14
 
 PING_TMPL = ("Hi @{author}, this PR currently has merge conflicts with the target "
@@ -411,10 +419,13 @@ def last_fail_ts(checks):
 
 
 def fetch_prs():
+    # Scope (POLICY §1): requested-reviewer PRs UNION PRs labelled triage-Nexthop.
     prs = gh_json(["pr", "list", "--repo", REPO, "--search",
                    f"review-requested:{REVIEWER}", "--state", "open",
                    "--json", "number", "--limit", "200"]) or []
-    nums = [p["number"] for p in prs]
+    prs += gh_json(["pr", "list", "--repo", REPO, "--label", TRIAGE_LABEL,
+                    "--state", "open", "--json", "number", "--limit", "200"]) or []
+    nums = sorted({p["number"] for p in prs})
     # trigger mergeable computation (lazy), then fetch full detail
     for n in nums:
         subprocess.run(["gh", "pr", "view", str(n), "--repo", REPO,
@@ -614,11 +625,46 @@ def compose_squash_message(d, commits):
     return subject, body
 
 
-def merge_pr(pr, apply):
+def is_topology_pr(files):
+    """Rule 10: paths of topology/testbed files the PR touches."""
+    return [f for f in files if TOPO_FILE_RE.search(f)]
+
+
+def is_chassis_pr(d, files):
+    """Rule 11: reasons this looks like a chassis-team PR (empty list = not chassis)."""
+    why = [f"label `{l['name']}`" for l in (d.get("labels") or [])
+           if "chassis" in l.get("name", "").lower()]
+    if CHASSIS_RE.search(d.get("title") or ""):
+        why.append("title")
+    why += [f"file {f}" for f in files if CHASSIS_RE.search(f)]
+    return why
+
+
+def unapproved_participants(pr, d):
+    """Rule 8 precondition 6: humans other than the author and us who reviewed or
+    commented (incl. inline line comments) but whose latest review isn't APPROVED."""
+    author = (d.get("author") or {}).get("login", "")
+    latest, people = {}, set()
+    for rv in sorted(d.get("reviews") or [], key=lambda r: r.get("submittedAt") or ""):
+        who = (rv.get("author") or {}).get("login")
+        if who and rv.get("state") != "COMMENTED":
+            latest[who] = rv.get("state")
+        people.add(who)
+    for c in (d.get("comments") or []):
+        people.add((c.get("author") or {}).get("login"))
+    inline = gh_json(["api", "--paginate", f"repos/{REPO}/pulls/{pr}/comments"]) or []
+    for c in inline:
+        people.add((c.get("user") or {}).get("login"))
+    return sorted(w for w in people
+                  if w and w not in (author, REVIEWER) and not is_bot(w)
+                  and latest.get(w) != "APPROVED")
+
+
+def merge_pr(pr, apply, topology_validated=False):
     """Squash-merge (or rebase for large auditable PRs) after verifying preconditions."""
     d = gh_json(["pr", "view", str(pr), "--repo", REPO, "--json",
                  "title,author,mergeable,reviewDecision,isDraft,statusCheckRollup,"
-                 "additions,deletions,headRefName,baseRefName,reviews"])
+                 "additions,deletions,headRefName,baseRefName,reviews,comments,labels,files"])
     if not d:
         raise SystemExit(f"PR #{pr} not found")
     # mergeable is lazy: re-poll a few times if UNKNOWN
@@ -653,6 +699,23 @@ def merge_pr(pr, apply):
         if not cross:
             miss.append(f"NextHop-authored PR ({author_login}) lacks a non-NextHop "
                         f"approval (COI) — run: sweep.py --suggest-reviewers {pr}")
+    files = [f["path"] for f in (d.get("files") or [])]
+    # Rule 11 — chassis PRs: review only, never merge (chassis team's call).
+    chassis = is_chassis_pr(d, files)
+    if chassis:
+        print(f"#{pr}: NOT merging — chassis-team PR (Rule 11: review, never merge): "
+              f"{', '.join(chassis[:5])}")
+        return
+    # Rule 8 precondition 6 — every other human participant must have approved.
+    pending = unapproved_participants(pr, d)
+    if pending:
+        miss.append("other participant(s) haven't approved: "
+                    + ", ".join("@" + w for w in pending))
+    # Rule 10 — topology changes need recorded deploy+sanity evidence.
+    topo = is_topology_pr(files)
+    if topo and not topology_validated:
+        miss.append(f"topology files changed ({', '.join(topo[:3])}) — Rule 10 evidence "
+                    "required; pass --topology-validated once recorded")
     if miss:
         print(f"#{pr}: NOT merging — preconditions unmet: {'; '.join(miss)}")
         return
@@ -991,6 +1054,11 @@ def close_issues_for_merged_pr(pr, apply):
         raise SystemExit(f"PR #{pr} not found")
     if not d.get("mergedAt"):
         raise SystemExit(f"PR #{pr} is not merged ({d.get('state')}); refusing to close issues")
+    files = [f["path"] for f in (gh_json(["pr", "view", str(pr), "--repo", REPO,
+                                          "--json", "files,labels"]) or {}).get("files") or []]
+    if is_chassis_pr(d, files):
+        print(f"#{pr}: chassis-team PR — leaving its linked issues to the chassis team (Rule 11)")
+        return
     refs = extract_issue_refs(d.get("body"), d.get("title"))
     default = (d.get("baseRefName") in ("master", "main"))
     cands, autos, notes = close_candidates(refs, merged_to_default=default)
@@ -1208,6 +1276,8 @@ def main():
                     help="after MERGE: close the manual-close issue candidates for PR + log issue_close")
     ap.add_argument("--merge", type=int, metavar="PR",
                     help="squash-merge (rebase if large+auditable) PR after checking preconditions (Rule 8)")
+    ap.add_argument("--topology-validated", action="store_true",
+                    help="with --merge: Rule 10 deploy+sanity evidence for a topology PR is recorded")
     ap.add_argument("--commits", action="store_true",
                     help="report commit-message hygiene across the queue (Rule 9)")
     ap.add_argument("--suggest-reviewers", type=int, metavar="PR",
@@ -1258,7 +1328,7 @@ def main():
         return
 
     if args.merge:
-        merge_pr(args.merge, args.apply)
+        merge_pr(args.merge, args.apply, topology_validated=args.topology_validated)
         return
     if args.suggest_reviewers:
         suggest_reviewers(args.suggest_reviewers)
