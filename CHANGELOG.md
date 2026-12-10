@@ -204,3 +204,16 @@ Part of the review-tracking policy — see [POLICY.md](POLICY.md) for scope, def
      checks (`ci_freshness_ts`).
   2. **The participant gate counted bot-command comments** (`/easycla`, `/azp run`)
      as participation. Single-line `/…` comments are now ignored.
+- **2026-12-10 (later)** — **Every deep review is posted as brb (Brad's Review Bot),
+  including "no findings"** (Rule 4 posting rules):
+  - **Identity:** each review opens with the identity line
+    (`**brb** (Brad's Review Bot) — round N on <head>, against origin/master <base>`).
+  - **Review type:** a blocking ask is posted as `REQUEST_CHANGES`; anything else
+    is a `COMMENT` review with the findings or a short "checked, nothing found"
+    note.
+  - **Suggested approvals are never posted:** no `APPROVE` event, no
+    LGTM/approve wording. They stay internal. Real approvals still need Brad's
+    explicit instruction (Rule 8).
+  - **Pinning and ledger:** each review is pinned to the reviewed head SHA. New
+    ledger type `review_comment` (not a hand-off). The Rule 8 approval-summary
+    comment also carries the brb line.

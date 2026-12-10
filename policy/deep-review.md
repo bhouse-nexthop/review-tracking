@@ -76,6 +76,34 @@ Part of the review-tracking policy — see [POLICY.md](../POLICY.md) for scope, 
     (`POST /repos/<repo>/pulls/<n>/reviews`, `event=REQUEST_CHANGES`); `gh pr
     review --request-changes` works too but uses GraphQL, which gets throttled
     first under load (prefer REST). Log it as `changes_requested` / `evidence_request`.
+  - **Every deep review is posted, as brb, including "no findings".** Once a
+    review is synthesized, its result goes on the PR as one GitHub review:
+    - **Identity line first, always.** The body opens with
+      `**brb** (Brad's Review Bot) — round <N> on \`<head7>\`, against \`origin/master\` \`<base7>\`.`
+      The account is Brad's but the review isn't hand-written by him, so the
+      author knows who they're replying to. One identity line per review; inline
+      comments and thread replies don't repeat it. Round 1 is the first brb review
+      of the PR, and each re-review after new commits increments it.
+    - **Request changes / evidence request / other-opinion ask** →
+      `event=REQUEST_CHANGES` with the itemized body (above). "Hold until the
+      product lands" cases say so plainly and name the PRs being waited on.
+    - **Everything else** (non-blocking findings, or none at all) →
+      `event=COMMENT`, with the findings, or, when there are none, a short
+      "No findings" note saying what brb checked (e.g. product facts against
+      buildimage at `<pin>`, callers of the touched helpers, existing threads).
+      An author is better served by "checked, nothing found" than by silence.
+    - **A suggested approval is NEVER posted.** "Approve" in a brief is internal
+      decision support for Brad (it lives in `review-findings.md`). The posted
+      COMMENT review never uses `event=APPROVE` and never says "approve", "LGTM",
+      "ready to merge" or anything implying sign-off. A real approval only ever
+      happens on Brad's explicit instruction (Rule 8). Rule 8 merge blockers
+      (participants who haven't approved) are internal too.
+    - **Pin to the reviewed head:** post with `commit_id=<head SHA reviewed>`. If
+      the PR head moved since the review, don't post; re-review instead.
+    - **Ledger:** `changes_requested` / `evidence_request` / `opinion_request` for
+      blocking reviews (hand-offs), `review_comment` for COMMENT reviews (not a
+      hand-off: the PR stays in `review-findings.md` until Brad decides). Record
+      `deep_review` (with the SHA) first.
 
 - **Conflict/duplication seeding:** compute changed-file overlap across the
   eligible set deterministically; use that to seed fields 7–8, then reason over

@@ -106,7 +106,8 @@ only nudge authors and surface state, they never render a positive verdict.)
   don't rewrite individual commit messages (if one is inadequate, that's a
   Rule 9 comment, not a block).
 - **Approval summary comment (required whenever we approve).** When we approve a
-  PR, post a short comment recording **how we reached that conclusion**, so the
+  PR, post a short comment (opening with the brb identity line, see
+  [deep-review.md](deep-review.md)) recording **how we reached that conclusion**, so the
   rationale is on the public record and others can see what our approval did (and
   didn't) rest on. Include:
   1. **PR type** — bug fix / feature / new test / test improvement / backport / doc.
