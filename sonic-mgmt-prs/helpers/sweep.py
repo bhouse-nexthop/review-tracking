@@ -365,19 +365,32 @@ def has_write_access(login):
     return d.get("permission") in ("write", "maintain", "admin")
 
 
+CI_PIPELINE_PREFIX = "Azure.sonic-mgmt"   # the real PR-test pipeline
+
+
+def ci_freshness_ts(checks):
+    """When the real test pipeline last completed. Bot/meta checks (EasyCLA,
+    check_label_auth, pre_cherry_pick…) re-run on label/comment events and must not
+    make stale CI look fresh. Falls back to non-SKIPPED checks if no pipeline check."""
+    pipe = [c.get("completedAt") or "" for c in checks or []
+            if (c.get("name") or c.get("context") or "").startswith(CI_PIPELINE_PREFIX)]
+    if not pipe:
+        pipe = [c.get("completedAt") or "" for c in checks or []
+                if c.get("conclusion") not in ("SKIPPED", "NEUTRAL")]
+    return max(pipe, default="")
+
+
 def ci_state(checks):
-    """Return (state, last_completed_iso)."""
+    """Return (state, last_completed_iso) — the timestamp is the PIPELINE's (see
+    ci_freshness_ts), so 'stale CI' (Rule 2) means the tests themselves are stale."""
     if not checks:
         return ("none", "")
-    last = ""
+    last = ci_freshness_ts(checks)
     fail = pend = succ = 0
     for c in checks:
         st = c.get("state")           # StatusContext
         concl = c.get("conclusion")   # CheckRun
         status = c.get("status")
-        comp = c.get("completedAt") or ""
-        if comp and comp > last:
-            last = comp
         if st:
             if st == "SUCCESS":
                 succ += 1
@@ -748,6 +761,12 @@ def is_chassis_pr(d, files):
     return why
 
 
+def is_bot_command(body):
+    """A comment that is only a bot command (single line starting with '/')."""
+    b = (body or "").strip()
+    return bool(b) and b.startswith("/") and "\n" not in b
+
+
 def unapproved_participants(pr, d, ledger=()):
     """Rule 8 precondition 6. Returns [(login, why)] for humans other than the author
     and us who reviewed or commented (incl. inline line comments) and either
@@ -769,6 +788,8 @@ def unapproved_participants(pr, d, ledger=()):
             said(who, when)
         last_said.setdefault(who, "")
     for c in (d.get("comments") or []):
+        if is_bot_command(c.get("body")):
+            continue                     # "/azp run", "/easycla" etc. aren't participation
         said(((c.get("author") or {}).get("login") or "").lower(), c.get("createdAt") or "")
     inline = gh_json(["api", "--paginate", f"repos/{REPO}/pulls/{pr}/comments"]) or []
     for c in inline:

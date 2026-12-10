@@ -195,3 +195,12 @@ Part of the review-tracking policy — see [POLICY.md](POLICY.md) for scope, def
   change they were only blocked at merge, so the sweep would have nudged the 111
   draft `triage-Nexthop` PRs. They're now excluded at the fetch (`draft:false`),
   leaving 632 labelled PRs.
+- **2026-12-10 (later)** — **Two `sweep.py` fixes found by the first deep-review batch.**
+  1. **CI freshness used the latest completion of *any* check,** so bot/meta checks
+     (EasyCLA, `check_label_auth`, `pre_cherry_pick`) that re-run on label or comment
+     events made months-old CI look fresh. PRs were then sent to deep review instead
+     of `/azp run` (#25058: pipeline last ran 2026-07-07, looked fresh from 2026-12-04
+     bot checks). Freshness now comes only from the `Azure.sonic-mgmt` pipeline
+     checks (`ci_freshness_ts`).
+  2. **The participant gate counted bot-command comments** (`/easycla`, `/azp run`)
+     as participation. Single-line `/…` comments are now ignored.
