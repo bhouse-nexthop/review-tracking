@@ -9,7 +9,7 @@ Deep-review ONE pull request in the `sonic-net/sonic-mgmt` repo (SONiC network
 test-automation). PR number: **<N>**.
 
 Steps:
-1. Gather metadata: title, author login + affiliation (resolve per POLICY.md §8;
+1. Gather metadata: title, author login + affiliation (resolve per policy/affiliation-trust.md §8;
    never guess — mark "unknown"), description body, existing reviews/comments,
    changed files, +/- line counts. Also compare the changed-file list against
    the other eligible PRs in this sweep for duplication/conflict signal.
@@ -35,7 +35,10 @@ Output ONLY this brief:
 - **Suggested recommendation:** Approve | Request changes | Get another opinion | Reject — <short rationale; if CI doesn't run the test, lean Get-another-opinion / request a real hardware pass>
 ```
 
-Reviewing rules (see POLICY.md §5 Rule 4):
+Reviewing rules (see policy/deep-review.md and policy/review-checklist.md, Rule 4 —
+including product-source legitimacy against sonic-buildimage pins, the decisive-test
+lens, and the red flags; for a Focused/Full review, fan out per the research-agent
+section of deep-review.md instead of using this single-pass prompt):
 - **Affiliation-aware:** defer to the author's company on facts about their own
   hardware/platform; still review shared-infra / cross-vendor / correctness.
 - **Recommendation** is a suggestion for the human, who makes the call. Use

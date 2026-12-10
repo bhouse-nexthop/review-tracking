@@ -1,0 +1,181 @@
+# Deep review: process, brief & research agents (Rule 4, part 1)
+
+Part of the review-tracking policy — see [POLICY.md](../POLICY.md) for scope, definitions and the index.
+
+### Rule 4 — Fresh PR → deep review
+- **Trigger:** `MERGEABLE`, CI = PASS, fresh (within 2 weeks), and no
+  `deep_review` for the current head SHA.
+- **Action:** produce a **review brief** (one per PR) and record `deep_review`.
+  Present briefs to the human; do not approve.
+- **Start from the scaffold.** `helpers/sweep.py --scaffold-review <PR>` (or
+  `--scaffold-eligible` for the whole eligible set) prints a brief skeleton with
+  every mechanically-derivable field pre-filled — author/affiliation/trust,
+  file/LOC/complexity, formal reviews, **inline threads** (so you don't hand-run
+  the `pulls/<n>/comments` query), parsed linked issues, peer-PR file overlap, and
+  a **CI-runs-the-test heuristic** (scans the added diff for `is_vs_device`/
+  `skipif`/`conditional_mark`/topology gates). The four judgment fields
+  (matches-description, conflict/dup read, reviewer notes, recommendation) and the
+  CI verdict are left as `_TODO_` for you to fill **after reading the diff** — the
+  heuristic is a starting flag, never the final answer.
+- **Read the INLINE review comments, not just the review state.** A review can be
+  recorded as `COMMENTED` while its **inline/line comments are substantive change
+  requests** (a maintainer often comments rather than formally "Request changes").
+  Always pull the line comments **and** the review bodies — `gh api
+  repos/<repo>/pulls/<n>/comments` (inline) and `.../pulls/<n>/reviews` (bodies) —
+  read each, and judge **whether it's been addressed or is still open** (look for a
+  later commit / "done" reply / the code now matching the ask). **Never approve
+  over an unresolved substantive review comment from a maintainer/SME** — defer to
+  them; the PR stays with the author until those are resolved. (E.g. #24649: lolyu
+  has open inline asks — drop the mock fixtures / run on a real dualtor testbed,
+  use the toggle marks, add port-counter steps — plus a CodeQL uninitialized-var
+  flag; that's not an Approve.)
+- **Brief fields:** (1) description summary; (2) existing reviews/comments — incl.
+  the inline threads above, each marked addressed vs open;
+  (3) author affiliation + **trust level** (see §8 / §8.1); (4) type — Bug fix / Feature enhancement /
+  New test suite / mix; (5) complexity — Low/Med/High; (6) matches description?
+  — Yes/Partial/No + note; (7) conflict likelihood vs other open PRs (name
+  overlaps); (8) duplication likelihood (name suspected dup or "none seen");
+  (9) **linked issue(s)** and their close-on-merge disposition (see Rule 6);
+  (9b) **CI actually exercises the test?** — does the VS/KVM PR-gate CI really
+  *run* the added/changed test, or is it **skipped** (hardware-only, `is_vs_device`
+  early-skip, platform/ASIC gating, a topology marker the CI doesn't cover such as
+  `t2`/dualtor, a `conditional_mark` skip, `skipif`, or manual/allure-only)? Report
+  **Yes / No / Partial / N-A (not a test)**. **If No/Partial, that is a red flag:**
+  the green check did *not* validate the test logic, so the PR needs deeper manual
+  review (read the test as if untested) and the recommendation should lean to
+  **Get another opinion** (or request a hardware run / proof of a real pass).
+  (10) a one-line reviewer flag; and (11) an **overall recommendation** —
+  one of **Approve** / **Request changes** / **Get another opinion** /
+  **Reject** — with a short rationale. The recommendation is a *suggestion* for
+  the human reviewer (who still makes the call); use **Get another opinion**
+  when it turns on domain expertise we lack or touches shared infra broadly,
+  and **Reject** only when the change is wrong/harmful or duplicates/forecloses
+  a better approach.
+  - **"Get another opinion" is never a silent bucket.** If we recommend it, we must
+    **post our review notes on the PR** (the specific concern + the exact question we
+    want a second opinion on) **and** either **recruit the relevant reviewer/SME**
+    (@-mention or add-reviewer) or **defer to an existing engaged reviewer** (name
+    them + summarize their open items). Never park a PR as "needs another opinion"
+    without the author/community seeing *why* and *who* we're asking. Record
+    `opinion_request`. (Same anti-silent-state principle as the hardware-evidence and
+    change requests — and if an existing reviewer already has open inline comments,
+    that's a change-request to address them, not a fresh opinion ask.)
+  - **When the recommendation is to post a request** (Request changes, evidence
+    request, or another-opinion ask), the brief MUST include a concrete
+    **"Requested changes (to post)"** block — the specific, itemized asks written
+    as what we will actually comment, not a terse one-line summary. The
+    review-findings entry should read like the comment we're about to send (file/
+    function/line specifics, the exact fixes), so there's no gap between the doc
+    and what the author receives. The index "Why" stays terse; the brief carries
+    the full request.
+  - **Post requests as a formal, blocking "Request changes" review — not a plain
+    comment.** A change request, hardware-evidence request, or other-opinion ask
+    is submitted as a GitHub **Request changes** review so it is **blocking** and
+    must be **intentionally addressed or dismissed** by a reviewer — a plain
+    comment can be scrolled past and missed. Submit via the REST reviews endpoint
+    (`POST /repos/<repo>/pulls/<n>/reviews`, `event=REQUEST_CHANGES`); `gh pr
+    review --request-changes` works too but uses GraphQL, which gets throttled
+    first under load (prefer REST). Log it as `changes_requested` / `evidence_request`.
+
+- **Conflict/duplication seeding:** compute changed-file overlap across the
+  eligible set deterministically; use that to seed fields 7–8, then reason over
+  the diffs.
+
+## Research agents — fanning a deep review out
+
+A deep review is research: reading the diff, checking product facts in
+sonic-buildimage, sweeping callers of a shared fixture, checking whether an
+`xfail`'s issue still reproduces, verifying a backport's parity. Independent
+questions like these run in **parallel subagents**, each with one lens. The
+orchestrator (the main session) owns the brief, the synthesis, the
+recommendation, the ledger and everything posted to GitHub. (Approach adapted
+from the `review-sonic-pr` skill.)
+
+### Size the fan-out by what the diff touches
+
+| Tier | When | Agents |
+|---|---|---|
+| **Inline** | ≤ ~5 files with no new test logic: a `conditional_mark` entry, an hwsku allow-list line, a doc, a constant. **Never** for `ansible/` (Rule 10) or shared test infra. | None. The orchestrator reviews it directly against [review-checklist.md](review-checklist.md). |
+| **Focused** | One test module or feature directory, no shared infra, no `ansible/`. | Two: `tests` (with intent folded in) and `product`. |
+| **Full** | Anything touching `tests/common/**`, a `conftest.py`, shared fixtures, `ansible/` (always Full), a backport claiming parity, or a large or multi-area diff. | The full roster below. |
+
+Agents that can't find anything still cost a full context each, so a small PR
+gets no fan-out. Four checks survive at every tier, the inline one included:
+verify the PR's central claim, run the call-site sweep on anything shared it
+touches, check sibling copies, and check product facts against buildimage.
+
+### The roster (sonic-mgmt)
+
+| Agent | Model | Lens | Reads |
+|---|---|---|---|
+| `intent` | opus | Description vs. effect (both directions); linked issues and Rule 6 disposition; scope creep; title/description/commit hygiene (Rules 7, 9) | [issues.md](issues.md), [pr-hygiene.md](pr-hygiene.md) |
+| `tests` | opus | The decisive-test lens: would it fail if the bug came back, does it assert the thing, topology/platform markers, determinism and sleeps, failure-path cleanup, skip-to-green, CI-coverage verdict (field 9b) | [review-checklist.md](review-checklist.md) § General sonic-mgmt review rules + § Red flags |
+| `product` | opus | Product-source legitimacy: every CLI/DB/syslog/default/hwsku fact the test relies on, checked in `sonic-net/sonic-buildimage` at the pinned submodule commit for the PR's branch; product-PR merge and bump ordering; backport-branch pins | [review-checklist.md](review-checklist.md) § Legitimacy against the product source |
+| `impact` | opus | Blast radius: the call-site sweep over `tests/common`, `conftest.py` and fixtures; sibling copies; multi-ASIC; Rule 10 consumers for `ansible/`; overlap with other open PRs | [review-checklist.md](review-checklist.md), [ansible-topology.md](ansible-topology.md) |
+| `threads` | sonnet | Existing reviews and inline threads: is each addressed in the current code, or still open? Unresolved maintainer asks | [deep-review.md](deep-review.md) § inline comments |
+
+Targeted **research agents** can also be spawned outside a full review, for one
+question that needs a lot of reading: "is issue #N still live?" (the xfail red
+flag), "is #X a faithful backport of #Y?", "who has merged changes under these
+paths?" (finding a cross-company reviewer, Rule 8), "does `show <cmd>` at the
+202505 pin print column Z?". Give each agent one question and one deliverable.
+
+### Brief once, then fan out
+
+1. **The orchestrator writes the shared brief first:** the `sweep.py
+   --scaffold-review <PR>` output, the PR body, the changed-file manifest with
+   +/- per file, the thread inventory, head SHA, base branch, and the
+   buildimage pin SHAs for the components the diff touches. Agents read the
+   brief and **do not re-derive it**.
+2. **Compose each prompt invariant-first** so the shared part is a cache hit:
+   the shared constraints below, then the brief, then the lens's reference
+   sections, then the lens-specific ask last. A PR number or lens name in the
+   opening line breaks caching for every agent.
+3. **Isolated trees.** Each agent works in its own worktree of a sonic-mgmt
+   clone under a **session-scoped** root
+   (`~/.cache/review-tracking/<session-id>/<pr>/wt-<lens>`), and the `product`
+   agent likewise in its own buildimage worktree. Every agent first checks
+   `git rev-parse HEAD` == the PR head. Never `rm -rf` outside your own session
+   root: concurrent sessions share `~/.cache`.
+
+### Shared constraints (first lines of every agent prompt)
+
+- **Do not run the tests, build, or deploy.** These are hardware tests. CI's
+  verdict is the CI-coverage field's job, and real-hardware evidence comes from
+  the author (see [review-checklist.md](review-checklist.md)).
+- **Read-only on GitHub.** Agents never comment, review, label, approve, or
+  write the ledger. They return findings; the orchestrator decides what is
+  posted (Rule 4 posting rules, Rule 8 boundaries).
+- **REST over GraphQL:** use `gh api repos/...`, not `gh pr view`/`gh pr list`.
+  The GraphQL budget is shared across every concurrent session on the token.
+- **Every finding passes the admission bar**
+  ([review-checklist.md](review-checklist.md), the "Not findings here" item): a concrete
+  failure, a named rule, a broken consumer, or an undemonstrated fix. Each
+  finding comes with `file:line` and evidence.
+- **Return three lists:** findings (ranked by severity), **verified clean**
+  (what you checked and found correct, one line each with evidence), and
+  **could not verify** (what you couldn't check, and why). A short finding list
+  means nothing without the verified-clean list next to it.
+- **Scoping yourself out needs a reason about the rule**, not about file
+  extensions. "No product facts asserted" is a claim to justify, not a default.
+
+### Synthesis (orchestrator)
+
+1. Merge and dedupe. When two agents find the same issue independently, treat
+   it as corroborated and keep the strongest citation. When agents disagree,
+   resolve to the narrower true claim, preferring the agent that cited source.
+2. For each finding ask "would I block the merge on this?" Demote anything
+   that wouldn't, and drop it if it falls below what's worth posting.
+3. Fill the brief's judgment fields and the recommendation (Approve / Request
+   changes / Get another opinion / Reject). Anything posted follows the Rule 4
+   posting rules (blocking review, itemized "Requested changes (to post)").
+4. Record `deep_review` in the ledger, update `review-findings.md`, and remove
+   your own session root.
+
+### Concurrency across the queue
+
+Up to two or three PRs are reviewed in parallel, each with its own fan-out.
+Stay within the session's agent-count guideline (typically ≤ 10 agents at once).
+If a sweep's eligible set would exceed it, queue the PRs instead of widening the
+fan-out, and say so in the report to the human.
+

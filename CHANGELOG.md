@@ -1,0 +1,120 @@
+# Policy change log (§11)
+
+Part of the review-tracking policy — see [POLICY.md](POLICY.md) for scope, definitions and the index.
+
+- **2026-06-10** — initial policy. Rules 1–4 established during the first
+  sonic-mgmt sweep; Rule 5 (post-`/azp run` follow-up) and the action-ledger
+  idempotency model added the same day. Rule 6 (issue linkage & manual
+  close-on-merge, incl. cross-repo / missing-keyword detection) added the same
+  day. Rule 7 (fix woefully-inadequate PR titles/descriptions + firm-professional
+  author notice; applies to the whole queue, not just review-ready PRs) added the
+  same day. Rule 8 (squash-by-default merge, rebase exception for large auditable
+  PRs, prefer author commit message, author Signed-off-by, never Co-authored-by,
+  agent merges after human approval) and Rule 9 (commit-message hygiene) added the
+  same day, plus the misleading-vs-inadequate distinction (misleading title /
+  description / commit message → flag & block, never silently rewrite). Added the
+  Rule 4 **CI-coverage** check (does the VS PR-gate actually run the test, or is it
+  skipped → green check ≠ validated → deeper review), the **not-CI-testable →
+  require hardware-pass evidence** rule with the **vendor-own-hardware exception**,
+  and the **approval summary comment** (Rule 8: record type + whether CI ran/passed
+  the test + rationale on every approval). Also: DCO-based signoff detection,
+  Rule 5 re-notify cooldown. Added the SII author→org map as affiliation source #1
+  (§8), and the **author-trust metric** (§8.1: 5 levels Expert/High/Medium/Low/
+  Unproven; primary = merged-PR history, secondary = major-company (score>1500) bump
+  capped at High; Expert is individual-only). **Consolidated to a single human doc:**
+  `review-findings.md` (undated, minimal — only PRs awaiting our action; removed when
+  complete or handed-off) backed by `actions.jsonl`; `review-queue.md` removed.
+  Affiliation now also uses email-domain resolution + org-name canonicalization/dedup.
+- **2026-06-11** — second sweep + tooling iteration. (1) **Re-evaluate accuracy:**
+  replaced the `updatedAt > our-action` proxy (which counted our own comments, the
+  `/azp run` we posted, and CI-bot status as "responses" — 30 flagged when only 3
+  were real) with timeline-based detection of a genuine non-self/non-bot comment or
+  review; same-day responses to date-only ledger entries are excluded as
+  unorderable; the `re-evaluate` report now annotates who/what/when + the action it
+  follows. (2) **Deep-review scaffolder:** `--scaffold-review <PR>` /
+  `--scaffold-eligible` pre-fill all mechanical brief fields (trust, files/LOC,
+  formal + inline review threads, linked issues, peer-PR overlap, CI-runs-the-test
+  heuristic), leaving only judgment fields as `_TODO_`. (3) **Commit & push is now a
+  mandatory sweep step (§4.7):** every change to the ledger/findings/tool/data/docs
+  is committed and pushed — the working tree is never left dirty.
+- **2026-06-16** — third sweep + two clarifications. (1) **Approval is human-initiated
+  (Rule 8 + §1 Boundaries rewritten):** the agent NEVER decides to approve/merge on its
+  own, however ready a PR looks. "Approve ⇒ merge — one step" was being misread as
+  "the agent may approve, and if it does it also merges"; its actual meaning is *once a
+  **human** instructs an approval, execute approval **and** merge together (never
+  approve-and-leave)*. The agent's per-cycle deliverable is `review-findings.md` +
+  ledger (commit/push), then stop; the human reads it and explicitly says which PRs to
+  approve. Mechanical hygiene nudges (conflict ping, `/azp run`, CI-fail / commit-msg
+  notices) stay autonomous — they surface state, never a positive verdict. (2)
+  **`ci_fail_notify` idempotency fix (POLICY §3 compliance):** re-notify now keys off
+  the latest *failing-run* timestamp (`last_fail_ts`) instead of a 3-day wall-clock
+  cooldown, which had re-nudged authors about the **same** failing run once 3 days
+  passed. Removed the unused `NOTIFY_COOLDOWN_DAYS`. (3) **Rule 6 close-on-merge
+  bug (policy + tool):** the classification table said a same-repo reference with
+  **no closing keyword** is a "manual close," and cross-repo "(keyword or not)" — so
+  merging closed issues the PR never claimed to fix. On #24217 this closed the
+  gating issue `#24558` (+ tracking `#24215`), deactivating the just-merged xfail.
+  Fixed: the **closing keyword is the only license to close** — no-keyword mentions
+  are track-only and never closed; only keyword-fixed issues GitHub won't auto-close
+  (cross-repo, or non-default branch) are manual-close candidates. Reopened
+  #24558/#24215 and scrubbed the 5 spurious `issue_close` ledger entries.
+- **2026-07-10** — fourth sweep (first refresh since 06-16; 28 PRs) + a tickler
+  fix. **Tickler now respects the per-episode idempotency of Rules 1 & 5:**
+  `conflict_ping` and `ci_fail_notify` were removed from the tickle set. Re-pinging
+  a still-conflicting PR ("still has merge conflicts") is exactly the auto-re-ping
+  Rule 1 forbids — conflicts surface to the human via `escalate`, not another
+  author ping; and re-nudging a still-failing CI run duplicates the notice Rule 5
+  caps at one per failing episode. Left tickling only the *subjective asks the
+  author must act on* — `changes_requested` / `evidence_request` /
+  `opinion_request`. **Also added author-push awareness:** `tickler_pass` now
+  suppresses a reminder when the author pushed a commit after our last touch (not
+  just when they commented/reviewed) — `responded_since` reads only the
+  comment/review timeline, so a silent rebase/fix would otherwise get nagged
+  instead of re-evaluated (this correctly re-surfaced #17940, whose author had
+  pushed a fix with no comment). Net effect this sweep: tickler burst 15→2.
+- **2026-12-10** — four rule changes plus a scope change. (1) **Every other participant
+  has to approve before a merge (Rule 8, precondition 6):** if anyone besides the author
+  and us has reviewed or commented, their latest review must be APPROVED before we
+  merge. An APPROVE from someone else doesn't cover them. (2) **Topology files get
+  their own stricter ruleset (Rule 10):** always deep-reviewed, no vendor or trust
+  shortcut, a usage check when an existing topology changes, and deploy-plus-sanity
+  evidence before a merge. `--merge` refuses without `--topology-validated`.
+  (3) **Chassis PRs belong to the chassis team (Rule 11):** we review them and may
+  approve them on human instruction, but we never merge them or close their issues.
+  `--merge` refuses them. (4) **Skipping a test is not a fix (Rule 4 red flag):** a
+  skip or xfail added to turn a failing test green gets a blocking request to fix the
+  test instead. Genuine applicability gates are still allowed. (5) **Scope (§1):** the
+  sweep also takes in every open PR labelled `triage-Nexthop`, which routes the PR to
+  NextHop, whether or not we were requested as a reviewer.
+- **2026-12-10 (later)** — **Rule 10 widened to all of `ansible/`.** The stricter
+  topology ruleset now covers any Ansible change (roles, playbooks, modules,
+  templates, vars), not only topology definitions, because all of it deploys or
+  configures testbeds shared by every test. `TOPO_FILE_RE` is now `^ansible/`.
+- **2026-12-10 (later)** — **Rule 4: product-source legitimacy + general sonic-mgmt
+  review rules**, carried over from the `review-sonic-pr` skill (sonic-mgmt profile,
+  completeness and decisive tests, blast radius, platform and runtime, intent, signal
+  rules). Every product fact a test relies on (CLI output, CONFIG_DB/STATE_DB shape,
+  syslog strings, defaults, hwsku names) is checked in upstream
+  `sonic-net/sonic-buildimage` at the submodule commit buildimage **pins** for the
+  PR's branch. A test adapting to a product change waits until that change is merged
+  and bumped. A "fix the test" PR over a real product regression is pushed back.
+  Also added: the decisive-test lens, asserting the thing itself rather than
+  something adjacent, linking the fix, topology-marker fit, failure-path cleanup,
+  multi-ASIC awareness, the call-site sweep for shared fixtures and conftest, and a
+  list of what is not worth posting.
+- **2026-12-10 (later)** — **Policy split into per-area files + research agents.**
+  `POLICY.md` is now the entry point (scope, definitions, index), and each area
+  has its own file under `policy/` (ledger, sweep, nudges, deep-review,
+  review-checklist, issues, pr-hygiene, merge, ansible-topology, chassis,
+  affiliation-trust, artifacts). The change log moved to `CHANGELOG.md`. All §
+  and rule numbers are unchanged, and the content moved verbatim apart from new
+  headings in `review-checklist.md`. **Deep reviews now fan out to research
+  subagents** (`deep-review.md`, adapted from `review-sonic-pr`): Inline/Focused/
+  Full tiers sized by what the diff touches (`ansible/` and shared infra are
+  always Full); `intent`/`tests`/`product`/`impact`/`threads` lenses; a shared
+  brief written once and composed invariant-first; session-scoped worktrees;
+  agents read-only on GitHub, using REST rather than GraphQL; findings returned
+  with verified-clean and could-not-verify lists; the orchestrator synthesizes
+  and posts. Targeted research agents are used for single heavy questions
+  (xfail issue liveness, backport parity, reviewer search, product facts at a
+  pin).

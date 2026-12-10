@@ -402,7 +402,7 @@ def ci_state(checks):
 
 def last_fail_ts(checks):
     """completedAt of the most recent FAILING check, or '' — the 'episode' key for
-    ci_fail_notify idempotency (POLICY §3: re-notify only on a *newer* failing run)."""
+    ci_fail_notify idempotency (policy/ledger.md §3: re-notify only on a *newer* failing run)."""
     last = ""
     for c in checks or []:
         st = c.get("state"); concl = c.get("conclusion")
@@ -489,7 +489,7 @@ def classify_and_plan(detail, ledger):
             azp_ts = last_action_ts(ledger, pr, "azp_run")
             notify_ts = last_action_ts(ledger, pr, "ci_fail_notify")
             fail_ts = last_fail_ts(d.get("statusCheckRollup")) or last or ""
-            # Episode idempotency (POLICY §3): re-notify only when a *newer* failing run
+            # Episode idempotency (policy/ledger.md §3): re-notify only when a *newer* failing run
             # appeared AFTER our last notice. Same failing run we already flagged -> stay
             # silent no matter how many days pass — this is what prevents repeat nudges.
             already_notified = notify_ts and fail_ts <= notify_ts

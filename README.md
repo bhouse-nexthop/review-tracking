@@ -5,9 +5,11 @@ reviewer, or that carry the `triage-Nexthop` label (routed to NextHop to own). T
 CI, surface failures to authors, deep-review the PRs that are actually ready)
 **without** repeating nudges — every action is recorded and gated.
 
-- **[POLICY.md](POLICY.md)** — the canonical, repo-agnostic policy & procedure
-  (sweep workflow, Rules 1–11, the action-ledger idempotency model, follow-up
-  procedure, comment templates, affiliation resolution).
+- **[POLICY.md](POLICY.md)** — entry point of the canonical, repo-agnostic policy:
+  scope, definitions, and an index of the per-area rule files in
+  **[policy/](policy/)** (sweep workflow, ledger idempotency, Rules 1–11, deep
+  review and research agents, merge, affiliation/trust). Change history is in
+  [CHANGELOG.md](CHANGELOG.md).
 - **Per-target subdirectories** — one per tracked upstream repo. First target:
   - **[sonic-mgmt-prs/](sonic-mgmt-prs/)** — `sonic-net/sonic-mgmt`, reviewer
     `bhouse-nexthop`.
@@ -28,12 +30,12 @@ is no `review-queue.md`.
 Deep reviews (Rule 4) are produced separately — start from a pre-filled brief
 skeleton (`helpers/sweep.py --scaffold-review <PR>`, or `--scaffold-eligible` for
 the whole eligible set), fill the judgment fields, then record with
-`helpers/sweep.py --record-review <PR>`. See POLICY.md §5.
+`helpers/sweep.py --record-review <PR>`. See [policy/deep-review.md](policy/deep-review.md) (Rule 4).
 
 **Always commit *and* push.** Every cycle, commit any changes to `actions.jsonl`,
 `review-findings.md`, `helpers/`, `data/`, or the docs and push them — the ledger
 is the system of record and must be durable, never left in a dirty working tree
-(POLICY.md §4.7).
+([policy/sweep.md](policy/sweep.md) §4.7).
 
 Other modes:
 ```bash
