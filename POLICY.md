@@ -264,6 +264,102 @@ elif CI == PENDING:                  -> no-op (a run is in flight; wait for next
   is defined in `bgp_bbr_helpers.py` and imported at line 21 — fine"). Only defer
   things genuinely undeterminable by us (real-hardware behavior, author intent).
   An open "verify …" note that we *could* have checked is a review gap.
+- **Legitimacy against the product source (sonic-buildimage + submodules).**
+  sonic-mgmt tests a product that lives somewhere else, so a test can only be as
+  right as its picture of that product. For everything the PR **asserts or
+  depends on** about the switch, confirm it in the product source, at the
+  revision the test actually runs against:
+  - **Which source.** Upstream `sonic-net/sonic-buildimage` and its submodules
+    are the authority for `sonic-net/sonic-mgmt`. Our private forks and the
+    `nexthop-ai/*` mirrors are **not** the authority. Local checkout:
+    `~/git/sonic-buildimage-upstream`. `git fetch` it and check out the PR's
+    base branch (`master`, or `202411`/`202505`/… for a branch PR) before using
+    it, because a stale tree gives confidently wrong answers. Submodules are
+    not initialized there; init only the one you need with
+    `git submodule update --init src/<component>`, which lands it at the commit
+    **buildimage pins**. That pin, not the submodule's own `master`, is what
+    ships. For a quick lookup without a checkout:
+    `gh api repos/sonic-net/sonic-buildimage/contents/src/<component>?ref=<branch> --jq .sha`
+    gives the pin; then read the file at that SHA from `sonic-net/<component>`.
+  - **Where things live:** CLI commands and their output → `src/sonic-utilities`
+    (`show/`, `config/`, `scripts/`); CONFIG_DB tables and fields →
+    `src/sonic-yang-models` (`yang-models/sonic-<feature>.yang`,
+    `doc/Configuration.md`); orchagent/APPL_DB/STATE_DB behavior →
+    `src/sonic-swss`; platform APIs → `src/sonic-platform-common` and
+    `src/sonic-platform-daemons`; container contents → `dockers/` and `rules/`;
+    platforms and hwskus → `device/<vendor>/<hwsku>/`; routing → `src/sonic-frr`
+    (a pinned upstream checkout plus `patch/series`, so check the patches too).
+  - **What to check:**
+    1. **Every product fact the test relies on exists:** the CLI command and the
+       exact output columns or strings it parses, the CONFIG_DB/STATE_DB table,
+       key shape and field names, the syslog string it greps for, the default
+       value it expects, and the hwsku/platform names in any allow-list.
+    2. **A test that changes its expectation** (new output, new default, new
+       key) because the product changed: find the product PR that made the
+       change. It must be **merged** and **present at buildimage's pin** for
+       the PR's branch. A merged submodule PR whose buildimage bump hasn't
+       landed yet means the test fails on every image built today. That is an
+       ordering `gate`: the product change merges and bumps first, then the test.
+    3. **Backports:** check the product fact at the *target* branch's pin, not
+       master's. A test backported ahead of its product backport fails on that
+       branch. (This complements the verified-backport check below, which
+       covers test-side dependencies.)
+    4. **"Fixes the test" PRs:** decide whether the test was wrong or the
+       product is broken. If the product regressed, adjusting the test to the
+       new behavior hides a product bug (this is the skip-to-green red flag
+       under another name). Ask for the product fix instead.
+  - Record what you checked in the brief's "verified" line: the file, the
+    buildimage branch and the pin SHA. A stated negative ("no such column in
+    `show interfaces status` at 202505 pin `abc123`") is a finding with evidence
+    and is not open to argument.
+- **General sonic-mgmt review rules** (adapted from the `review-sonic-pr` skill's
+  sonic-mgmt profile; in this repo **the tests are the product**):
+  - **Would the test fail if the bug came back?** This is the primary lens. For a
+    test added for a fix, check it actually reaches the fixed code path and
+    asserts its effect. The ways it silently doesn't: it drives a helper instead
+    of the real CLI/daemon path; the setup already satisfies the fix, so the
+    assertion holds without it; it asserts at the wrong layer (config loads, but
+    the bug was in the orchagent); or the fixture/topology lacks the shape the
+    bug needs. A test that would pass against the unfixed image is a finding at
+    the severity of the bug it fails to cover, not a "test gap" nit.
+  - **It asserts the thing, not something next to it.** For example, a CLI
+    exiting 0 or a table being non-empty, when the behavior under test is what
+    the output or table *contains*. A new case with no assertion that can fail
+    is a smoke test presented as a regression test.
+  - **A test for a specific fix names the fix** (issue or PR link in a comment or
+    docstring), so a later reader knows what it guards.
+  - **Topology and platform markers match what the case needs.** Marked for one
+    topology, it runs nowhere else (under-run). Marked `any` but assuming a
+    `t1` shape, it fails on the others. Cross-check `topology(...)` and
+    conditional marks against what the test body really uses.
+  - **Deterministic:** no ordering assumptions on unordered CLI/Redis output,
+    no dependence on another case's leftovers (dead sleeps: see the red flag
+    below).
+  - **Cleans up on the failure path too.** A case that leaves config behind
+    when an assertion fails poisons every case after it in the run. Teardown
+    belongs in a fixture finalizer or `try/finally`, not after the asserts.
+  - **Multi-ASIC and chassis aware where the surrounding code is.** A new
+    helper that runs a command without `-n <namespace>`/`asichost`, in a file
+    whose siblings all handle namespaces, sees only one ASIC. Chassis PRs
+    themselves are Rule 11.
+  - **Shared code → run the call-site sweep.** A change to `tests/common/**`, a
+    `conftest.py`, or a fixture can alter hundreds of cases. Grep every caller
+    and judge each one (does it still work?) rather than trusting the PR's own
+    test. Likewise, a one-line fix to copied code has siblings: grep for the
+    other copies (often one per vendor or per topology) and ask why they weren't
+    touched.
+  - **Description matches the effect, in both directions.** Derive what the
+    diff changes and check that the PR body says so, beyond the headline.
+    Unstated effects (a changed shared fixture, a widened skip) are the ones
+    that matter.
+  - **Duration:** these run on real hardware on a schedule. A case that adds
+    minutes needs to be worth them. Ask when a loop or parametrization blows
+    up the runtime.
+  - **Not findings here (signal discipline):** Python style a formatter would
+    decide, style that matches upstream's surrounding code, missing docstrings or
+    type hints, and verbose logging (on hardware the log is the only evidence).
+    Every comment we post must name a concrete failure, a rule it breaks, a
+    consumer it breaks, or an unproven fix. "Could be cleaner" is not posted.
 - **Conflict/duplication seeding:** compute changed-file overlap across the
   eligible set deterministically; use that to seed fields 7–8, then reason over
   the diffs.
@@ -942,3 +1038,15 @@ of our actions it follows**, so the re-evaluation is actionable at a glance.
   topology ruleset now covers any Ansible change (roles, playbooks, modules,
   templates, vars), not only topology definitions, because all of it deploys or
   configures testbeds shared by every test. `TOPO_FILE_RE` is now `^ansible/`.
+- **2026-12-10 (later)** — **Rule 4: product-source legitimacy + general sonic-mgmt
+  review rules**, carried over from the `review-sonic-pr` skill (sonic-mgmt profile,
+  completeness and decisive tests, blast radius, platform and runtime, intent, signal
+  rules). Every product fact a test relies on (CLI output, CONFIG_DB/STATE_DB shape,
+  syslog strings, defaults, hwsku names) is checked in upstream
+  `sonic-net/sonic-buildimage` at the submodule commit buildimage **pins** for the
+  PR's branch. A test adapting to a product change waits until that change is merged
+  and bumped. A "fix the test" PR over a real product regression is pushed back.
+  Also added: the decisive-test lens, asserting the thing itself rather than
+  something adjacent, linking the fix, topology-marker fit, failure-path cleanup,
+  multi-ASIC awareness, the call-site sweep for shared fixtures and conftest, and a
+  list of what is not worth posting.
