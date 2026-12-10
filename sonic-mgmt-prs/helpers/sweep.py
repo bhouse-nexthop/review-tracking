@@ -557,13 +557,33 @@ def classify_and_plan(detail, ledger):
     return plan
 
 
+POST_PACE_S = float(os.environ.get("REVIEW_POST_PACE_S", "8"))   # <=450/hr, under GitHub's 500/hr content cap
+_last_post = [0.0]
+
+
 def post_comment(pr, body):
-    out = subprocess.run(["gh", "pr", "comment", str(pr), "--repo", REPO,
-                          "--body", body], capture_output=True, text=True)
-    if out.returncode != 0:
-        sys.stderr.write(out.stderr)
+    """Post an issue comment via REST, paced and retried on GitHub's secondary
+    (content-creation) rate limit. Returns the comment URL, or None on failure
+    (no ledger entry is then written, so the next sweep retries it)."""
+    for attempt in range(5):
+        wait = POST_PACE_S - (time.time() - _last_post[0])
+        if wait > 0:
+            time.sleep(wait)
+        out = subprocess.run(["gh", "api", "--method", "POST",
+                              f"repos/{REPO}/issues/{pr}/comments", "-f", f"body={body}",
+                              "--jq", ".html_url"], capture_output=True, text=True)
+        _last_post[0] = time.time()
+        if out.returncode == 0:
+            return out.stdout.strip()
+        err = out.stderr
+        if any(k in err for k in ("secondary rate", "submitted too quickly", "rate limit",
+                                  "HTTP 403", "HTTP 429", "HTTP 502", "HTTP 503")):
+            time.sleep(60 * (attempt + 1))              # back off hard; content limits are per-minute/hour
+            continue
+        sys.stderr.write(err)
         return None
-    return out.stdout.strip()
+    sys.stderr.write(f"#{pr}: giving up after rate-limit retries\n")
+    return None
 
 
 def release_managers(branch):
