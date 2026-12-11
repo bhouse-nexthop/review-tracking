@@ -9,6 +9,7 @@ each PR, and applies the ledger-gated rules:
 
   Rule 1  CONFLICTING                       -> conflict_ping  (once per episode)
   Rule 2  clean + stale CI (>2 wks)         -> azp_run        (once per episode)
+  Rule 2b clean + no CI checks at all       -> azp_run        (once per head SHA)
   Rule 3  clean + failing CI, not retried   -> azp_run        (once per episode)
   Rule 4  clean + passing + fresh           -> deep_review    (once per head SHA)
   Rule 5  azp_run'd PR failed again         -> ci_fail_notify (once per episode)
@@ -654,7 +655,16 @@ def classify_and_plan(detail, ledger):
         elif state == "PENDING":
             row["action"] = "none"; row["reason"] = "CI run in flight; wait"
         else:
-            row["action"] = "none"; row["reason"] = f"CI={state}"
+            # Rule 2b: clean PR with no CI checks at all -> one /azp run per head SHA.
+            # Without this the PR never enters Rules 2-5 and sits untouched forever.
+            sha = d.get("headRefOid", "")
+            tag = f"no-ci:{sha[:12]}"
+            if any(e["pr"] == pr and e["action"] == "azp_run" and (e.get("detail") or "").startswith(tag)
+                   for e in ledger):
+                row["action"] = "none"; row["reason"] = f"Rule 2b: no CI; /azp run already posted for {sha[:12]}"
+            else:
+                row["action"] = "azp_run"; row["detail_tag"] = tag
+                row["reason"] = "Rule 2b: clean + no CI checks -> start a run"
         plan.append(row)
     return plan
 

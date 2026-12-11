@@ -51,6 +51,7 @@ elif CI == FAIL:
 elif CI == PASS and stale:           -> Rule 2 (azp_run once)
 elif CI == PASS and fresh:           -> Rule 4 (deep review, if not already reviewed)
 elif CI == PENDING:                  -> no-op (a run is in flight; wait for next sweep)
+else (no CI checks at all):          -> Rule 2b (azp_run once per head SHA)
 ```
 
 ## 6. State transitions (lifecycle of one PR)

@@ -77,7 +77,7 @@ and `sweep.py` all cite them. They are kept as-is in the files below.
 | §1–2 | Scope, boundaries, definitions | this file |
 | §3 | Action ledger (idempotency) | [policy/ledger.md](policy/ledger.md) |
 | §4, §6, §7, §9 | Sweep procedure, decision order, PR lifecycle, mergeability, `/azp run` | [policy/sweep.md](policy/sweep.md) |
-| Rules 1, 2, 3, 5 | Autonomous nudges: conflicts, stale/failing CI, post-`/azp` follow-up | [policy/nudges.md](policy/nudges.md) |
+| Rules 1, 2, 2b, 3, 5 | Autonomous nudges: conflicts, stale/failing/missing CI, post-`/azp` follow-up | [policy/nudges.md](policy/nudges.md) |
 | Rule 4 (part 1) | Deep review: trigger, scaffold, brief fields, research agents | [policy/deep-review.md](policy/deep-review.md) |
 | Rule 4 (part 2) | What to check: product-source legitimacy, sonic-mgmt rules, hardware evidence, red flags | [policy/review-checklist.md](policy/review-checklist.md) |
 | Rule 6 | Issue linkage & close-on-merge | [policy/issues.md](policy/issues.md) |

@@ -2,7 +2,7 @@
 
 **Everything that is waiting on Brad**, top to bottom: your open decisions, people who answered our hand-offs, mechanical posts the sweep wants to send, and the results of the 2026-12-11 deep-review pass. Each decision row links to its brief (click, read, back, next). Full state and history live in `actions.jsonl` and git. Recommendations weigh whether the diff matches the description, complexity, **author trust** (§8.1), and **whether CI actually runs the test** (a green check on a skipped test proves nothing; see the CI column). _"Approve" here is internal decision support for Brad. It is never posted, and approval is the human reviewer's call._
 
-**Tally:** [Your decisions](#your-decisions) 38 open (Approve 33 · Get another opinion 1 · Reject 2 · Needs human decision 2) · [Deep-review results](#deep-review-results-2026-12-11) 121 posted (103 Request changes · 18 Comment) · [People responded](#people-responded-re-evaluate) 27 · [Planned posts](#planned-mechanical-posts-not-sent) 40 held (28 CI-fail · 3 conflict · 9 escalate; plus 41 infra holds)
+**Tally:** [Your decisions](#your-decisions) 38 open (Approve 33 · Get another opinion 1 · Reject 2 · Needs human decision 2) · [Deep-review results](#deep-review-results-2026-12-11) 121 posted (103 Request changes · 18 Comment) · [People responded](#people-responded-re-evaluate) 27 · [Planned posts](#planned-mechanical-posts-not-sent) 40 held (28 CI-fail · 3 conflict · 9 escalate; plus 41 infra holds and 24 no-CI runs)
 
 _2026-12-11 (deep-review pass complete): **the 121-PR deep-review queue is finished and all 121 reviews are posted** (115 new, 6 re-reviews). The planned mechanical posts are **still held** and nothing in them was sent; fix the sweep.py CI-fail bug (note a) first. All PRs on this page were re-checked on GitHub after posting: none merged or closed, and nobody has answered today's reviews yet._
 
@@ -102,6 +102,7 @@ From the 2026-12-11 dry run. **Still held: none of these has been posted.** Fix 
 - **(c) #20004 and #29067:** both authors pushed after the failing run. Confirm the failure is on the new head before notifying.
 - **(d) #29352:** the author says the failing check is an optional PR checker; confirm before treating it as a CI failure.
 - **(e) #26752 — possible wrong notice:** our 2026-12-10 "re-triggered CI, still failing" comment looks wrong (docs-only PR; Azure shows neutral) — same class as the #26530/#27992/#28405 retractions. Retraction not posted; your call.
+- **(f) New rule 2b, no-CI runs (24 held):** these clean PRs have no CI checks at all, so until now the sweep never touched them. The new rule posts one `/azp run` per head SHA. Dry run 2026-12-11: #18406, #18519, #18653, #18722, #18899, #19020, #19234, #19256, #19962, #20344, #20504, #21115, #21176, #21242, #21388, #21420, #21621, #21651, #21689, #21957, #21960, #22300, #22331, #22520. Most were last pushed in 2025; #18653, #18722, #21115 and #22300 already have an approval from someone else. Not posted.
 
 ### CI-fail notices (28)
 

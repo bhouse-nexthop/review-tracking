@@ -228,3 +228,6 @@ Part of the review-tracking policy — see [POLICY.md](POLICY.md) for scope, def
   - **Re-run after recovery:** a single `/azp run` (`infra-rerun:<build>`) once
     the same pipeline's 3 most recent later builds are all healthy
     (`infra_recovered`).
+- **2026-12-11** — Rule 2b: a clean PR with **no CI checks at all** gets one
+  `/azp run` per head SHA (ledger detail `no-ci:<sha12>`). Before this, such PRs
+  matched none of Rules 2–5 and were never touched (22 open `triage-Nexthop` PRs).

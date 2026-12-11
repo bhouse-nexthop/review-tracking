@@ -21,6 +21,16 @@ Part of the review-tracking policy — see [POLICY.md](../POLICY.md) for scope, 
   current Last-CI timestamp.
 - **Action:** post `/azp run`; record `azp_run`.
 
+### Rule 2b — Clean + no CI checks → start a run (once per head SHA)
+- **Trigger:** `MERGEABLE`, the PR has **no CI checks at all**, and no `azp_run`
+  tagged `no-ci:<head sha>` exists.
+- **Why:** with no checks the PR matches none of Rules 2–5, so it would sit
+  untouched forever (seen 2026-12-11: 22 such PRs, most last pushed in 2025).
+- **Action:** post `/azp run`; record `azp_run` with detail `no-ci:<sha12> <url>`.
+  Next sweep it resolves to PENDING, Rule 3/5 or Rule 4 like any other PR.
+- **No repeats:** if CI still doesn't appear on the same head, stay silent; a new
+  push (new SHA) allows one more.
+
 ### Rule 3 — Clean + failing CI → re-run ONLY if the failure is stale; else ask to fix
 - **Trigger:** `MERGEABLE`, CI = FAIL.
 - **Recency matters — don't re-run a fresh failure.** If CI **ran recently on the
