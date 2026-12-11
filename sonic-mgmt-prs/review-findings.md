@@ -2,13 +2,13 @@
 
 **Everything that is waiting on Brad**, top to bottom: your open decisions, people who answered our hand-offs, mechanical posts the sweep wants to send, and the results of the 2026-12-11 deep-review pass. Each decision row links to its brief (click, read, back, next). Full state and history live in `actions.jsonl` and git. Recommendations weigh whether the diff matches the description, complexity, **author trust** (§8.1), and **whether CI actually runs the test** (a green check on a skipped test proves nothing; see the CI column). _"Approve" here is internal decision support for Brad. It is never posted, and approval is the human reviewer's call._
 
-**Tally:** [Your decisions](#your-decisions) 38 open (Approve 33 · Get another opinion 1 · Reject 2 · Needs human decision 2) · [Deep-review results](#deep-review-results-2026-12-11) 121 posted (103 Request changes · 18 Comment) · [People responded](#people-responded-re-evaluate) 27 · [Planned posts](#planned-mechanical-posts-not-sent) 40 held (28 CI-fail · 3 conflict · 9 escalate; plus 41 infra holds and 24 no-CI runs)
+**Tally:** [Your decisions](#your-decisions) 43 open (Approve 38 · Get another opinion 1 · Reject 2 · Needs human decision 2) · [Deep-review results](#deep-review-results-2026-12-11) 151 posted in two batches (128 Request changes · 23 Comment) · [People responded](#people-responded-re-evaluate) 27 · [Planned posts](#planned-mechanical-posts-not-sent) 47 held (35 CI-fail · 3 conflict · 9 escalate; plus 41 infra holds and 24 no-CI runs)
 
-_2026-12-11 (deep-review pass complete): **the 121-PR deep-review queue is finished and all 121 reviews are posted** (115 new, 6 re-reviews). The planned mechanical posts are **still held** and nothing in them was sent; fix the sweep.py CI-fail bug (note a) first. All PRs on this page were re-checked on GitHub after posting: none merged or closed, and nobody has answered today's reviews yet._
+_2026-12-11 (second deep-review batch complete): after the 121-PR pass, a later dry run found **30 more PRs** ready for deep review: 29 that went green after our 12-10 `/azp run`s, plus #29850 again (the author pushed after our morning review). **All 30 are reviewed and posted** (25 Request changes, 5 Comment); the 5 Comments are internal Approves and are now in [Your decisions](#your-decisions). That makes 151 reviews today. The planned mechanical posts are **still held** and nothing in them was sent; fix the sweep.py CI-fail bug (note a) first. After posting, the 30 were re-checked on GitHub: all open, no head moved, and the only reply is on #28099 (the author updated the description, which was our nit)._
 
 ## Your decisions
 
-The 18 open rows carried from 12-10, plus 20 new rows from today's pass (Approve, Reject and Get another opinion verdicts). Refreshed 2026-12-11 against GitHub: every row is open, no new approvals from others, and no head has moved past our reviewed SHA except #29828 (below).
+The 18 open rows carried from 12-10, plus 20 new rows from today's first pass (Approve, Reject and Get another opinion verdicts), plus 5 Approve rows from the [second batch](#second-batch-30) (#27413, #27424, #27808, #28099, #28185; listed after #29836). Refreshed 2026-12-11 against GitHub: every row is open, no new approvals from others, and no head has moved past our reviewed SHA except #29828 (below).
 
 **Two need a dismissal decision:** [#27819](#pr-27819) and [#29669](#pr-29669) were re-reviewed today as Approve (posted as Comment). Our 12-10 Request-changes review on each still stands; a Comment does not clear it, and GitHub still reports CHANGES_REQUESTED, so it blocks merge until you dismiss it (or approve).
 
@@ -33,7 +33,7 @@ The 18 open rows carried from 12-10, plus 20 new rows from today's pass (Approve
 | [#29648](#pr-29648) | [HFT] Test several object types in one profile | weiguo-nvidia / NVIDIA / Expert | No (vendor HW) | **Approve**: HW result now updated by author | Author replied 12-11: PR description updated with a pass on SN5640 at the current revision (68 counter series). Answers our pre-merge Minor; TAM mode not stated |
 | [#29828](#pr-29828) | [watermark]: Restore queue blocking scheduler after each case | lolyu / Microsoft / Expert | No (+ HW) | **Approve** (pending a look at the delta): coordinate with #29603 | **Head moved** `b50f043` → `72acd60` (12-11 02:12). lolyu says all our items are addressed (range-keyed queues, one queue key, resilient restore, #29827 linked); no PG-watermark HW run yet. Copilot: "approval recommended" |
 | [#25058](#pr-25058) | [HA][smartswitch] Make get_pending_operation_id() atomic | AkeelAli / unknown / Medium | No (text-only HW) | **Approve**: CI stale (07-07); 3 dismissed approvals need re-approval | No change |
-| [#29641](#pr-29641) | [docs/testplan] Add EVPN multihoming PTF test plan | srajarajendran / unknown / Unproven | N-A (doc) | **Approve**: land with or after #29067 | No change (companion #29067 has a [planned CI-fail notice](#ci-fail-notices-28)) |
+| [#29641](#pr-29641) | [docs/testplan] Add EVPN multihoming PTF test plan | srajarajendran / unknown / Unproven | N-A (doc) | **Approve**: land with or after #29067 | No change (companion #29067 has a [planned CI-fail notice](#ci-fail-notices-35)) |
 | [#27819](#pr-27819) | [Test Plan]: Add test plan for BMC graceful shutdown | weiguo-nvidia / Nvidia / Expert | N-A (doc) | **Approve**: Round-1 asks resolved; non-blocking: success cases should pin graceful_shutdown_timeout (upgrades keep 0) | **Your call: dismiss our 12-10 Request changes at `34d4f50`?** Today's round 2 is a Comment, which does not clear it; GitHub still shows CHANGES_REQUESTED, so it blocks merge |
 | [#29669](#pr-29669) | vpp: enable packet_trimming and test_cacl_application in t0-vpp | yue-fred-gao / Cisco / High | Yes | **Approve**: Hash-helper change reverted; six t0-vpp lines mirror t1-lag-vpp and passed gating t0-vpp run (0 fail) | **Your call: dismiss our 12-10 Request changes at `51aaf72`?** Today's round 2 is a Comment, which does not clear it; GitHub still shows CHANGES_REQUESTED, so it blocks merge |
 | [#23937](#pr-23937) | Add test_techsupport_ssd_dump to check ssd.dump | fzjalfred / Nvidia / High | Partial (Mellanox HW only) | **Approve**: Correct Nvidia-on-Nvidia coverage, product facts check out; ssd_size > 0 check can't fail (non-blocking) | New 12-11: brb Comment posted (round 1); no reply yet. yxieca's RC is DISMISSED with no approval; yxieca, liat-grozovik, dprital still need to approve |
@@ -51,6 +51,11 @@ The 18 open rows carried from 12-10, plus 20 new rows from today's pass (Approve
 | [#29797](#pr-29797) | [wred] Clean up SRv6 static route after each test case | xixuej / NVIDIA / High | No (HW evidence ok) | **Approve**: Correct, minimal finalizer; `config route del` mirrors the add; HW evidence covers both files | New 12-11: brb Comment posted (round 1); no reply yet. AharonMalkin and rawal01 reviews DISMISSED, need re-approval; tests/srv6/ lacks qualified approver |
 | [#29801](#pr-29801) | [route]: Check staticroutebfd with a blackhole-only static route | yyynini / Microsoft / Expert | Yes (+ HW runs) | **Approve**: Decisive regression guard for staticroutebfd crash (#22344); fails pre-fix two ways; only doc nits | New 12-11: brb Comment posted (round 1); no reply yet. strip Copilot co-author at squash |
 | [#29836](#pr-29836) | [ci/impacted_area]: Estimate new scripts' running time from other checkers | lolyu / Microsoft / Expert | Yes (own CI ran it) | **Approve**: Small, correct, validated on all 12 checkers in its own CI; latent skip-only near-0s estimate (non-blocking) | New 12-11: brb Comment posted (round 1); no reply yet. merge before dependent #29834 |
+| [#27413](#pr-27413) | fix(dualtor): reset mux start limit before recovery | auspham / Microsoft / Expert | Partial (recovery branch unrun; + HW) | **Approve**: two-line `reset-failed` before `restart mux.service`, copying handling already in tor_failure_utils.py | New 12-11 (2nd batch): brb Comment posted (round 1); no reply yet. No approvals yet. **Overlap our review missed:** open #27766 (xwjiang-ms) rewrites the same `restart mux.service` line with a shared helper; land one, not both |
+| [#27424](#pr-27424) | Fix is_bgp_route_synced to check bgpState for all BGP neighbors | AntonHryshchuk / Nvidia / Expert | Yes | **Approve**: correct, minimal stricter predicate; peers never meant to come up (BGPMON, admin-shut) would now time out (non-blocking) | New 12-11 (2nd batch): brb Comment posted (round 1); no reply yet. Two Nvidia approvals at head; 3 requested reviewers have not reviewed |
+| [#27808](#pr-27808) | [route] Fix route consistency snapshot flake | LinJin23 / Microsoft / Medium | No for changed lines (voq/chassis-packet only; + chassis HW) | **Approve**: makes the ASIC_DB snapshot serial (unsafe shared ansible dispatcher); chassis HW run on 202511 | New 12-11 (2nd batch): brb Comment posted (round 1); no reply yet. chassis PR (Rule 11): review only, never merge. YatishSVC approved at head; 202511 backport needs #27574 first |
+| [#28099](#pr-28099) | Fix destructive CONFIG_DB updates in VXLAN test | nitin-kalavala / Cisco / Unproven | No (vendor HW) | **Approve**: root cause and key-scoped fix check out against sonic-gnmi; vendor-HW exception; only a description nit | New 12-11 (2nd batch): brb Comment posted (round 1). Author replied 18:18: "Updated the PR description" (our nit). No approvals yet |
+| [#28185](#pr-28185) | [generic_config_updater]: Give the apply-patch perf overhead term a safety margin | rimunagala / Microsoft / Low | Partial (+ HW) | **Approve**: correct, narrow flake fix; HW run shows the new path; description understates the loosening (non-blocking) | New 12-11 (2nd batch): brb Comment posted (round 1); no reply yet. GCU owners have not reviewed; fix the mangled squash message; `Fixes` auto-closes #24984 and #29379 |
 | [#28955](#pr-28955) | [fanout]: Make Cisco fanout trap-clear service idempotent and verify the traps | wsycqyz / Microsoft / Expert | No (Cisco fanout HW) | **Get another opinion**: Non-Cisco rewrite of Cisco fanout service; conflicts with Cisco's open #25307; needs Cisco owner ack | New 12-11: brb Request changes posted (round 1); no reply yet. synthesis says Get another opinion (Cisco fanout owner) but event is REQUEST_CHANGES; #25307 ordering unresolved; HW evidence judged acceptable (--topology-validated is Brad's call) |
 | [#26923](#pr-26923) | [bgp]: Reset service start-rate counter before restart | srajarajendran / Cisco / Unproven | N-A (empty diff) | **Reject**: Empty net diff: identical fix already merged in #26942; close as superseded | New 12-11: brb Comment posted (round 1); no reply yet. close as superseded by #26942 (Brad decision); EasyCLA not signed |
 | [#28879](#pr-28879) | Add dummy Azure Pipelines marker | mssonicbld / unknown (automation) / Expert | N-A (doc, .md filtered) | **Reject**: Self-described dummy PR adding two orphan marker files; approved and auto-merge-qualified, should be closed | New 12-11: brb Request changes posted (round 1); no reply yet. Reject posted as REQUEST_CHANGES to hold auto-merge (Qualified-approval + 2 approvals); close is Brad's call |
@@ -66,7 +71,7 @@ Heads moved past our reviewed SHA: #29828 only (lolyu pushed `72acd60` 12-11 02:
 | PR | Title | What happened | Suggested next step |
 |----|-------|---------------|---------------------|
 | [#19873](https://github.com/sonic-net/sonic-mgmt/pull/19873) | Azure CI/nightly latest skip markers | yxieca, comment, 2026-07-08: AI review with blocking issues (VPP still skips the VxLAN TSA test the PR claims to enable). Author silent since 2025-08-05; still conflicting. _Carried._ | Close (also on the [escalation list](#escalations-9)) |
-| [#20004](https://github.com/sonic-net/sonic-mgmt/pull/20004) | Add the delay time between turning off and on the PSU. | vincentchiang-ec (author), comment, 2026-12-11: still relevant; rebased, `delay_time` now honoured before power-on. | Waiting on author. Before the [planned CI-fail notice](#ci-fail-notices-28) goes out, confirm the failing run is on the rebased head |
+| [#20004](https://github.com/sonic-net/sonic-mgmt/pull/20004) | Add the delay time between turning off and on the PSU. | vincentchiang-ec (author), comment, 2026-12-11: still relevant; rebased, `delay_time` now honoured before power-on. | Waiting on author. Before the [planned CI-fail notice](#ci-fail-notices-35) goes out, confirm the failing run is on the rebased head |
 | [#20394](https://github.com/sonic-net/sonic-mgmt/pull/20394) | tests/snappi_tests: verify pfcwd not triggered on Cisco platform in absence of traffic | dcaugher (author), comment, 2026-12-10: "It would have really helped if you had not waited _ten months_." Not rebased; still conflicting. _Carried._ | Waiting on author. A short human reply is your call |
 | [#20818](https://github.com/sonic-net/sonic-mgmt/pull/20818) | [cisco] tweak lossless drop tuning pkts value | dcaugher (author), comment, 2026-12-10: rebased, "Done." Our CI-fail notice followed the same day; nothing since. _Carried._ | Waiting on author (CI) |
 | [#21144](https://github.com/sonic-net/sonic-mgmt/pull/21144) | test_container_autorestart: ensure database container is covered | deepak-singhal0408, comment, 2026-09-03: database autorestart won't be supported, so the enhancement isn't needed; asked author to close. Still conflicting. _Carried._ | Close (also on the escalation list) |
@@ -95,18 +100,18 @@ Heads moved past our reviewed SHA: #29828 only (lolyu pushed `72acd60` 12-11 02:
 
 ## Planned mechanical posts (not sent)
 
-From the 2026-12-11 dry run. **Still held: none of these has been posted.** Fix or confirm these before anything goes out:
+From the 2026-12-11 dry runs (the CI-fail list is from the later one; everything else is unchanged). **Still held: none of these has been posted.** Fix or confirm these before anything goes out:
 
-- **(a) sweep.py bug (blocks all CI-fail notices):** it would re-send the wrong CI-fail notice on [#26530](https://github.com/sonic-net/sonic-mgmt/pull/26530), an infra failure after our `/azp run` that we already retracted on 12-10. Fix the tool before any CI-fail notice is sent.
+- **(a) sweep.py bug (blocks all CI-fail notices):** it would re-send the wrong CI-fail notice on [#26530](https://github.com/sonic-net/sonic-mgmt/pull/26530), an infra failure after our `/azp run` that we already retracted on 12-10. Fix the tool before any CI-fail notice is sent. The later dry run no longer lists #26530 (its row is gone below); confirm why before trusting the fix.
 - **(b) #29319:** turn the conflict ping into a close request. Merged #28029 superseded it (and #29318).
 - **(c) #20004 and #29067:** both authors pushed after the failing run. Confirm the failure is on the new head before notifying.
 - **(d) #29352:** the author says the failing check is an optional PR checker; confirm before treating it as a CI failure.
 - **(e) #26752 — possible wrong notice:** our 2026-12-10 "re-triggered CI, still failing" comment looks wrong (docs-only PR; Azure shows neutral) — same class as the #26530/#27992/#28405 retractions. Retraction not posted; your call.
 - **(f) New rule 2b, no-CI runs (24 held):** these clean PRs have no CI checks at all, so until now the sweep never touched them. The new rule posts one `/azp run` per head SHA. Dry run 2026-12-11: #18406, #18519, #18653, #18722, #18899, #19020, #19234, #19256, #19962, #20344, #20504, #21115, #21176, #21242, #21388, #21420, #21621, #21651, #21689, #21957, #21960, #22300, #22331, #22520. Most were last pushed in 2025; #18653, #18722, #21115 and #22300 already have an approval from someone else. Not posted.
 
-### CI-fail notices (28)
+### CI-fail notices (35)
 
-23 failed after our `/azp run`; 5 failed on current code.
+From the later 2026-12-11 dry run (the first one listed 28). 29 failed after our `/azp run`; 6 failed on current code. New since the first run: #27559, #27766, #27811, #27816, #27900, #27955, #28048 (after our `/azp run`) and #28822 (current code). #26530 dropped off (note a).
 
 | PR | Title | Author | Why | Note |
 |----|-------|--------|-----|------|
@@ -128,12 +133,19 @@ From the 2026-12-11 dry run. **Still held: none of these has been posted.** Fix 
 | [#25989](https://github.com/sonic-net/sonic-mgmt/pull/25989) | Removing hardcoded portions of IPs used in _set_routs_on_dut | albertovillarreal-keys | failed after our `/azp run` (2026-12-11) |  |
 | [#26389](https://github.com/sonic-net/sonic-mgmt/pull/26389) | Add Juniper-QFX5241-64-OD/QD hwsku to Broadcom testbed variables in master | SaiYasaswiniP | failed after our `/azp run` (2026-12-11) |  |
 | [#26476](https://github.com/sonic-net/sonic-mgmt/pull/26476) | tests/vlan: add static L2 forwarding tests (mac-learning, BUM flood, static FDB) | AnantKishorSharma | failed after our `/azp run` (2026-12-11) |  |
-| [#26530](https://github.com/sonic-net/sonic-mgmt/pull/26530) | master: Clean up conditional mark | wrideout-arista | failed after our `/azp run` (2026-12-10) | **Do not send.** We retracted a wrong notice here on 12-10 (infra failure); a sweep.py bug would re-send it (note a) |
 | [#26837](https://github.com/sonic-net/sonic-mgmt/pull/26837) | Fix EOS fanout speed parsing | xwjiang-ms | failed after our `/azp run` (2026-12-11) |  |
 | [#26862](https://github.com/sonic-net/sonic-mgmt/pull/26862) | Increase timeout for zero routes after shutting down bgp on large topos | arista-nwolfe | failed after our `/azp run` (2026-12-11) |  |
 | [#26970](https://github.com/sonic-net/sonic-mgmt/pull/26970) | [snappi] get_queue_scheduler_weight_dict: support VOQ compound QUEUE keys | YatishSVC | failed after our `/azp run` (2026-12-11) |  |
 | [#27244](https://github.com/sonic-net/sonic-mgmt/pull/27244) | Fix multi-hop reboot log analyzer initialization | xwjiang-ms | failed after our `/azp run` (2026-12-11) |  |
+| [#27559](https://github.com/sonic-net/sonic-mgmt/pull/27559) | Stabilize VXLAN PTF packet collection | zypgithub | failed after our `/azp run` (2026-12-11) |  |
+| [#27766](https://github.com/sonic-net/sonic-mgmt/pull/27766) | [dualtor] Generalize mux.service start-limit recovery across shared fixtures | xwjiang-ms | failed after our `/azp run` (2026-12-11) | Edits the same line as #27413 (in Your decisions) |
+| [#27811](https://github.com/sonic-net/sonic-mgmt/pull/27811) | [tunnel]: Add IP-in-IP and VXLAN tunnel object scale tests | zjswhhh | failed after our `/azp run` (2026-12-11) |  |
+| [#27816](https://github.com/sonic-net/sonic-mgmt/pull/27816) | [dualtor]: Add IPv6 tunnel memory leak coverage | theasianpianist | failed after our `/azp run` (2026-12-11) |  |
+| [#27900](https://github.com/sonic-net/sonic-mgmt/pull/27900) | Fix dict_keys error under ansible-core 2.19+ | gshemesh2 | failed after our `/azp run` (2026-12-11) |  |
+| [#27955](https://github.com/sonic-net/sonic-mgmt/pull/27955) | [bgp] Resolve receive ports from configured topology | xwjiang-ms | failed after our `/azp run` (2026-12-11) |  |
+| [#28048](https://github.com/sonic-net/sonic-mgmt/pull/28048) | Ignore syncd invalid SAI API query logs | xwjiang-ms | failed after our `/azp run` (2026-12-11) |  |
 | [#28104](https://github.com/sonic-net/sonic-mgmt/pull/28104) | [snappi]SRv6 snake test initial commits | hubogee | failed after our `/azp run` (2026-12-10) |  |
+| [#28822](https://github.com/sonic-net/sonic-mgmt/pull/28822) | [copp] Use a fresh Monit memory sample after CONFIG_DB restore | Xichen96 | failed on current code (2026-12-11) |  |
 | [#29067](https://github.com/sonic-net/sonic-mgmt/pull/29067) | [evpn_mh]: sonic-mgmt eVPN MH Test Coverage | srajarajendran | failed on current code (2026-12-10) | Author pushed a lint fix 12-10 19:37 (see re-evaluate); confirm the failure is on that head (note c) |
 | [#29124](https://github.com/sonic-net/sonic-mgmt/pull/29124) | [snappi][pfc] New testcase PFC storm ingress stall - change PFC quanta, and PFC pps | amitpawar12 | failed after our `/azp run` (2026-12-10) | Same author as #27992, who correctly flagged the 12-09 infra outage |
 | [#29590](https://github.com/sonic-net/sonic-mgmt/pull/29590) | Add bgp-evpn-mh-lacp-dtor topology for L3 EVPN multihoming (L3EvpnMH) | shiviprakash | failed on current code (2026-12-10) |  |
@@ -167,7 +179,7 @@ Conflicting for over 14 days after our ping. "Last author activity" is the autho
 
 ## Deep-review results (2026-12-11)
 
-The whole queue is done: **121 deep reviews posted** today (115 new, 6 re-reviews: #17940, #23283, #27040, #27207, #27819, #29669), each as a brb review pinned to the head reviewed. 103 went out as Request changes and 18 as Comment. Every one is logged in `actions.jsonl`. GitHub re-checked 2026-12-11: all 121 still open, no head has moved, and no one has replied since our review.
+The whole queue is done: **121 deep reviews posted** today (115 new, 6 re-reviews: #17940, #23283, #27040, #27207, #27819, #29669), each as a brb review pinned to the head reviewed. 103 went out as Request changes and 18 as Comment. Every one is logged in `actions.jsonl`. GitHub re-checked 2026-12-11: all 121 still open, no head has moved, and no one has replied since our review. (Later that day #29850's author pushed; it was re-reviewed in the [second batch](#second-batch-30).)
 
 Approve, Reject and Get-another-opinion rows are also in [Your decisions](#your-decisions). The Request-changes groups are waiting on their authors; nothing for you to do unless they answer. Each PR links to its brief.
 
@@ -248,7 +260,7 @@ Approve, Reject and Get-another-opinion rows are also in [Your decisions](#your-
 | [#27040](#pr-27040) | [snappi][rocev2] TC3: DCQCN congestion control test for AI traffic | vikumarks / Keysight Technologies / Medium | No (IxNetwork HW) | Request changes (hold) | Request changes (r2) | NameErrors until #29644 merges; posted 12-pass run is not from this head (4095 vs 4094 cap); body unchanged |
 | [#27116](#pr-27116) | [dhcp_relay]: Restore IPv6 relay test state after failures | Xichen96 / Microsoft / Expert | Partial (v6 skipped on vs) | Request changes (hold) | Request changes (r1) | Stacked on open #26531 and #27115; squash-merging now lands their changes under this title |
 | [#28675](#pr-28675) | [snappi][rocev2] TC10: Link failover / recovery on a leaf-spine | vikumarks / Keysight / Medium | No (snappi HW; 4/4 HW passes) | Request changes (hold) | Request changes (r1) | Can't run on master until #29644 merges (helpers undefined, start_stop TypeError); fixed 5 s settle sleeps |
-| [#29850](#pr-29850) | [transceiver]: Verify boot-scoped CMIS startup adoption | az-pz / Microsoft / High | No (PTP HW only) | Request changes (hold) | Request changes (r1) | Consumes STATE_DB cmis_default_adopted_boot_id that only unmerged platform-daemons#1020 produces; no HW run |
+| [#29850](#pr-29850) | [transceiver]: Verify boot-scoped CMIS startup adoption | az-pz / Microsoft / High | No (PTP HW only) | Request changes (hold) | Request changes (r1); r2 in [second batch](#second-batch-30) | Consumes STATE_DB cmis_default_adopted_boot_id that only unmerged platform-daemons#1020 produces; no HW run |
 
 ### Request changes (waiting on author) (67)
 
@@ -322,11 +334,67 @@ Approve, Reject and Get-another-opinion rows are also in [Your decisions](#your-
 | [#29500](#pr-29500) | [platform_tests]: Restrict BMC API tests to BMC topology | ediwibowo-msft / Microsoft / High | No (platform_tests/api skipped on vs) | Request changes | Request changes (r1) | topology('bmc') leaves test_bmc.py with no runnable topology; every case skips (skip-to-green) |
 | [#29810](#pr-29810) | [Dualtor] Mark icmp_offload snappi test for tgen topo only | harjotsinghpawra / Cisco / High | No (tgen not in PR CI) | Request changes | Request changes (r1) | Now selected on every vendor's tgen nightly with no ICMP_OFFLOAD_CAPABLE gate; no real tgen pass shown |
 
+### Second batch (30)
+
+A later 2026-12-11 dry run found 30 more PRs ready for deep review: 29 that went green after our 12-10 `/azp run`s, plus a re-review of #29850 (the author pushed after our morning review). **All 30 are posted** as brb reviews pinned to the head reviewed: 25 Request changes, 5 Comment. Every one is logged in `actions.jsonl`, and the Posted column links to the review on GitHub. The 5 Approves are also in [Your decisions](#your-decisions) and have briefs; the Request-changes rows link to the PR (no brief).
+
+Worth your judgement even though they wait on the author: [#27313](https://github.com/sonic-net/sonic-mgmt/pull/27313) (rate cut may hide a product throughput ceiling), [#28203](https://github.com/sonic-net/sonic-mgmt/pull/28203) (would auto-close unfixed #28135), and [#29850](#pr-29850) (hold until sonic-platform-daemons#1020 lands).
+
+#### Approve (posted as Comment; your decision) (5)
+
+| PR | Title | Author / Trust | CI runs test? | Verdict | Posted | Top finding |
+|----|-------|----------------|---------------|---------|--------|-------------|
+| [#27413](#pr-27413) | fix(dualtor): reset mux start limit before recovery | auspham / Microsoft / Expert | Partial (recovery branch unrun; + HW) | Approve | [Comment (r1)](https://github.com/sonic-net/sonic-mgmt/pull/27413#pullrequestreview-6304014519) | Correct two-line `reset-failed` copying tor_failure_utils.py; asks for a log showing the recovery path ran (non-blocking) |
+| [#27424](#pr-27424) | Fix is_bgp_route_synced to check bgpState for all BGP neighbors | AntonHryshchuk / Nvidia / Expert | Yes (t0-vpp, t1-lag-vpp) | Approve | [Comment (r1)](https://github.com/sonic-net/sonic-mgmt/pull/27424#pullrequestreview-6304037721) | Correct stricter predicate; BGPMON/admin-shut peers would now time out; multi-ASIC follow-up (non-blocking) |
+| [#27808](#pr-27808) | [route] Fix route consistency snapshot flake | LinJin23 / Microsoft / Medium | No for changed lines (+ chassis HW) | Approve | [Comment (r1)](https://github.com/sonic-net/sonic-mgmt/pull/27808#pullrequestreview-6303841896) | Serial snapshot removes unsafe shared-dispatcher threads; chassis PR, review only, never merge |
+| [#28099](#pr-28099) | Fix destructive CONFIG_DB updates in VXLAN test | nitin-kalavala / Cisco / Unproven | No (vendor HW) | Approve | [Comment (r1)](https://github.com/sonic-net/sonic-mgmt/pull/28099#pullrequestreview-6303898145) | Table-level gNMI update replaces the whole table; key-scoped writes fix it; description nit only |
+| [#28185](#pr-28185) | [generic_config_updater]: Give the apply-patch perf overhead term a safety margin | rimunagala / Microsoft / Low | Partial (+ HW) | Approve | [Comment (r1)](https://github.com/sonic-net/sonic-mgmt/pull/28185#pullrequestreview-6303932819) | Flake fix with HW run on the new path; description understates the loosening; three nits (non-blocking) |
+
+#### Request changes: evidence request (waiting on author) (8)
+
+| PR | Title | Author / Trust | CI runs test? | Verdict | Posted | Top finding |
+|----|-------|----------------|---------------|---------|--------|-------------|
+| [#27365](https://github.com/sonic-net/sonic-mgmt/pull/27365) | [dualtor] Add simulator latency metrics | xwjiang-ms / Microsoft / Expert | Partial (KVM dualtor) | Request changes (evidence) | [Request changes (r1)](https://github.com/sonic-net/sonic-mgmt/pull/27365#pullrequestreview-6304028437) | Changes simulator code every dualtor testbed deploys; no add-topo + sanity evidence (nic-side logs only) |
+| [#27490](https://github.com/sonic-net/sonic-mgmt/pull/27490) | as x86_64-micas_m2-w6950-128oc-r0 does not support l3 counters, fix it. | chrisma113 / Micas / Medium | No (skipped on VS) | Request changes (evidence) | [Request changes (r1)](https://github.com/sonic-net/sonic-mgmt/pull/27490#pullrequestreview-6303795496) | Backs bingwang-ms's open ask: fill in the template and show a passing test_drop_counters run on W6950 |
+| [#27550](https://github.com/sonic-net/sonic-mgmt/pull/27550) | [Mellanox] Restore fan speed retry in sysfs checks | Sourabh-Kumar7 / Microsoft / High | No (KVM skip list) | Request changes (evidence) | [Request changes (r1)](https://github.com/sonic-net/sonic-mgmt/pull/27550#pullrequestreview-6303810178) | Logic correct by reading, but CI can't run it and the cited SN4700 run was "still running"; confirm the result |
+| [#27741](https://github.com/sonic-net/sonic-mgmt/pull/27741) | [dualtor] Require ICMP responder for mux setup test | xwjiang-ms / Microsoft / Expert | Partial (dualtor-vpp optional) | Request changes (evidence) | [Request changes (r1)](https://github.com/sonic-net/sonic-mgmt/pull/27741#pullrequestreview-6303848780) | Target failure is hardware-only; asks one active-standby HW run of the module |
+| [#27973](https://github.com/sonic-net/sonic-mgmt/pull/27973) | Disable memory utilization checks on CACL scale tests | gupurush / Cisco / High | Yes | Request changes (evidence) | [Request changes (r1)](https://github.com/sonic-net/sonic-mgmt/pull/27973#pullrequestreview-6303872882) | An 11%→23% memory rise is too big for 150 iptables rules; asks for the failing log before disabling the check |
+| [#28000](https://github.com/sonic-net/sonic-mgmt/pull/28000) | [bgp/test_traffic_shift] Increase route recovery wait to 900s | zypgithub / NVIDIA / High | Yes | Request changes (evidence) | [Request changes (r1)](https://github.com/sonic-net/sonic-mgmt/pull/28000#pullrequestreview-6303883050) | Bigger wait masks BGP hold-timer flaps (a product failure); no log or platform data; linked issue names a different cause |
+| [#28056](https://github.com/sonic-net/sonic-mgmt/pull/28056) | Skip test_seq_idf_isolation on backendspinerouter | echuawu / Nvidia / Expert | No (skipped on vs t2) | Request changes (evidence) | [Request changes (r1)](https://github.com/sonic-net/sonic-mgmt/pull/28056#pullrequestreview-6303892299) | Correct, low-risk skip, but CI never runs the module and the claimed runs have no log |
+| [#28150](https://github.com/sonic-net/sonic-mgmt/pull/28150) | Set client_auth to none during applying GNMI certificate | illia-kotvitskyi / NVIDIA / High | No (DASH skipped on vs) | Request changes (evidence) | [Request changes (r1)](https://github.com/sonic-net/sonic-mgmt/pull/28150#pullrequestreview-6303923284) | Fix checks out against sonic-gnmi, but the DASH fixture never runs in CI; asks image + log on master and 202611 |
+
+#### Request changes: hold for another PR (waiting on author) (1)
+
+| PR | Title | Author / Trust | CI runs test? | Verdict | Posted | Top finding |
+|----|-------|----------------|---------------|---------|--------|-------------|
+| [#29850](#pr-29850) | [transceiver]: Verify boot-scoped CMIS startup adoption | az-pz / Microsoft / High | No (PTP HW only) | Request changes (hold) | [Request changes (r2)](https://github.com/sonic-net/sonic-mgmt/pull/29850#pullrequestreview-6303954199) | **Your call (hold):** round-1 code asks fixed, but it still needs unmerged sonic-platform-daemons#1020 and a HW run on an image that has it; hold until the product lands |
+
+#### Request changes (waiting on author) (16)
+
+| PR | Title | Author / Trust | CI runs test? | Verdict | Posted | Top finding |
+|----|-------|----------------|---------------|---------|--------|-------------|
+| [#27286](https://github.com/sonic-net/sonic-mgmt/pull/27286) | [dhcp_relay] Exercise sonic dhcp4relay on standby ToR | ashutosh-agrawal / Cisco / Medium | Partial (3 dual-ToR modules unrun) | Request changes | [Request changes (r1)](https://github.com/sonic-net/sonic-mgmt/pull/27286#pullrequestreview-6304043595) | Refactor drops the always-disable cleanup, so a failed enable leaves `has_sonic_dhcpv4_relay` in config_db; asks a dual-ToR run |
+| [#27313](https://github.com/sonic-net/sonic-mgmt/pull/27313) | fix(dhcp_relay): stabilize VPP stress packet counting | auspham / Microsoft / Expert | Partial (t0-vpp at 25 pps only) | Request changes | [Request changes (r1)](https://github.com/sonic-net/sonic-mgmt/pull/27313#pullrequestreview-6304004277) | **Your judgement:** cuts the VPP rate 1000→25 pps, just above sonic-relay-agent's measured ~23 pps; may hide a relay throughput ceiling, not a harness limit (isc passed at 1000, #27250) |
+| [#27345](https://github.com/sonic-net/sonic-mgmt/pull/27345) | [snappi] Scope single-DUT snappi ports to the testbed's own chassis | YatishSVC / Microsoft / High | No (snappi skipped) | Request changes | [Request changes (r1)](https://github.com/sonic-net/sonic-mgmt/pull/27345#pullrequestreview-6304008950) | Filters on the API-server IP, which the docs and reference testbed put on a different host; empties the port list and every snappi test skips |
+| [#27466](https://github.com/sonic-net/sonic-mgmt/pull/27466) | [bgp] Get LLDP neighbor by nbrhosts membership | wenyiz2021 / Microsoft / Expert | Partial (3 of 4 skipped on VS T2) | Request changes | [Request changes (r1)](https://github.com/sonic-net/sonic-mgmt/pull/27466#pullrequestreview-6303822169) | Wait predicate doesn't wait for `count`, so the post-reload race can still fail a step later; no HW run |
+| [#27468](https://github.com/sonic-net/sonic-mgmt/pull/27468) | [everflow] Fix mirror tests on PortChannel (LAG) neighbors | YatishSVC / Microsoft / High | Partial (no traffic check on KVM) | Request changes | [Request changes (r1)](https://github.com/sonic-net/sonic-mgmt/pull/27468#pullrequestreview-6303818443) | Multi-ASIC TypeError, wrong-namespace wait and a vacuous wait: unproven on single-ASIC, a regression on multi-ASIC |
+| [#27581](https://github.com/sonic-net/sonic-mgmt/pull/27581) | iface_namingmode: Validate CMIS support before speed change | dlanov / unknown / Low | No (needs fanout) | Request changes | [Request changes (r1)](https://github.com/sonic-net/sonic-mgmt/pull/27581#pullrequestreview-6303805490) | New guard never runs in CI and no HW run; needs both skip and non-skip paths on hardware |
+| [#27711](https://github.com/sonic-net/sonic-mgmt/pull/27711) | [snappi/ecn]: Reliably stop capture before download in test_dequeue_ecn | ediwibowo-msft / Microsoft / High | No (tgen HW) | Request changes | [Request changes (r1)](https://github.com/sonic-net/sonic-mgmt/pull/27711#pullrequestreview-6304121847) | Core premise (STOP without port_names leaves the port capturing) is contradicted by snappi-ixnetwork source; no HW evidence |
+| [#27737](https://github.com/sonic-net/sonic-mgmt/pull/27737) | [fdb]: Make bulk learn validation independent of SAI batching | Sourabh-Kumar7 / Microsoft / High | Partial (batching is HW-only) | Request changes | [Request changes (r1)](https://github.com/sonic-net/sonic-mgmt/pull/27737#pullrequestreview-6303846188) | Bulk-learn fix is right, but it claims to fix #26295 without touching ping-pong; senthil's threads unanswered |
+| [#27800](https://github.com/sonic-net/sonic-mgmt/pull/27800) | Add mgmt test for inode monit change | FengPan-Frank / Microsoft / High | Yes | Request changes | [Request changes (r1)](https://github.com/sonic-net/sonic-mgmt/pull/27800#pullrequestreview-6303838118) | Needs a release gate: fails on 202505/202511/202605 images until the #29276 backports merge |
+| [#27848](https://github.com/sonic-net/sonic-mgmt/pull/27848) | Ignore expected BMP memory checker syslog | xwjiang-ms / Microsoft / Expert | Yes (can't reproduce) | Request changes | [Request changes (r1)](https://github.com/sonic-net/sonic-mgmt/pull/27848#pullrequestreview-6303851483) | `bmp`-anchored cgroup regex is dead on every branch (product logs the container ID); say which image failed |
+| [#27961](https://github.com/sonic-net/sonic-mgmt/pull/27961) | egress_lossy_pool will not be used in th6 | chrisma113 / Micas / Low | No (skipped on vs) | Request changes | [Request changes (r1)](https://github.com/sonic-net/sonic-mgmt/pull/27961#pullrequestreview-6303869468) | Skip removes real TH6 coverage instead of fixing the hardcoded pool name; bingwang-ms's thread open; no HW evidence |
+| [#28022](https://github.com/sonic-net/sonic-mgmt/pull/28022) | Update qos/test_sched_strict_priority to use egress traffic rate to validate rate limiting | roeebar-arista / Arista / Medium | No (TH5/Q3D only) | Request changes | [Request changes (r1)](https://github.com/sonic-net/sonic-mgmt/pull/28022#pullrequestreview-6303903560) | Author agreed to re-raise the swallowed assertion but didn't; no TH5/Q3D pass log |
+| [#28127](https://github.com/sonic-net/sonic-mgmt/pull/28127) | [bgp] Avoid redundant prefix count checks in update replication | dlanov / unaffiliated / Low | Partial (success path only) | Request changes | [Request changes (r1)](https://github.com/sonic-net/sonic-mgmt/pull/28127#pullrequestreview-6303906198) | Saving is plausible but there is no HW run, and the failure path quietly narrows the convergence deadline |
+| [#28188](https://github.com/sonic-net/sonic-mgmt/pull/28188) | [dualtor] Prevent neighbor relearning during standby removal | Ndancejic / Microsoft / High | Partial (traffic skipped on VS) | Request changes | [Request changes (r1)](https://github.com/sonic-net/sonic-mgmt/pull/28188#pullrequestreview-6303959479) | Only HW log is IPv6-only and predates the head; bot's 202605 ask open; stated root cause not shown |
+| [#28203](https://github.com/sonic-net/sonic-mgmt/pull/28203) | Skip gnmi srv6 on non-backend topo | ysmanman / Arista / High | No (not in PR test list) | Request changes | [Request changes (r1)](https://github.com/sonic-net/sonic-mgmt/pull/28203#pullrequestreview-6304068102) | **Your judgement:** `Fixes #28135` would auto-close a live SAI gap the PR doesn't fix; swaps the ASIC gates for a topology skip |
+| [#28402](https://github.com/sonic-net/sonic-mgmt/pull/28402) | Fix incremental QoS buffer profile creation on lossy-only DUTs | xwjiang-ms / Microsoft / Expert | Partial (new branch unrun) | Request changes | [Request changes (r1)](https://github.com/sonic-net/sonic-mgmt/pull/28402#pullrequestreview-6303963135) | New lossy-only fallback has never run in CI or on HW; asic-marker intent and the #25395 direction unsettled |
+
 ---
 
 ## Briefs
 
-_Same order as [Your decisions](#your-decisions) (38 rows), then the Request-changes results (101). The 12-10 Approve rows each have a non-blocking brb Comment review (round 1) from 12-10; every 2026-12-11 brief names its own posted round. Merged PRs' briefs are dropped; see git history._
+_Same order as [Your decisions](#your-decisions) (43 rows), then the first batch's Request-changes results (101). Second-batch Request-changes rows have no brief; their rows link to the PR and the posted review. The 12-10 Approve rows each have a non-blocking brb Comment review (round 1) from 12-10; every 2026-12-11 brief names its own posted round. Merged PRs' briefs are dropped; see git history._
 
 <a id="pr-29573"></a>
 
@@ -788,6 +856,77 @@ _Same order as [Your decisions](#your-decisions) (38 rows), then the Request-cha
 - **CI runs the test?** N-A (not a test), but build 1302819 ran the new query on all 12 checkers with sane counts (4-28).
 - **Posted (non-blocking, round 1 on `0cc5f6b`):** the fallback keeps `skipped` rows (`:95`), so a skip-only script can be costed at under 1 s rather than 1800 s; exclude skips or add a floor. Nit: commit the stubbed-client cases as a unit test.
 - **Before merging:** merge before the dependent #29834.
+
+[↑ back to your decisions](#your-decisions)
+
+<a id="pr-27413"></a>
+
+### [PR #27413](https://github.com/sonic-net/sonic-mgmt/pull/27413) — fix(dualtor): reset mux start limit before recovery
+- **Author / affiliation / trust:** auspham / Microsoft / Expert
+- **➡ Recommendation:** **Approve.** Correct against the product unit file and copies existing in-repo handling; `reset-failed` is a no-op when the unit isn't failed, and the port-state assert after the restart still catches a broken mux.
+- **Type / complexity:** Bug fix (test-infra robustness) / Low, 1 file, +2/-0.
+- **Summary:** In `validate_active_active_dualtor_setup`, runs `systemctl reset-failed mux.service` before `systemctl restart mux.service` on the recovery path, so repeated fixture recoveries don't hit mux.service's start limit (3 starts per 1200 s) and fail every later test. Backport to 202605 requested.
+- **Reviews:** none from humans. **Matches description:** Yes ("regression" is wrong: the limit dates from 2021). **Conflicts / dups:** our review saw none, but open #27766 (xwjiang-ms, in the CI-fail list) replaces this same line with a shared helper. **Linked issues:** none (internal ADO).
+- **CI runs the test?** Partial: the KVM dualtor jobs run the fixture but return early on a healthy testbed, before the new line. The author cites a 202605 hardware validation run we can't read.
+- **Posted (non-blocking, round 1 on `88f7869`):** Minor: paste the log lines showing the recovery path ran; Nit: "regression" should be "test infra gap".
+- **Before merging:** no approvals yet (a Microsoft dualtor maintainer is the natural one); decide between this and #27766.
+
+[↑ back to your decisions](#your-decisions)
+
+<a id="pr-27424"></a>
+
+### [PR #27424](https://github.com/sonic-net/sonic-mgmt/pull/27424) — Fix is_bgp_route_synced to check bgpState for all BGP neighbors
+- **Author / affiliation / trust:** AntonHryshchuk / Nvidia / Expert
+- **➡ Recommendation:** **Approve.** A correct, minimal, stricter predicate; all five callers want every peer Established before sending traffic, and the FRR field and value check out against source.
+- **Type / complexity:** Bug fix (test helper) / Trivial, 1 file, +3/-0.
+- **Summary:** `is_bgp_route_synced()` now returns False for any neighbor whose `bgpState` isn't `Established`, before the GR/EndOfRib checks, which were skipped when per-AFI GR data was missing.
+- **Reviews:** congh-nvidia and dprital approved at head; Javier-Tan, cyw233 and yutongzhang-microsoft requested, not reviewed. **Matches description:** Yes (mechanism slightly misdescribed). **Conflicts / dups:** none. **Linked issues:** none.
+- **CI runs the test?** Yes: t0-vpp and t1-lag-vpp run `srv6/test_srv6_dataplane.py` and passed at head.
+- **Posted (non-blocking, round 1 on `bd6dbd5`):** BGPMON and admin-shut peers would now make the wait time out on a lab DUT that has them; description wording; multi-ASIC follow-up (no `-n <asic>`, pre-existing).
+- **Before merging:** both approvals are from the author's company (allowed); a cross-company approval is still worth having.
+
+[↑ back to your decisions](#your-decisions)
+
+<a id="pr-27808"></a>
+
+### [PR #27808](https://github.com/sonic-net/sonic-mgmt/pull/27808) — [route] Fix route consistency snapshot flake
+- **Author / affiliation / trust:** LinJin23 / Microsoft / Medium
+- **➡ Recommendation:** **Approve.** Correct, minimal removal of an unsafe concurrent use of one shared ansible dispatcher, with chassis hardware evidence (Arista-7280DR3AM-36, 202511, function identical to master).
+- **Type / complexity:** Bug fix (test-harness flake) / Low, 1 file, +6/-25.
+- **Summary:** The per-ASIC ASIC_DB route snapshot ran in threads sharing one dispatcher; a worker hit `AnsibleConnectionFailure`, never signalled, and the main thread spun 60 s then raised `TimeoutError`. Now it runs serially and the real error surfaces.
+- **Reviews:** YatishSVC approved at head (asks for backport ordering with #27574). **Matches description:** Yes. **Conflicts / dups:** none on master; the 202511 pick needs #27574 first. **Linked issues:** none.
+- **CI runs the test?** No for the changed lines: only voq/chassis-packet reaches them, and no CI topology is chassis.
+- **Posted (non-blocking, round 1 on `7133729`):** pre-existing Minor: the snapshot only exists on chassis, so the cross-DUT checks are empty elsewhere (follow-up); backport note on #27574.
+- **Before merging:** confirm required checks are still green.
+- **Note:** chassis PR (Rule 11): review only, never merge; merge belongs to the chassis team. (The changed code runs only on voq/chassis-packet; our synthesis had called it not chassis.)
+
+[↑ back to your decisions](#your-decisions)
+
+<a id="pr-28099"></a>
+
+### [PR #28099](https://github.com/sonic-net/sonic-mgmt/pull/28099) — Fix destructive CONFIG_DB updates in VXLAN test
+- **Author / affiliation / trust:** nitin-kalavala / Cisco / Unproven
+- **➡ Recommendation:** **Approve.** The root cause and the fix check out against sonic-gnmi; the change is confined to Cisco-8000 hardware from a Cisco author, so the vendor-own-hardware exception covers the missing CI.
+- **Type / complexity:** Bug fix (test fixture) / Low, 1 file, +50/-13.
+- **Summary:** The VXLAN VNET BGP sub-interface test pushed six CONFIG_DB tables with table-level gNMI updates, which replace the whole table and leave dangling references on a populated T0. Now it writes key by key (table-level only when the table is empty).
+- **Reviews:** none. **Matches description:** Yes (the body credits "Translib"; it's MixedDbClient/GCU). **Conflicts / dups:** none. **Linked issues:** none.
+- **CI runs the test?** No: cisco-8000 physical t0 only. Author reports a Cisco-8000 repro and fix.
+- **Posted (non-blocking, round 1 on `d1e9c9a`):** no findings; FYI on the description wording. Author replied 12-11 18:18 that the description is updated.
+- **Before merging:** no approvals yet.
+
+[↑ back to your decisions](#your-decisions)
+
+<a id="pr-28185"></a>
+
+### [PR #28185](https://github.com/sonic-net/sonic-mgmt/pull/28185) — [generic_config_updater]: Give the apply-patch perf overhead term a safety margin
+- **Author / affiliation / trust:** rimunagala / Microsoft / Low (assignee of #24984; well evidenced)
+- **➡ Recommendation:** **Approve.** Correct, narrowly scoped flake fix with a hardware run showing the new path; all six assertions intact and real outliers still fail.
+- **Type / complexity:** Bug fix (test flake) / Low, 1 file, +42/-11.
+- **Summary:** `test_apply_patch_perf` takes a second overhead sample (the calibration cleanup) and adds a margin to the overhead term, fixing near-0% overshoot flakes on vs and physical beds.
+- **Reviews:** none; isabelmsft, yutongzhang-microsoft and xincunli-sonic requested. **Matches description:** Partial (the loosening is a bit larger than stated). **Conflicts / dups:** none. **Linked issues:** `Fixes` #24984 and #29379 (both auto-close; closing #24984 lifts the vs xfail).
+- **CI runs the test?** Partial: KVM runs it under a non-strict xfail; before/after run on Mellanox-SN4700 shows the two-sample path.
+- **Posted (non-blocking, round 1 on `068872c`):** description understates the loosening and the rc guard misses the likeliest slow path; Nits: unchecked calibrate rc, dead vs xfail entry, stale comment in test_dt2_addcluster.py.
+- **Before merging:** GCU owner sign-off preferred; rewrite the squash message (Signed-off-by sits mid-body); after merge check #24984/#29379 closed and the vs xfail is gone.
 
 [↑ back to your decisions](#your-decisions)
 
@@ -1336,6 +1475,7 @@ _Same order as [Your decisions](#your-decisions) (38 rows), then the Request-cha
 - **CI runs the test?** No — suite is PTP-only and the new unit tests run in no pipeline; only a local `pytest --noconftest` run.
 - **Posted (blocking, round 1 on `b535aa8`):** hold for #1020 and re-check the field contract; PTP hardware run on a #1020 image (adopted ports pass after restart/hitless FW, OIR still strict); +1 Copilot on `verification.py:488-497`; Nit: brittle `time.monotonic` mock.
 - **Note:** also an evidence request; fails closed, so inert on today's images.
+- **Round 2 (blocking, on `297aea7`, [second batch](#second-batch-30)):** round-1 code asks (stale peer, brittle clock mock) are fixed with new tests. Still holding: #1020 is unmerged, and the supplemental lab run predates the restructure and covers only cold boot and warm reboot. The author's own "Merge gate" paragraph commits to both; our review backs it.
 
 [↑ back to the results](#deep-review-results-2026-12-11)
 
