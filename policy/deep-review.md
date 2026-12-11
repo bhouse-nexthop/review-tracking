@@ -214,8 +214,10 @@ paths?" (finding a cross-company reviewer, Rule 8), "does `show <cmd>` at the
    brief and the exact text to post. If the reports conflict or leave a gap, send
    the question back to an agent; don't open the diff. Anything posted follows
    the Rule 4 posting rules (blocking review, itemized "Requested changes (to post)").
-4. Record `deep_review` in the ledger, update `review-findings.md`, and remove
-   your own session root.
+4. Record `deep_review` in the ledger and remove your own session root.
+5. **Last step, for the batch:** regenerate `review-findings.md`, then commit
+   and push it ([sweep.md](sweep.md) §4 step 6). A review pass is not finished
+   until the web page shows it.
 
 ### Concurrency across the queue
 

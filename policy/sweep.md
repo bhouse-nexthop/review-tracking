@@ -19,11 +19,7 @@ Part of the review-tracking policy — see [POLICY.md](../POLICY.md) for scope, 
    post the one-time policy notice to any with weak/missing-signoff messages, so
    the author can fix it before the PR is merge-ready. Not gated on CI/merge
    state; idempotent via `commit_msg_notice`.
-5. **Regenerate** `review-findings.md` (minimal — only PRs awaiting our action,
-   per the §10 inclusion rule), sorted by recommendation with anchor links.
-6. **Report** to the human: new actions taken, escalations, and the current
-   awaiting-our-action set.
-7. **Commit & push — always, every cycle.** Any change this repo makes to its own
+5. **Commit & push — always, every cycle.** Any change this repo makes to its own
    tracked files — `actions.jsonl` (the ledger), `review-findings.md`, the
    `helpers/` tool, `data/` snapshots, or these docs — **must be committed and
    pushed** before the cycle is considered done. The ledger is the system of
@@ -32,6 +28,17 @@ Part of the review-tracking policy — see [POLICY.md](../POLICY.md) for scope, 
    applies to **every** change, not just sweeps — if you edit the tool or the
    policy, commit and push that too. Never leave the working tree dirty at the end
    of a task.
+6. **Last step, always: update the web page.** Brad reads `review-findings.md` on
+   GitHub in a browser; it is his working view, so a stale page hides the work.
+   As the final step of **every** task that changes PR state or our view of it
+   (a sweep, a deep-review batch, re-reviews, corrections, approvals, merges),
+   regenerate `review-findings.md` (minimal — only PRs awaiting our action, per
+   the §10 inclusion rule, sorted by recommendation with anchor links, one dated
+   note for this run), then commit and push it. Verify each listed PR's state
+   (open / draft / merged) from GitHub when regenerating. The task is not done
+   until the pushed page matches the ledger.
+7. **Report** to the human, after the page is pushed: new actions taken,
+   escalations, the current awaiting-our-action set, and the page's commit.
 
 ### Decision order per PR
 

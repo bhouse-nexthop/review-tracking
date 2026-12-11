@@ -43,7 +43,9 @@ at `backports.md`.
   for the human reviewer — including an "Approve — ready" recommendation, which is a
   suggestion, not an action. A human must explicitly instruct each approval; the agent
   then approves **and** merges as one step (Rule 8). Each cycle the agent's job is to
-  refresh the findings doc + ledger, commit, push, and stop. (The mechanical hygiene
+  refresh the findings doc + ledger, commit, push, and stop. **Updating the web
+  page (`review-findings.md`, pushed) is always the last step of any task** —
+  see [policy/sweep.md](policy/sweep.md) §4 step 6. (The mechanical hygiene
   nudges — conflict pings, `/azp run`, CI-fail and commit-message notices — stay
   autonomous; they surface state and never render a positive verdict.)
 - **Team ownership:** chassis PRs belong to the chassis team — we may review them
