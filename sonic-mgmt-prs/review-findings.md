@@ -6,6 +6,17 @@
 
 _2026-12-11 (second deep-review batch complete): after the 121-PR pass, a later dry run found **30 more PRs** ready for deep review: 29 that went green after our 12-10 `/azp run`s, plus #29850 again (the author pushed after our morning review). **All 30 are reviewed and posted** (25 Request changes, 5 Comment); the 5 Comments are internal Approves and are now in [Your decisions](#your-decisions). That makes 151 reviews today. The planned mechanical posts are **still held** and nothing in them was sent; fix the sweep.py CI-fail bug (note a) first. After posting, the 30 were re-checked on GitHub: all open, no head moved, and the only reply is on #28099 (the author updated the description, which was our nit)._
 
+_2026-12-12 update:_
+- **#28833 re-evaluated** (asked out of band) and [round 2 posted](https://github.com/sonic-net/sonic-mgmt/pull/28833#pullrequestreview-6314113296), still Request changes. Point 1 (`--authenticate` on older images) is withdrawn. Point 2 is narrowed to the forms nothing has exercised yet: writes and reads inside the database and swss containers, the `info memory` swap, the neighbour-mac and ecn_wred rewrites, and the BGP module rewrite. One short VS session plus one BGP run covers them. Points 3 and 4 are resolved.
+- **Two new review rules:**
+  - *Branch pairing:* a sonic-mgmt branch tests only the same-named buildimage branch, so "breaks on older images" is never a finding on a master PR.
+  - *Validated-pattern exception:* when a required API change is applied the same way at many sites, one passing check per form plus our own check of the rest is enough.
+- **Audit of posted reviews against branch pairing:** 5 used the invalid argument, 4 are borderline. **Your decision, nothing posted yet:**
+  - **#27800:** that item was its only blocker. Proposed: dismiss our Request changes and add #27800 to your decisions as an Approve.
+  - **#29427, #25896, #21430:** post a short comment withdrawing that item. Request changes stays on the other items.
+  - **#29034** (merged) and the Minor borderline items on #22433, #24656 and #23210: leave as they are.
+  - Report: `~/.cache/review-tracking/975226037316/audit-branchpair/report.md`.
+
 ## Your decisions
 
 The 18 open rows carried from 12-10, plus 20 new rows from today's first pass (Approve, Reject and Get another opinion verdicts), plus 5 Approve rows from the [second batch](#second-batch-30) (#27413, #27424, #27808, #28099, #28185; listed after #29836). Refreshed 2026-12-11 against GitHub: every row is open, no new approvals from others, and no head has moved past our reviewed SHA except #29828 (below).
