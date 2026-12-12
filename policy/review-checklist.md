@@ -74,6 +74,18 @@ Part of the review-tracking policy — see [POLICY.md](../POLICY.md) for scope, 
        product is broken. If the product regressed, adjusting the test to the
        new behavior hides a product bug (this is the skip-to-green red flag
        under another name). Ask for the product fix instead.
+  - **Branch pairing: never raise "breaks on older/release images".**
+    *(User decision, 2026-12-12.)* A sonic-mgmt branch tests only the
+    sonic-buildimage branch of the same name: sonic-mgmt `master` runs only
+    against buildimage `master` images, sonic-mgmt `202605` only against
+    buildimage `202605`, and so on. So a master PR that depends on a product
+    feature present at buildimage master's pin is **correct**. "This fails on
+    202605/202511 images that lack X" is **not a valid finding** for a master
+    PR. Never raise it, not even as a Minor or Nit, and not because the PR
+    might be backported later: a backport is a separate PR, reviewed against
+    its own branch's pin (item 3 above), and backport decisions belong to the
+    release managers. The only valid version question for a master PR is
+    item 2: is the product change merged and present at **master's** pin?
   - Record what you checked in the brief's "verified" line: the file, the
     buildimage branch and the pin SHA. A stated negative ("no such column in
     `show interfaces status` at 202505 pin `abc123`") is a finding with evidence

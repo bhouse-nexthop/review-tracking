@@ -231,3 +231,7 @@ Part of the review-tracking policy — see [POLICY.md](POLICY.md) for scope, def
 - **2026-12-11** — Rule 2b: a clean PR with **no CI checks at all** gets one
   `/azp run` per head SHA (ledger detail `no-ci:<sha12>`). Before this, such PRs
   matched none of Rules 2–5 and were never touched (22 open `triage-Nexthop` PRs).
+- **2026-12-12** — Branch pairing (review-checklist.md § Legitimacy against the
+  product source): a sonic-mgmt branch tests only the sonic-buildimage branch of
+  the same name, so "breaks on older/release images" is never a valid finding
+  on a master PR. Raised in error on #28833 round 1.
