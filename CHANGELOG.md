@@ -235,3 +235,8 @@ Part of the review-tracking policy — see [POLICY.md](POLICY.md) for scope, def
   product source): a sonic-mgmt branch tests only the sonic-buildimage branch of
   the same name, so "breaks on older/release images" is never a valid finding
   on a master PR. Raised in error on #28833 round 1.
+- **2026-12-12** — Validated-pattern exception (review-checklist.md § Hardware
+  evidence; also Rule 10): for a required API change applied across many call
+  sites, if a passing test validates each distinct form and we verify the
+  unexercised sites follow the same form, those sites are not raised. Only
+  hunks that deviate from the pattern need evidence. Prompted by #28833.

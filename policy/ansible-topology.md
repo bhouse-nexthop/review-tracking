@@ -15,8 +15,12 @@ topologies, so a green check says little.
 - **Always a deep review**, whatever the size — never a skim, never "trivial".
 - **No vendor-own-hardware or trust shortcut.** The Rule 4 vendor-own-hardware
   exception and a High/Expert author trust level do **not** waive anything here.
-  **There are no exceptions to the evidence requirement:** brand-new files
-  (even ones nothing references yet) and verified backports need it too.
+  **The only exception to the evidence requirement is the validated-pattern
+  exception** ([review-checklist.md](review-checklist.md) § Hardware evidence):
+  a required API change applied the same way at every site, where a passing
+  test covers each distinct form and we verified the rest follow it. Brand-new
+  files (even ones nothing references yet) and verified backports still need
+  evidence.
 - **Modifying something shared → check who uses it.** For a topology, list the
   testbeds and tests keyed on it (grep `topo_name`/`topology(...)`/conditional
   marks) and judge whether the VM/port/VLAN/IP layout they depend on changes. For

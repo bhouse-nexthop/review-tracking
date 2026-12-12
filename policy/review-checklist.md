@@ -172,6 +172,24 @@ Part of the review-tracking policy — see [POLICY.md](../POLICY.md) for scope, 
     (needs evidence / deeper review). Record the verification in the approval
     summary. *(Example: #18701 — verified backport of merged #17641; same 3 files;
     `get_skip_mod_list`/`skip_absent_psu` already present on 202411 → no HW pass.)*
+  - **Validated-pattern exception (no per-site evidence required).**
+    *(User decision, 2026-12-12.)* When a PR applies a **required API/interface
+    change** across many call sites (e.g. a new CLI flag, socket, auth or
+    connector argument the product now needs), do **not** ask for a run of every
+    call site. Instead:
+    **(a)** confirm a passing test (CI, or the author's attached run) validates
+    the change **in general**, meaning at least one call site of each distinct
+    transformation form runs and passes;
+    **(b)** for every site no test reached, **verify yourself from the diff**
+    that it follows the **same** form exactly (same flag, same quoting, same
+    privilege/`become`, same error handling);
+    **(c)** only a hunk that does **not** follow the pattern needs evidence or a
+    finding: a logic, error-handling, ordering or behaviour change, or a new form
+    nothing covers.
+    If (a) and (b) hold, unexercised sites are **not** raised, at any severity.
+    Record the pattern → covering test → sites-verified mapping in the brief.
+    This also applies to Rule 10 `ansible/` changes
+    ([ansible-topology.md](ansible-topology.md)).
   - **Does NOT qualify:** changes to shared test infra, common libraries, or
     behavior that affects other vendors' platforms — even from a vendor — still
     need a real hardware pass (or another validation path) before merge.
