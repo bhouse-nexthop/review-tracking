@@ -29,6 +29,11 @@ Part of the review-tracking policy — see [POLICY.md](../POLICY.md) for scope, 
   participant was asked, how stale CI is). Regenerate the page from current
   GitHub + ledger state rather than appending to the previous version. History
   lives in `actions.jsonl` and git.
+  **Statistics table (Brad, 2026-12-15).** The page opens with a `## Statistics`
+  section, right after the intro and tally: the output of `sweep.py --stats`,
+  pasted as is. It counts open PRs, our queue, our latest review state, the
+  merge queue, CI and conflict state, and the open PRs each mechanical action
+  has touched. Regenerate it on every page refresh; never edit the numbers by hand.
 - **`actions.jsonl`** — the **machine system of record** (append-only ledger, §3).
   Holds every action + timestamp, the awaiting-other state, and (on re-sweep) when
   the author responds — which is what brings a PR *back* into `review-findings.md`.
@@ -37,7 +42,7 @@ Part of the review-tracking policy — see [POLICY.md](../POLICY.md) for scope, 
   the review prompt. The sweep does **not** emit a human table. Useful modes:
   `--scaffold-review <PR>` / `--scaffold-eligible` (Rule 4 brief skeletons),
   `--trust <login>`, `--suggest-reviewers <PR>`, `--issues`, `--commits`,
-  `--merge <PR>`.
+  `--merge <PR>`, `--stats` (the page's statistics table).
 - **`data/`** — the affiliation/score maps + raw snapshots (`author_org_map.csv`,
   `sii_org_predict.csv`, `org_normalization.json`, last-sweep JSON).
 - There is intentionally **no `review-queue.md`** — full status is the JSON's job;

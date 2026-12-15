@@ -2,7 +2,31 @@
 
 This page lists the sonic-net/sonic-mgmt PRs that are waiting on Brad, as they stand now. PRs waiting on an author or another party are not listed. Each decision row links to its brief below; the full reasoning is in that PR's `synthesis.md`. Recommendations weigh whether the diff matches the description, complexity, **author trust** (§8.1), and **whether CI actually runs the test** (a green check on a skipped test proves nothing). _"Approve" is internal decision support. We never post an approval until Brad says "approve #N"._ History lives in `actions.jsonl` and git.
 
-**Tally:** [Your decisions](#your-decisions) 13 (Approve 13) · [Approved, not merged yet](#approved-not-merged-yet) 14 · [People responded](#people-responded) 60 · [Held mechanical posts](#held-mechanical-posts) 102 (33 CI-fail · 25 conflict pings · 8 escalations · 36 `/azp run`s; plus 30 infra holds) · [Research](#research-on-your-request) 3
+**Tally:** [Statistics](#statistics) · [Your decisions](#your-decisions) 13 (Approve 13) · [Approved, not merged yet](#approved-not-merged-yet) 14 · [People responded](#people-responded) 60 · [Held mechanical posts](#held-mechanical-posts) 102 (33 CI-fail · 25 conflict pings · 8 escalations · 36 `/azp run`s; plus 30 infra holds) · [Research](#research-on-your-request) 3
+
+## Statistics
+
+| Metric | Count | Scope |
+|---|---:|---|
+| Open PRs in sonic-mgmt | 1670 |  |
+| In our queue | 799 | review requested from us or `triage-Nexthop` label (the sweep's set) |
+| Draft | 139 | in our queue |
+| Approved by us, open | 21 | our latest review |
+| Changes requested by us, open | 230 | our latest review |
+| Commented by us, open | 9 | includes approve suggestions awaiting your call |
+| Not reviewed by us yet | 547 | in our queue |
+| In the merge queue | 0 |  |
+| CI failing | 261 | in our queue |
+| CI pending | 19 | in our queue |
+| No CI run | 179 | in our queue |
+| Merge conflicts | 247 | in our queue; GitHub computes this lazily, so it can undercount |
+| `/azp run` posted, open | 307 | PRs with at least one |
+| CI-fail notices, open | 66 | PRs |
+| Conflict pings, open | 192 | PRs |
+| CI infra holds, open | 45 | PRs |
+| CLA-sign asks, open | 15 | PRs |
+| Deep-reviewed, open | 254 | PRs |
+| Merged by us | 64 | all time, from the ledger |
 
 ## Your decisions
 

@@ -1036,6 +1036,81 @@ def unapproved_participants(pr, d, ledger=()):
     return out
 
 
+STATS_Q = """query($owner:String!,$name:String!,$after:String){repository(owner:$owner,name:$name){
+  pullRequests(states:OPEN,first:50,after:$after){
+  pageInfo{hasNextPage endCursor}
+  nodes{number isDraft mergeable isInMergeQueue
+    labels(first:20){nodes{name}}
+    reviewRequests(first:30){nodes{requestedReviewer{... on User{login}}}}
+    reviews(author:"%s",last:1){nodes{state}}
+    commits(last:1){nodes{commit{statusCheckRollup{state}}}}}}}}"""
+
+
+def stats_table():
+    """Markdown statistics table for review-findings.md: live open-PR counts from
+    GitHub plus action counts from the ledger. Current state only."""
+    owner, name = REPO.split("/")
+    q = STATS_Q % REVIEWER
+    prs, after = [], None
+    while True:
+        args = ["api", "graphql", "-f", f"query={q}", "-f", f"owner={owner}", "-f", f"name={name}"]
+        if after:
+            args += ["-f", f"after={after}"]
+        r = gh_json(args) or {}
+        sr = (((r.get("data") or {}).get("repository") or {}).get("pullRequests") or {})
+        prs += [n for n in (sr.get("nodes") or []) if n]
+        pi = sr.get("pageInfo") or {}
+        if not pi.get("hasNextPage"):
+            break
+        after = pi.get("endCursor")
+    tot = gh_json(["api", "graphql", "-f",
+                   'query={repository(owner:"%s",name:"%s"){pullRequests(states:OPEN){totalCount}}}'
+                   % (owner, name)]) or {}
+    total = (((tot.get("data") or {}).get("repository") or {}).get("pullRequests") or {}).get("totalCount", len(prs))
+    def ours(n):
+        lab = {x["name"] for x in (n.get("labels") or {}).get("nodes", [])}
+        req = {((x.get("requestedReviewer") or {}).get("login") or "").lower()
+               for x in (n.get("reviewRequests") or {}).get("nodes", [])}
+        return TRIAGE_LABEL in lab or REVIEWER.lower() in req
+    def rollup(n):
+        c = ((n.get("commits") or {}).get("nodes") or [{}])[0].get("commit") or {}
+        return ((c.get("statusCheckRollup") or {}).get("state") or "NONE")
+    def mystate(n):
+        r = (n.get("reviews") or {}).get("nodes") or []
+        return r[0]["state"] if r else None
+    q_prs = [n for n in prs if ours(n)]
+    open_nums = {n["number"] for n in prs}
+    led = load_ledger()
+    def led_count(action, open_only=True):
+        return len({e["pr"] for e in led if e.get("action") == action
+                    and (not open_only or e.get("pr") in open_nums)})
+    rows = [
+        ("Open PRs in sonic-mgmt", total, ""),
+        ("In our queue", len(q_prs), "review requested from us or `%s` label (the sweep's set)" % TRIAGE_LABEL),
+        ("Draft", sum(n["isDraft"] for n in q_prs), "in our queue"),
+        ("Approved by us, open", sum(mystate(n) == "APPROVED" for n in prs), "our latest review"),
+        ("Changes requested by us, open", sum(mystate(n) == "CHANGES_REQUESTED" for n in prs), "our latest review"),
+        ("Commented by us, open", sum(mystate(n) == "COMMENTED" for n in prs), "includes approve suggestions awaiting your call"),
+        ("Not reviewed by us yet", sum(mystate(n) is None for n in q_prs), "in our queue"),
+        ("In the merge queue", sum(bool(n.get("isInMergeQueue")) for n in prs), ""),
+        ("CI failing", sum(rollup(n) in ("FAILURE", "ERROR") for n in q_prs), "in our queue"),
+        ("CI pending", sum(rollup(n) in ("PENDING", "EXPECTED") for n in q_prs), "in our queue"),
+        ("No CI run", sum(rollup(n) == "NONE" for n in q_prs), "in our queue"),
+        ("Merge conflicts", sum(n.get("mergeable") == "CONFLICTING" for n in q_prs),
+         "in our queue; GitHub computes this lazily, so it can undercount"),
+        ("`/azp run` posted, open", led_count("azp_run"), "PRs with at least one"),
+        ("CI-fail notices, open", led_count("ci_fail_notify"), "PRs"),
+        ("Conflict pings, open", led_count("conflict_ping"), "PRs"),
+        ("CI infra holds, open", led_count("ci_infra_hold"), "PRs"),
+        ("CLA-sign asks, open", led_count("cla_fail_notify"), "PRs"),
+        ("Deep-reviewed, open", led_count("deep_review"), "PRs"),
+        ("Merged by us", led_count("merge", open_only=False), "all time, from the ledger"),
+    ]
+    out = ["| Metric | Count | Scope |", "|---|---:|---|"]
+    out += [f"| {a} | {b} | {c} |" for a, b, c in rows]
+    return "\n".join(out)
+
+
 def merge_pr(pr, apply, topology_validated=False, not_chassis=None, participant_ok=()):
     """Squash-merge (or rebase for large auditable PRs) after verifying preconditions."""
     d = gh_json(["pr", "view", str(pr), "--repo", REPO, "--json",
@@ -1712,6 +1787,8 @@ def main():
                     help="list candidate non-NextHop reviewers for a NextHop PR (Rule 8 cross-company gate)")
     ap.add_argument("--trust", metavar="LOGIN",
                     help="compute an author's trust level (merge history + top-20 company)")
+    ap.add_argument("--stats", action="store_true",
+                    help="print the statistics table for review-findings.md (live + ledger)")
     ap.add_argument("--findings-list", action="store_true",
                     help="list PRs that currently belong in review-findings.md (awaiting our action)")
     ap.add_argument("--branch-eval", type=int, metavar="PR",
@@ -1737,6 +1814,9 @@ def main():
         for tok in reqs:
             print(f"  {tok}: requested — check applicability for the approval-summary note only")
         print("  NEVER add/remove Approved/Reject/Request branch labels — release managers own them (Rule 8).")
+        return
+    if args.stats:
+        print(stats_table())
         return
     if args.findings_list:
         ledger = load_ledger()
