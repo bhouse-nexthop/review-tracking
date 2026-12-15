@@ -33,3 +33,16 @@ Chassis-related PRs (and their linked issues) are owned by the chassis team.
   the merge refusal records `chassis_handoff`, which keeps it out of the findings
   doc and the merge-pending retry for good. A chassis PR we requested changes on
   follows the normal hand-off rules.
+
+### Rule 11b — SmartSwitch PRs: approve, never merge
+We are not authorized to merge SmartSwitch PRs (DPU, DASH, SmartSwitch HA).
+
+- **What counts:** a title, label or file path matching `smartswitch` /
+  `smart_switch`, `dpu`, `dash`, or an `ha/` directory (`tests/ha/`,
+  `tests/common/ha/`). `sweep.py` flags these with `SMARTSWITCH_RE`.
+- **We may** do everything Rule 11 allows: review, request changes, nudges, and,
+  when a human says to, post the APPROVE review with the approval summary. Say in
+  the summary that the merge is left to the SmartSwitch maintainers.
+- **We never merge it.** `sweep.py --merge` refuses it and, once we've approved,
+  records `smartswitch_handoff`, which keeps it out of the merge-pending retry.
+  There is no override flag; if the heuristic misfires, a human merges by hand.

@@ -45,6 +45,9 @@ CHASSIS_RE = re.compile(r'chassis|supervisor(?!d|ctl)|line[-_ ]?card|(^|[^a-z0-9
 # Known generic hits that aren't chassis work: the platform-API `chassis` class every
 # fixed switch implements, and supervisord (process manager) config.
 CHASSIS_EXCLUDE_RE = re.compile(r'platform_api/|platform_tests/api/|supervisor(d|ctl)|update_supervisor', re.I)
+# Rule 11b — SmartSwitch (DPU / DASH / HA) PRs: we may approve, never merge.
+SMARTSWITCH_RE = re.compile(r'smart[-_ ]?switch|(^|[^a-z0-9])dpus?([^a-z0-9]|$)|'
+                            r'(^|[^a-z0-9])dash([^a-z0-9]|$)|(^|/)ha/', re.I)
 ESCALATE_DAYS = 14
 
 PING_TMPL = ("Hi @{author}, this PR currently has merge conflicts with the target "
@@ -869,6 +872,16 @@ def is_chassis_pr(d, files):
     return why
 
 
+def is_smartswitch_pr(d, files):
+    """Rule 11b: reasons this looks like a SmartSwitch PR (empty list = not SmartSwitch)."""
+    why = [f"label `{l['name']}`" for l in (d.get("labels") or [])
+           if SMARTSWITCH_RE.search(l.get("name", ""))]
+    if SMARTSWITCH_RE.search(d.get("title") or ""):
+        why.append("title")
+    why += [f"file {f}" for f in files if SMARTSWITCH_RE.search(f)]
+    return why
+
+
 def is_bot_command(body):
     """A comment that is only a bot command (single line starting with '/')."""
     b = (body or "").strip()
@@ -973,6 +986,15 @@ def merge_pr(pr, apply, topology_validated=False, not_chassis=None, participant_
         if apply and we_approved(d) and not any_action(ledger, pr, "chassis_handoff"):
             append_ledger({"pr": pr, "action": "chassis_handoff", "date": today(),
                            "detail": "approved; merge left to the chassis team"})
+        return
+    # Rule 11b — SmartSwitch PRs: approve only, never merge (we are not authorized).
+    smart = is_smartswitch_pr(d, files)
+    if smart:
+        print(f"#{pr}: NOT merging — SmartSwitch PR (Rule 11b: approve only, never merge): "
+              f"{', '.join(smart[:5])}")
+        if apply and we_approved(d) and not any_action(ledger, pr, "smartswitch_handoff"):
+            append_ledger({"pr": pr, "action": "smartswitch_handoff", "date": today(),
+                           "detail": "approved; merge left to the SmartSwitch maintainers"})
         return
     # Rule 8 precondition 6 — every other human participant must have approved.
     for who in (participant_ok or []):

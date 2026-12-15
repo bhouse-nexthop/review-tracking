@@ -85,6 +85,7 @@ and `sweep.py` all cite them. They are kept as-is in the files below.
 | Rule 8 | Approval & merge (incl. participant-approval and COI gates) | [policy/merge.md](policy/merge.md) |
 | Rule 10 | Ansible / topology changes | [policy/ansible-topology.md](policy/ansible-topology.md) |
 | Rule 11 | Chassis PRs (chassis team owns; review, never merge) | [policy/chassis.md](policy/chassis.md) |
+| Rule 11b | SmartSwitch PRs (DPU, DASH, HA; approve, never merge) | [policy/chassis.md](policy/chassis.md) |
 | Rule 12 | Backport PRs (base ≠ master) → release managers; drop `triage-Nexthop` | [policy/backports.md](policy/backports.md) |
 | §8, §8.1 | Author affiliation & trust | [policy/affiliation-trust.md](policy/affiliation-trust.md) |
 | §10 | Artifacts, helpers, findings-inclusion rule | [policy/artifacts.md](policy/artifacts.md) |

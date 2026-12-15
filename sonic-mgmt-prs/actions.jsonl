@@ -1373,3 +1373,4 @@
 {"pr": 29605, "action": "merge", "date": "2026-12-15", "sha": "9d8a1d39e89ab4ffb8760159669cccaf3b52311a", "detail": "merge queue (queued): [fdb]: Send test_fdb_mac_move ARPs to the VLAN MAC and pin mux on dualtor", "ts": "2026-12-15T13:55:18Z"}
 {"pr": 29512, "action": "merge", "date": "2026-12-15", "sha": "226f6c73b94464963a536c2cada1d9edb972bcac", "detail": "merge queue (queued): [link_flap] Ignore FRR Buffer data in cont link flap memory check", "ts": "2026-12-15T13:56:03Z"}
 {"pr": 29648, "action": "merge", "date": "2026-12-15", "sha": "dc23d2a274c7f6847839cee0e1a1dc5c009ba0eb", "detail": "merge queue (queued): [HFT] Test several object types in one profile", "ts": "2026-12-15T13:57:57Z"}
+{"pr": 25058, "action": "smartswitch_handoff", "date": "2026-12-15", "detail": "approved; merge left to the SmartSwitch maintainers", "ts": "2026-12-15T14:01:18Z"}
