@@ -1392,3 +1392,4 @@
 {"pr": 27298, "action": "chassis_handoff", "date": "2026-12-15", "detail": "approved; merge left to the chassis team", "ts": "2026-12-15T14:14:33Z"}
 {"pr": 27321, "action": "merge", "date": "2026-12-15", "sha": "8b6335d81ea94f098313b336f5535a954a594af9", "detail": "merge queue (queued): [copp] Fix libssl-dev install conflict with FIPS libssl3t64 on trixie", "ts": "2026-12-15T14:15:24Z"}
 {"pr": 28865, "action": "chassis_handoff", "date": "2026-12-15", "detail": "approved; merge left to the chassis team", "ts": "2026-12-15T14:15:46Z"}
+{"pr": 29797, "action": "participant_ask", "date": "2026-12-15", "sha": "dcd761e001f5d5d955ffc78994e27c56c1dfed60", "detail": "aharonmalkin,rawal01 @ dcd761e001f5: https://github.com/sonic-net/sonic-mgmt/pull/29797#issuecomment-7737945277", "ts": "2026-12-15T14:16:27Z"}
