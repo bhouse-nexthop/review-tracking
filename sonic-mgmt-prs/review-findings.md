@@ -4,8 +4,15 @@
 
 **Tally:** [Your decisions](#your-decisions) 42 open (Approve 35 · Get another opinion 3 · Reject 2 · Needs human decision 2) · [Deep-review results](#deep-review-results) 213 posted in three batches (163 Request changes · 50 Comment) · [People responded](#people-responded-re-evaluate) 29 · [Planned posts](#planned-mechanical-posts-not-sent) 77 held (65 CI-fail · 3 conflict · 9 escalate; plus 40 infra holds and 30 `/azp run`s: 24 no-CI, 6 stale reruns)
 
-_2026-12-15: on your instruction, #29573 (skip Redfish CACL checkpoint setup on non-BMC DUTs), #29580 (IPv6 subnet decap route `add` → `replace`) #29585 (wait for the ACL test's ARP responder to be ready) #29774 (enable management VRF tests on VPP) #27126 (po2vlan fixture teardown runs even if reload fails) #29582 (logrotate test flushes permanent neighbor entries) #29605 (FDB MAC-move test ARPs to the VLAN MAC, mux pinned on dualtor) #29512 (link-flap memory check ignores FRR buffer data; fixes #29629) and #29648 (HFT test with several object types in one profile) were approved and added to the merge queue. #29573, #29580, #29585 and #29774 have merged; the rest are still queued. The repo merges only through the queue, so `sweep.py --merge --apply` now enqueues there. All nine are off Your decisions. #25058 (SmartSwitch HA helper reads ids and types atomically) was approved but **not merged**: we're not authorized to merge SmartSwitch PRs (new Rule 11b), so the merge is left to the SmartSwitch maintainers. Later on 12-15: #29827 and #29828 (dualtor mux setup and watermark scheduler restore, re-reviewed at their new heads, both Approve), #26699 (SPC4+ lower-bound margin for wm_pg_shared_lossy) #27184 (cache EosHost.is_multiagent) #27321 (copp nano install skips libssl-dev on FIPS) and #29801 (staticroutebfd blackhole-only route check) were approved and queued; approved with auto-merge on but not yet in the queue (GitHub reports them blocked, most likely awaiting a qualified/CODEOWNERS approver; they queue themselves when it lands):_
+### 2026-12-15: approvals on your instruction
 
+The repo merges only through the merge queue, so `sweep.py --merge --apply` now enqueues there, and logs whether GitHub queued the PR or only turned on auto-merge.
+
+**Merged:** #29573 (skip Redfish CACL checkpoint setup on non-BMC DUTs), #29580 (IPv6 subnet decap route `add` → `replace`), #29585 (wait for the ACL test's ARP responder), #29774 (management VRF tests on VPP), #27126 (po2vlan teardown runs even if reload fails), #29582 (logrotate test flushes permanent neighbors), #29605 (FDB MAC-move ARPs to the VLAN MAC), #29512 (link-flap memory check ignores FRR buffer data; closed #29629), #29648 (HFT test with several object types), #29827 and #29828 (dualtor mux setup and watermark scheduler restore; re-reviewed at their new heads).
+
+**In the merge queue:** #26699 (SPC4+ lower-bound margin for wm_pg_shared_lossy), #27184 (cache EosHost.is_multiagent), #27321 (copp nano install skips libssl-dev on FIPS), #29801 (staticroutebfd blackhole-only route check).
+
+**Auto-merge on, not yet queued.** GitHub reports these blocked, most likely awaiting a qualified or CODEOWNERS approver. They queue themselves when it lands:
 - #25914 (Delta PSU 322285 sensors entry)
 - #26158 (ping-BGP-neighbor skip moved to a conditional mark; wangxin/yxieca pinged)
 - #26808 (skip IPv4 static-route reload test on v6-only topologies; fixes #25841)
@@ -15,7 +22,10 @@ _2026-12-15: on your instruction, #29573 (skip Redfish CACL checkpoint setup on 
 - #27298 (autorestart listener PID check; you cleared the chassis false positive)
 - #28099 (VXLAN subintf test writes CONFIG_DB per key)
 
-_#27819 (BMC graceful-shutdown test plan) was approved without merging, on your instruction. #28865 (remove a dead vs-t2 conditional-mark key) was approved; it's a chassis PR, so the merge is the chassis team's (Rule 11). Same for #27808 (route-consistency snapshot made serial; chassis per our review, not flagged by sweep.py).
+**Approved, never merged by us:**
+- #27819 (BMC graceful-shutdown test plan): approve only, on your instruction.
+- #25058 (SmartSwitch HA helper reads ids and types atomically): we're not authorized to merge SmartSwitch PRs (new Rule 11b).
+- #28865 (remove a dead vs-t2 conditional-mark key) and #27808 (route-consistency snapshot made serial; chassis per our review, not flagged by sweep.py): chassis PRs, merge is the chassis team's (Rule 11).
 
 **Waiting to merge (approved on your instruction, a merge gate blocks):**
 - #29669 (t0-vpp enables packet_trimming and test_cacl_application): conflicts with master. Rebase asked of yue-fred-gao on 12-15.
