@@ -245,3 +245,4 @@ Part of the review-tracking policy — see [POLICY.md](POLICY.md) for scope, def
 - **2026-12-15** — Rule 8: an approval Brad asks for is a bare APPROVE review with an empty body. No brb identity line and no approval summary: a bot write-up on Brad's own approval makes it look like no human looked. The reasoning stays in the brief and `review-findings.md`.
 - **2026-12-15** — Rule 8.6: an approval GitHub auto-dismissed on a push still counts when the PR's own diff is unchanged since it (e.g. a merge from master). No `participant_ask` for those.
 - **2026-12-15** — Rule 8.6: comments a participant posts within 15 minutes of their approval belong to it and do not block the merge.
+- **2026-12-15** — §10: every decision Brad makes is in one "Your decisions" table, escalations and replies included. No "People responded", "Escalations" or research sections.

@@ -2,7 +2,7 @@
 
 This page lists the sonic-net/sonic-mgmt PRs that are waiting on Brad, as they stand now. PRs waiting on an author or another party are not listed. Each decision row links to its brief below; the full reasoning is in that PR's `synthesis.md`. Recommendations weigh whether the diff matches the description, complexity, **author trust** (§8.1), and **whether CI actually runs the test** (a green check on a skipped test proves nothing). _"Approve" is internal decision support. We never post an approval until Brad says "approve #N"._ History lives in `actions.jsonl` and git.
 
-**Tally:** [Statistics](#statistics) · [Your decisions](#your-decisions) 6 (Approve 5, Reject 1) · [Approved, not merged yet](#approved-not-merged-yet) 9 · [Replies waiting on you](#replies-waiting-on-you) 6 · [Escalations](#escalations) 7
+**Tally:** [Statistics](#statistics) · [Your decisions](#your-decisions) 19 · [Approved, not merged yet](#approved-not-merged-yet) 9
 
 ## Statistics
 
@@ -48,6 +48,19 @@ Merged by us, all time: **75**.
 | [#27858](#pr-27858) | [chassis] Skip fan and PSU platform tests on SN6600_LD | ytzur1 / NVIDIA / High | N-A (skip entries; vendor's own HW) | **Approve** | illia-kotvitskyi and Pterosaur approved at head. The `chassis` label is on a fixed-form switch; merging needs your `--not-chassis` |
 | [#29578](#pr-29578) | Increase maximum message sizes for the gNMI server | vitor-arista / Arista / High | Partial (+ HW, author) | **Approve, hold the merge** until sonic-buildimage#31155 (open) lands | donghaolicd and davidm-arista approved; GitHub shows Approved and mergeable. ronan-nexthop commented and hasn't approved. Has the `automerge` label |
 | [#12278](#pr-12278) | Correcting a small typo in README.md doc | sammy3110 / Celestica / Unproven | N-A (doc) | **Reject**: the same fix is already on master | Our comment says it's superseded; no reply. Closing is your call |
+| [#27466](https://github.com/sonic-net/sonic-mgmt/pull/27466) | [bgp] Get LLDP neighbor by nbrhosts membership | wenyiz2021 | — | **Reply on the approach** | wenyiz2021 (author) points at `lldp/test_lldp_syncd.py`, which reads LLDP entries from APPL_DB, as another way to do it |
+| [#28000](https://github.com/sonic-net/sonic-mgmt/pull/28000) | [bgp/test_traffic_shift] Increase route recovery wait to 900s | zypgithub | — | **Decide: narrow, or ask to close** | zypgithub (author) reworded the description. A T1 run still failed with the 900 s wait; he says the evidence doesn't show the longer wait is a full fix |
+| [#28004](https://github.com/sonic-net/sonic-mgmt/pull/28004) | [generic_hash] Drop unsupported combos at collection from HASH_CAPABILITIES | echuawu | — | **Reply on items 6-8** | echuawu (author) answered items 1-5 (long-run passes; wants MSFT to judge removing the t0/t1 xfail) and asks us to explain items 6-8 |
+| [#28165](https://github.com/sonic-net/sonic-mgmt/pull/28165) | Skip snappi fast reboot tests on SPC4 and later platforms | echuawu | — | **Reply with a suggestion** | echuawu (author) asks for a better idea than updating the skip condition for every new platform |
+| [#28988](https://github.com/sonic-net/sonic-mgmt/pull/28988) | Add PTF as NTP server always | saiarcot895 | — | **Decide whether to accept without hardware evidence** | saiarcot895 (author): no matching physical or multi-server testbed; the rest comes in a follow-up PR |
+| [#29579](https://github.com/sonic-net/sonic-mgmt/pull/29579) | [gnmi] Raise pygnmi receive limit for full COUNTERS_DB responses | aftabarista | — | **Decide between this and #28401** | aftabarista (author): xwjiang-ms hasn't answered about #28401, so he is going ahead with this PR; he answered our items and matches the 8 MiB server limit from sonic-buildimage#31155. vitor-arista approved |
+| [#18108](https://github.com/sonic-net/sonic-mgmt/pull/18108) | Minor correction in tsa/tsb command output verification in test_ro_disk.py | ansrajpu-git | — | **Close** | Merge conflicts unresolved for over 14 days after our ping. Last author activity 2025-04-25 |
+| [#18620](https://github.com/sonic-net/sonic-mgmt/pull/18620) | Changes related noqa and pre-commit in tests/dhcp_relay | v-jessgeorge | — | **Close** | Merge conflicts unresolved for over 14 days after our ping. Last author activity 2025-06-27 |
+| [#19067](https://github.com/sonic-net/sonic-mgmt/pull/19067) | Pre-commit errors fixed and Replaced noqa with noqa: in tests/s* except tests/snappi_tests with 20 files | v-jessgeorge | — | **Close** | Merge conflicts unresolved for over 14 days after our ping. Last author activity 2025-06-23 |
+| [#19873](https://github.com/sonic-net/sonic-mgmt/pull/19873) | Azure CI/nightly latest skip markers | honllum | — | **Close: yxieca's blocking review unanswered** | Merge conflicts unresolved for over 14 days after our ping. Last author activity 2025-08-05 |
+| [#20331](https://github.com/sonic-net/sonic-mgmt/pull/20331) | Fixing an issue in outer IPv6 VxLAN hash tests | mramezani95 | — | **Close** | Merge conflicts unresolved for over 14 days after our ping. Last author activity 2025-08-19 |
+| [#21144](https://github.com/sonic-net/sonic-mgmt/pull/21144) | test_container_autorestart: ensure database container is covered | qiluo-msft | — | **Close: deepak-singhal0408 says database autorestart won't be supported** | Merge conflicts unresolved for over 14 days after our ping. Last author activity 2025-12-29 |
+| [#21925](https://github.com/sonic-net/sonic-mgmt/pull/21925) | fix the issue with skip_yang usage Issue 21923 | aronovic | — | **Close** | Merge conflicts unresolved for over 14 days after our ping. Last author activity 2026-01-15 |
 
 ## Approved, not merged yet
 
@@ -65,33 +78,6 @@ bhouse-nexthop has approved each of these at its current head. None is in the me
 **Other blockers:**
 - [#29490](https://github.com/sonic-net/sonic-mgmt/pull/29490): static-route churn recording guarded against log rotation. Conflicts with master; the author is mssonicbld. A rebase dismisses our approval.
 - [#25058](https://github.com/sonic-net/sonic-mgmt/pull/25058): HA `get_pending_operation_id()` made atomic. SmartSwitch (Rule 11b): we approve only; the SmartSwitch maintainers merge. zjswhhh approved. GitHub shows it clean.
-
-## Replies waiting on you
-
-An author or reviewer answered us and the next step is yours: a reply, or a call on the PR.
-
-| PR | Title | Who said what | Your next step |
-|----|-------|---------------|----------------|
-| [#27466](https://github.com/sonic-net/sonic-mgmt/pull/27466) | [bgp] Get LLDP neighbor by nbrhosts membership | wenyiz2021 (author) points at `lldp/test_lldp_syncd.py`, which reads LLDP entries from APPL_DB, as another way to do it | Reply on the approach |
-| [#28000](https://github.com/sonic-net/sonic-mgmt/pull/28000) | [bgp/test_traffic_shift] Increase route recovery wait to 900s | zypgithub (author) reworded the description. A T1 run still failed with the 900 s wait; he says the evidence doesn't show the longer wait is a full fix | Decide: narrow, or ask to close |
-| [#28004](https://github.com/sonic-net/sonic-mgmt/pull/28004) | [generic_hash] Drop unsupported combos at collection from HASH_CAPABILITIES | echuawu (author) answered items 1-5 (long-run passes; wants MSFT to judge removing the t0/t1 xfail) and asks us to explain items 6-8 | Reply on items 6-8 |
-| [#28165](https://github.com/sonic-net/sonic-mgmt/pull/28165) | Skip snappi fast reboot tests on SPC4 and later platforms | echuawu (author) asks for a better idea than updating the skip condition for every new platform | Reply with a suggestion |
-| [#28988](https://github.com/sonic-net/sonic-mgmt/pull/28988) | Add PTF as NTP server always | saiarcot895 (author): no matching physical or multi-server testbed; the rest comes in a follow-up PR | Decide whether to accept without hardware evidence |
-| [#29579](https://github.com/sonic-net/sonic-mgmt/pull/29579) | [gnmi] Raise pygnmi receive limit for full COUNTERS_DB responses | aftabarista (author): xwjiang-ms hasn't answered about #28401, so he is going ahead with this PR; he answered our items and matches the 8 MiB server limit from sonic-buildimage#31155. vitor-arista approved | Decide between this and #28401 |
-
-## Escalations
-
-Conflicting for over 14 days after our ping. "Last author activity" is the author's latest commit, comment or review.
-
-| PR | Title | Author | Last author activity | Suggestion |
-|----|-------|--------|----------------------|------------|
-| [#18108](https://github.com/sonic-net/sonic-mgmt/pull/18108) | Minor correction in tsa/tsb command output verification in test_ro_disk.py | ansrajpu-git | 2025-04-25 | Close |
-| [#18620](https://github.com/sonic-net/sonic-mgmt/pull/18620) | Changes related noqa and pre-commit in tests/dhcp_relay | v-jessgeorge | 2025-06-27 | Close |
-| [#19067](https://github.com/sonic-net/sonic-mgmt/pull/19067) | Pre-commit errors fixed and Replaced noqa with noqa: in tests/s* except tests/snappi_tests with 20 files | v-jessgeorge | 2025-06-23 | Close |
-| [#19873](https://github.com/sonic-net/sonic-mgmt/pull/19873) | Azure CI/nightly latest skip markers | honllum | 2025-08-05 | Close: yxieca's blocking review unanswered |
-| [#20331](https://github.com/sonic-net/sonic-mgmt/pull/20331) | Fixing an issue in outer IPv6 VxLAN hash tests | mramezani95 | 2025-08-19 | Close |
-| [#21144](https://github.com/sonic-net/sonic-mgmt/pull/21144) | test_container_autorestart: ensure database container is covered | qiluo-msft | 2025-12-29 | Close: deepak-singhal0408 says database autorestart won't be supported |
-| [#21925](https://github.com/sonic-net/sonic-mgmt/pull/21925) | fix the issue with skip_yang usage Issue 21923 | aronovic | 2026-01-15 | Close |
 
 ## Briefs
 
