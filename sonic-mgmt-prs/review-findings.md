@@ -2,7 +2,7 @@
 
 This page lists the sonic-net/sonic-mgmt PRs that are waiting on Brad, as they stand now. PRs waiting on an author or another party are not listed. Each decision row links to its brief below; the full reasoning is in that PR's `synthesis.md`. Recommendations weigh whether the diff matches the description, complexity, **author trust** (§8.1), and **whether CI actually runs the test** (a green check on a skipped test proves nothing). _"Approve" is internal decision support. We never post an approval until Brad says "approve #N"._ History lives in `actions.jsonl` and git.
 
-**Tally:** [Your decisions](#your-decisions) 42 (Approve 39 · Get another opinion 1 · Needs human decision 2) · [Approved, not merged yet](#approved-not-merged-yet) 6 · [People responded](#people-responded) 43 · [Held mechanical posts](#held-mechanical-posts) 98 (58 CI-fail · 1 conflict ping · 9 escalations · 30 `/azp run`s; plus 40 infra holds) · [Research](#research-on-your-request) 3
+**Tally:** [Your decisions](#your-decisions) 30 (Approve 27 · Get another opinion 1 · Needs human decision 2) · [Approved, not merged yet](#approved-not-merged-yet) 16 · [People responded](#people-responded) 43 · [Held mechanical posts](#held-mechanical-posts) 97 (57 CI-fail · 1 conflict ping · 9 escalations · 30 `/azp run`s; plus 40 infra holds) · [Research](#research-on-your-request) 3
 
 ## Your decisions
 
@@ -10,20 +10,8 @@ This page lists the sonic-net/sonic-mgmt PRs that are waiting on Brad, as they s
 
 | PR | Title | Author / Trust | CI runs test? | ➡ Recommendation | State |
 |----|-------|----------------|---------------|------------------|-------|
-| [#29772](#pr-29772) | [gcu] Enable Monit refresh for BGP listener tests | zypgithub / NVIDIA / High | Yes | **Approve**: 2-line opt-in marker with precedent | nhe-NV approved; GitHub shows Approved and mergeable |
-| [#29831](#pr-29831) | [dns] Run dns_resolv_conf and migrate_dns tests on multi-ASIC DUTs | YatishSVC / Microsoft / High | Yes (incl. multi-ASIC) | **Approve**: skip removal plus per-ASIC backup fix | **CI fails at head** (`kvmtest-t1-lag`); on the held [CI-fail list](#ci-fail-notices-58). No other reviews |
 | [#29641](#pr-29641) | [docs/testplan] Add EVPN multihoming PTF test plan | srajarajendran / unknown / Unproven | N-A (doc) | **Approve**: land with or after #29067 | Our comment asks for FPM coverage and which image produced the results; no reply. Companion #29067 fails DCO. No other reviews |
-| [#27800](#pr-27800) | Add mgmt test for inode monit change | FengPan-Frank / Microsoft / High | Yes | **Approve** (with nits): the release-gate blocker is invalid under the branch-pairing rule | Our Request changes is dismissed and our correction is posted; no reply. kperumalbfn approved; GitHub shows Approved and mergeable |
-| [#27908](#pr-27908) | [loganalyzer] Do not log ignore_regex | vitor-arista / Arista / High | Yes | **Approve**: one-line removal of a debug log; no behavior change | No reply; no other reviews |
-| [#28043](#pr-28043) | Add Mellanox-SN6810 memory utilization configuration | xixuej / NVIDIA / High | Partial (JSON parsed; vendor HW) | **Approve**: one-HwSKU threshold following the sibling pattern | nhe-NV and lipxu approved; GitHub shows Approved |
-| [#28328](#pr-28328) | Add tests to verify BGP Withdrawal of static route when associated interface is down | sridhartalari / Cisco / Low | Yes (t0; + sim run) | **Approve**: decisive static-route BGP-withdraw tests that KVM t0 CI runs | **Head moved since our review; needs re-review.** The author says `1057e01` fixes both our items. **EasyCLA fails**: the author hasn't signed the CLA; we asked, no reply |
-| [#28822](#pr-28822) | [copp] Use a fresh Monit memory sample after CONFIG_DB restore | Xichen96 / Microsoft / Expert | Partial (+ HW at head) | **Approve**: fresh Monit sample matches the root cause; every caller migrated | StormLiangMS posted AI findings after our review (180 s poll when the refresh time is unset; C locale for `date`; longer syslog teardowns). No author reply; no approvals |
-| [#28872](#pr-28872) | [conditional_mark] Remove vs t1 multi-asic skip for gnmi/test_gnmi_countersdb.py | YatishSVC / Microsoft / High | Yes (multi-ASIC t1) | **Approve**: the multi-ASIC gate ran the re-enabled test green | wrideout-arista approved; GitHub shows Approved |
-| [#28883](#pr-28883) | [conditional_mark] Remove vs t1 multi-asic skip for gnmi/test_gnoi_system_reboot.py | YatishSVC / Microsoft / High | Yes (multi-ASIC t1) | **Approve**: KVM-only skip removal; the cold-reboot case runs | kkosciuszkiewicz-arista approved; review still required |
-| [#28886](#pr-28886) | [conditional_mark] Remove vs t2 skip for gnmi/test_gnoi_file.py | YatishSVC / Microsoft / High | Yes (vs t2) | **Approve**: vs-only t2 skip removal; 3 repeat runs plus a green kvmtest-t2 run | Has the `chassis` label, but our review reads it as not chassis (vs t2 KVM conditional mark only). Whether Rule 11 applies is your call. No other reviews |
-| [#28953](#pr-28953) | [vxlan]: Wait for the PortChannel to rejoin ECMP in test_underlay_portchannel_shutdown | wsycqyz / Microsoft / Expert | Yes (t1-lag-vpp) | **Approve**: polls for ECMP rejoin and hardens the next-hop parser; nits only | Bojun-Feng approved; review still required |
-| [#28957](#pr-28957) | Stabilize VPP inner hashing ECMP balancing with more samples | mssonicbld / Microsoft (AI) / Expert | Yes (t0-vpp) | **Approve**: 20 to 40 samples at the same threshold | No other reviews |
-| [#29051](#pr-29051) | [golden_config]: Skip dual-ToR MUX_CABLE fields unsupported by DUT YANG | yyynini / Microsoft / Expert | Partial (unit test not collected) | **Approve**: writes MUX_CABLE fields only when the DUT YANG has the leaf | lolyu and zjswhhh approved; GitHub shows Approved |
+| [#28328](#pr-28328) | Add tests to verify BGP Withdrawal of static route when associated interface is down | sridhartalari / Cisco / Low | Yes (t0; + sim run) | **Needs re-review before approval**: decisive static-route BGP-withdraw tests that KVM t0 CI runs | **Head moved since our review; needs re-review.** The author says `1057e01` fixes both our items. **EasyCLA fails**: the author hasn't signed the CLA; we asked, no reply |
 | [#29061](#pr-29061) | Fix bgmon for masic platforms | rawal01 / Nokia / High | Partial (single-ASIC only; + HW) | **Approve**: per-ASIC bgpmon calls match the per-namespace model; coordinate with #29832 (open) | No other reviews |
 | [#29174](#pr-29174) | [gnmi] Reset start limit before CONFIG_DB VRF restoration | mssonicbld / Microsoft (AI) / Expert | Yes (+ KVM repro) | **Approve**: `systemctl reset-failed gnmi` before the restart | bpar9 approved; GitHub shows Approved |
 | [#29180](#pr-29180) | [H6-128][snmp] Extend yes watchdog on high vCPU platforms and fix teardown | sanjair-git / Nokia / Expert | Partial (+ HW) | **Approve**: sizes the `yes` watchdog for >16 vCPUs and fixes teardown; one non-blocking Minor | No other reviews |
@@ -55,15 +43,27 @@ This page lists the sonic-net/sonic-mgmt PRs that are waiting on Brad, as they s
 
 ## Approved, not merged yet
 
-bhouse-nexthop has approved each of these at its current head. None is in the merge queue (it is empty).
+bhouse-nexthop has approved each of these at its current head. Eight are in the merge queue; three are held on the blocker named.
 
 **Waiting on named participants** (GitHub shows them clean; our rule needs these participants first):
 - [#23937](https://github.com/sonic-net/sonic-mgmt/pull/23937): techsupport test checks `ssd.dump`. yxieca, liat-grozovik and dprital took part and haven't approved; asked 12-15. nhe-NV approved.
 - [#25591](https://github.com/sonic-net/sonic-mgmt/pull/25591): SN6600 t0/t1 HWSKUs in the memory-utilization map. AharonMalkin (approval dismissed) and dprital haven't approved; asked 12-15. illia-kotvitskyi approved at an older head.
 - [#29797](https://github.com/sonic-net/sonic-mgmt/pull/29797): wred tests clean up the SRv6 static route after each case (fixes #29796). AharonMalkin and rawal01 had their approvals dismissed by a later push and haven't re-approved; asked 12-15. mramezani95 and nhe-NV approved at head.
 
-**Auto-merge on, GitHub reports BLOCKED:**
-- [#28099](https://github.com/sonic-net/sonic-mgmt/pull/28099): VXLAN subinterface test writes CONFIG_DB per key. The branch is updated from master (head `bd22684`) so the required Semgrep check can run, and our approval is re-applied at that head. CI is running and Semgrep has no result yet. It queues itself once the required checks pass.
+**In the merge queue** (8):
+- [#29772](https://github.com/sonic-net/sonic-mgmt/pull/29772): Monit refresh for the BGP listener tests. Awaiting checks.
+- [#27800](https://github.com/sonic-net/sonic-mgmt/pull/27800): mgmt test for the inode monit change. Awaiting checks.
+- [#27908](https://github.com/sonic-net/sonic-mgmt/pull/27908): loganalyzer stops logging ignore_regex. Awaiting checks.
+- [#28043](https://github.com/sonic-net/sonic-mgmt/pull/28043): Mellanox-SN6810 memory utilization configuration. Awaiting checks.
+- [#28872](https://github.com/sonic-net/sonic-mgmt/pull/28872): remove the vs t1 multi-asic skip for gnmi/test_gnmi_countersdb.py. Queued.
+- [#28883](https://github.com/sonic-net/sonic-mgmt/pull/28883): remove the vs t1 multi-asic skip for gnmi/test_gnoi_system_reboot.py. Queued.
+- [#28953](https://github.com/sonic-net/sonic-mgmt/pull/28953): vxlan test waits for the PortChannel to rejoin ECMP. Awaiting checks.
+- [#28957](https://github.com/sonic-net/sonic-mgmt/pull/28957): VPP inner hashing test uses 40 samples. Queued.
+
+**Approved, merge held:**
+- [#29831](https://github.com/sonic-net/sonic-mgmt/pull/29831): dns tests on multi-ASIC DUTs. CI fails at head on `kvmtest-t1-lag`; we posted `/azp run`.
+- [#28822](https://github.com/sonic-net/sonic-mgmt/pull/28822): fresh Monit memory sample after CONFIG_DB restore. Waiting on StormLiangMS (Rule 8.6); we asked.
+- [#28886](https://github.com/sonic-net/sonic-mgmt/pull/28886): remove the vs t2 skip for gnmi/test_gnoi_file.py. Chassis (Rule 11): we approve only; the chassis team merges.
 
 **Approved, nothing queued** (GitHub shows them clean; auto-merge is off):
 - [#27819](https://github.com/sonic-net/sonic-mgmt/pull/27819): test plan for BMC graceful shutdown. Our approval is at head `b6f9097`. ediwibowo-msft and weiguo-nvidia commented and haven't approved; william8545 approved an older head.
@@ -76,7 +76,7 @@ A person other than the author's bots responded after our hand-off and we haven'
 | PR | Title | Who said what | Suggested next step |
 |----|-------|---------------|---------------------|
 | [#19873](https://github.com/sonic-net/sonic-mgmt/pull/19873) | Azure CI/nightly latest skip markers | yxieca's AI review lists blocking issues (VPP still skips the VxLAN TSA test the PR claims to enable). The author has been silent since 2025-08-05. Conflicting | Close (also on the [escalation list](#escalations-9)) |
-| [#20004](https://github.com/sonic-net/sonic-mgmt/pull/20004) | Add the delay time between turning off and on the PSU. | vincentchiang-ec (author): still relevant; rebased; `delay_time` is honored before power-on. DCO fails on the head | Send the held [CI-fail notice](#ci-fail-notices-58) (DCO sign-off) |
+| [#20004](https://github.com/sonic-net/sonic-mgmt/pull/20004) | Add the delay time between turning off and on the PSU. | vincentchiang-ec (author): still relevant; rebased; `delay_time` is honored before power-on. DCO fails on the head | Send the held [CI-fail notice](#ci-fail-notices-57) (DCO sign-off) |
 | [#20394](https://github.com/sonic-net/sonic-mgmt/pull/20394) | tests/snappi_tests: verify pfcwd not triggered on Cisco platform in absence of traffic | dcaugher (author): "It would have really helped if you had not waited _ten months_." Not rebased; conflicting | A short human reply is your call |
 | [#21144](https://github.com/sonic-net/sonic-mgmt/pull/21144) | test_container_autorestart: ensure database container is covered | deepak-singhal0408: database autorestart won't be supported, so the change isn't needed; asked the author to close. Conflicting | Close (also on the escalation list) |
 | [#24829](https://github.com/sonic-net/sonic-mgmt/pull/24829) | Fix: add port name for acl interface parsing | ytzur1 asked 12-15 whether we saw the logs added as evidence. rgarofano-arista said "passed" for 202605 with no detail. AntonHryshchuk approved; dprital asked us to approve. Head `6854ba1` is newer than our evidence request | Re-review against the new evidence |
@@ -131,7 +131,7 @@ These are not sent. Each needs Brad's go-ahead. Settle these first:
   - 24 rule 2b no-CI runs. These clean PRs have no CI checks at all, and the rule posts one `/azp run` per head SHA: #18406, #18519, #18653, #18722, #18899, #19020, #19234, #19256, #19962, #20344, #20504, #21115, #21176, #21242, #21388, #21420, #21621, #21651, #21689, #21957, #21960, #22300, #22331, #22520. Most were last pushed in 2025. #18653, #18722, #21115 and #22300 already have someone else's approval.
   - 6 stale reruns: #24990 (rule 3, failing CI from 11-27, not retried) and #27504, #29142, #29143, #29144, #29147 (rule 2, clean with passing CI from 11-27). Our Request changes is open on the last five.
 
-### CI-fail notices (58)
+### CI-fail notices (57)
 
 "Why" gives the date of the failing run.
 
@@ -192,7 +192,6 @@ These are not sent. Each needs Brad's go-ahead. Settle these first:
 | [#29798](https://github.com/sonic-net/sonic-mgmt/pull/29798) | [loganalyzer] Ignore routine Ansible module invocation INFO logs matching .ERR in temporary filenames | xwjiang-ms | fails after our `/azp run` (CI 12-11) |  |
 | [#29807](https://github.com/sonic-net/sonic-mgmt/pull/29807) | [gcu] Support isolated multi-ASIC topologies in VLAN, PortChannel and Loopback interface tests | YatishSVC | fails after our `/azp run` (CI 12-11) | only the optional `dualtor-vpp` job fails (note c) |
 | [#29821](https://github.com/sonic-net/sonic-mgmt/pull/29821) | [loganalyzer] Ignore transient monit rsyslog zombie process error | Pterosaur | fails after our `/azp run` (CI 12-11) | only the optional `dualtor-vpp` job fails (note c) |
-| [#29831](https://github.com/sonic-net/sonic-mgmt/pull/29831) | [dns] Run dns_resolv_conf and migrate_dns tests on multi-ASIC DUTs | YatishSVC | fails on current code (CI 12-12) | In [Your decisions](#your-decisions) as Approve |
 | [#29846](https://github.com/sonic-net/sonic-mgmt/pull/29846) | [system] Support isolated multi-ASIC topologies in iface_namingmode, ssh, golden_config and auto_techsupport tests | YatishSVC | fails on current code (CI 12-12) |  |
 | [#29853](https://github.com/sonic-net/sonic-mgmt/pull/29853) | Update alpine Docker tag to v3.25 (master) | app/renovate | fails on current code (CI 12-12) | Author is the Renovate bot: a notice to a bot does nothing; your call |
 
@@ -225,8 +224,10 @@ Conflicting for over 14 days after our ping. "Last author activity" is the autho
 - **Why approved PRs with auto-merge sit at BLOCKED.**
   - Cause: a required check has no result on heads pushed before that check became required. Both EasyCLA and Semgrep are required on master; EasyCLA most likely became required between 2026-09-08 and 2026-09-22. GitHub shows such a PR as BLOCKED with no failing check.
   - Qualified-approval coverage is not a merge gate: #29580 merged with only our approval.
-  - Fix for a missing EasyCLA result: comment `/easycla`. Fix for a missing Semgrep run: update the branch from master. That push dismisses approvals, so the PR needs re-approval at the new head.
-  - Open cases: #28099 is on a fresh head and waits for its Semgrep result (see [Approved, not merged yet](#approved-not-merged-yet)). #28328 has EasyCLA FAILURE because sridhartalari hasn't signed the CLA; `/easycla` can't fix that.
+  - Fix for a missing EasyCLA result: comment `/easycla`.
+  - Fix for a missing Semgrep run: update the branch from master. On a fork PR, GitHub then holds the Semgrep and CodeQL workflows at `action_required` until a maintainer approves each run. Our approval stayed on the new head.
+  - EasyCLA FAILURE means the author hasn't signed the CLA; `/easycla` can't fix that. Each sweep asks those authors once to sign.
+  - The full steps are in `policy/merge.md` ("Merge queue: check, fix, merge").
 - **#29641 (EVPN multihoming PTF test plan) against our EVPN suites.** Full report: `~/.cache/review-tracking/975226037316/29641/evpn-suite-compare.md`.
   - No collisions with upstream #28581 (`tests/vxlan/`) or internal private-sonic-mgmt `tests/evpn/`: files, fixtures, CLI options, VLAN/VNI ranges and topologies are all distinct.
   - Internal private-sonic-mgmt master already has EVPN-MH tests (`tests/vxlan/test_vxlan_evpn_mh*.py`, not upstream). They cover most of the plan's cases (TC1/2, 5, 6, 8, 11, parts of 7, 10, 13); not TC9 (two of three uplinks lost) or TC12 (config reload).
@@ -238,33 +239,6 @@ Conflicting for over 14 days after our ping. "Last author activity" is the autho
 ## Briefs
 
 Same order as [Your decisions](#your-decisions).
-
-<a id="pr-29772"></a>
-
-### [PR #29772](https://github.com/sonic-net/sonic-mgmt/pull/29772) — [gcu] Enable Monit refresh for BGP listener tests
-- **Author / affiliation / trust:** zypgithub / NVIDIA / High
-- **➡ Recommendation:** **Approve.** Two-line opt-in with precedent in six other modules.
-- **Type / complexity:** Test-infra improvement / Low, 2 files, +2/-0.
-- **Summary:** Adds `pytest.mark.enable_monit_refresh` to `generic_config_updater/test_bgpl.py` and registers the marker in `pytest.ini` (which also silences the unknown-mark warning for the six existing users).
-- **Reviews:** nhe-NV approved. **Matches description:** Yes. **Conflicts / dups:** none. **Linked issues:** none.
-- **CI runs the test?** Yes (t0 and t0-vpp; kvmtest green).
-- **Posted (nit):** link a run that actually hit the stale-Monit failure.
-
-[↑ back to your decisions](#your-decisions)
-
-<a id="pr-29831"></a>
-
-### [PR #29831](https://github.com/sonic-net/sonic-mgmt/pull/29831) — [dns] Run dns_resolv_conf and migrate_dns tests on multi-ASIC DUTs
-- **Author / affiliation / trust:** YatishSVC / Microsoft / High
-- **➡ Recommendation:** **Approve.** Both tests run on multi-ASIC in gating CI, and the per-ASIC backup fix is correct.
-- **Type / complexity:** Test enablement plus fixture fix / Low, 2 files, +12/-6.
-- **Summary:** Removes the `is_multi_asic` skip from `db_migrator/test_migrate_dns.py` and `dns/test_dns_resolv_conf.py`; backs up and restores per-ASIC `config_db{N}.json` around the minigraph reload.
-- **Reviews:** Copilot bot only; six requested reviewers pending. **Matches description:** Yes. **Conflicts / dups:** none. **Linked issues:** none.
-- **CI runs the test?** Yes, including `impacted-area-kvmtest-multi-asic-t1` (17 pass / 7 skip / 0 fail). CI fails at head on `kvmtest-t1-lag`.
-- **Posted (non-blocking):** migrate_dns cases 01/04 use a flat golden config, not the namespaced multi-ASIC format; restore should use `range(num_asics())`; drop the Copilot trailer.
-- **Note:** `test_dns_resolv_conf` is `topology("any")`, so it will reload physical multi-ASIC T2 linecards that skip it today. 202511 backport is for release managers.
-
-[↑ back to your decisions](#your-decisions)
 
 <a id="pr-29641"></a>
 
@@ -281,148 +255,17 @@ Same order as [Your decisions](#your-decisions).
 
 [↑ back to your decisions](#your-decisions)
 
-<a id="pr-27800"></a>
-
-### [PR #27800](https://github.com/sonic-net/sonic-mgmt/pull/27800) — Add mgmt test for inode monit change
-- **Author / affiliation / trust:** FengPan-Frank / Microsoft / High
-- **➡ Recommendation:** **Approve** (with nits). The synthesis verdict is Request changes for a missing release gate, but that gate is invalid under the branch-pairing rule: master tests run against master images, which carry buildimage#29276. Our Request changes is dismissed and our correction is posted.
-- **Type / complexity:** New tests for a product feature (buildimage#29276, inode usage in monit) / Low, 1 file, +139/-0.
-- **Summary:** Adds a 3-case config test and an alert/recovery test to `tests/monit/test_monit_status.py`, using a fixture that runs an isolated monit on a 16M loop-mounted ext4 image.
-- **Reviews:** kperumalbfn approved at head; his >85% scenario ask is met by `test_monit_inode_usage_alert`. **Matches description:** Yes (body is mostly the empty template). **Conflicts / dups:** none. **Linked issues:** none (buildimage#29276 tracked only).
-- **CI runs the test?** Yes (t0, t1-lag, multi-asic-t1-lag; KVM image is master). Not confirmed from Elastictest logs that the new cases ran rather than skipped.
-- **Open nit:** the alert test checks a private monit with the test's own copy of the rule, so it proves monit semantics, not that SONiC's monit loaded the shipped checks.
-
-[↑ back to your decisions](#your-decisions)
-
-<a id="pr-27908"></a>
-
-### [PR #27908](https://github.com/sonic-net/sonic-mgmt/pull/27908) — [loganalyzer] Do not log ignore_regex
-- **Author / affiliation / trust:** vitor-arista / Arista / High
-- **➡ Recommendation:** **Approve.** One-line removal of a debug log with no behavior change and no in-repo consumer.
-- **Type / complexity:** Bug fix (logging nuisance) / Low, 1 file, +0/-1.
-- **Summary:** Removes the `logging.debug('ignore_regex=...')` line from `LogAnalyzer.analyze()`; the dumped pattern union confuses the author's log tools. Matching is unchanged.
-- **Reviews:** none besides ours. **Matches description:** Yes; the body says the dump happens on error, but the removed line ran on every `analyze()`. **Conflicts / dups:** none. **Linked issues:** none.
-- **CI runs the test?** Yes. `analyze()` runs under the autouse loganalyzer fixture in every KVM job.
-- **Posted (nit, optional):** the description's trigger is narrower than the code.
-
-[↑ back to your decisions](#your-decisions)
-
-<a id="pr-28043"></a>
-
-### [PR #28043](https://github.com/sonic-net/sonic-mgmt/pull/28043) — Add Mellanox-SN6810 memory utilization configuration
-- **Author / affiliation / trust:** xixuej / NVIDIA / High
-- **➡ Recommendation:** **Approve.** One real HwSKU, same form and values as SN5640/SN6600, two vendor approvals at head.
-- **Type / complexity:** Bug fix (false-positive threshold on a new platform) / Low, 1 JSON file, +21/-0.
-- **Summary:** Maps `ACS-SN6810_LD` to `Mellanox-SN6810` and raises the `frr_bgp` high threshold to 420 MB (steady state is 288 MB, which tripped the 256 MB default in #28035).
-- **Reviews:** nhe-NV and lipxu approved at head. **Matches description:** Partial: a stray bullet describes SN4280, which the diff doesn't touch. **Conflicts / dups:** none. **Linked issues:** `Fixes #28035`; check it closed after merge.
-- **CI runs the test?** Partial. KVM parses the JSON; no KVM testbed has this HwSKU. Vendor-own-hardware exception applies.
-- **Posted (nit):** drop the stale SN4280 bullet.
-
-[↑ back to your decisions](#your-decisions)
-
 <a id="pr-28328"></a>
 
 ### [PR #28328](https://github.com/sonic-net/sonic-mgmt/pull/28328) — Add tests to verify BGP Withdrawal of static route when associated interface is down
 - **Author / affiliation / trust:** sridhartalari / Cisco / Low
-- **➡ Recommendation:** **Approve** (at the reviewed head `4491221`). Decisive new coverage that KVM t0 CI runs.
+- **➡ Recommendation:** **Re-review the new head `1057e01` before approving** (our review is at `4491221`). Decisive new coverage that KVM t0 CI runs.
 - **Type / complexity:** New tests / Low-Med, 1 file, +144/-0.
 - **Summary:** Two ipv4/ipv6 t0 tests in `route/test_static_route.py`: install a static route via a T1 PortChannel peer, shut the PortChannel, assert RIB removal and BGP withdrawal, then restore and assert re-advertisement.
 - **Reviews:** none besides ours. **Matches description:** Yes for the body; the commit message described a "fix" to tests that don't exist on master. **Conflicts / dups:** none. **Linked issues:** none.
 - **CI runs the test?** Yes (kvmtest-t0 and variants green at the reviewed head); the author reports 4/4 on a cisco-8000 T0 sim.
 - **Posted:** Minor, reword the commit message; Nit, wait for the T1 BGP session after `no_shutdown` in the failure path.
 - **Before deciding:** the head is `1057e01`, newer than our review; the author says it fixes both items. It needs a re-review. EasyCLA fails because the author hasn't signed the CLA; our comment asks them to sign, with no reply.
-
-[↑ back to your decisions](#your-decisions)
-
-<a id="pr-28822"></a>
-
-### [PR #28822](https://github.com/sonic-net/sonic-mgmt/pull/28822) — [copp] Use a fresh Monit memory sample after CONFIG_DB restore
-- **Author / affiliation / trust:** Xichen96 / Microsoft / Expert
-- **➡ Recommendation:** **Approve.** The fix matches the root cause, every caller of the removed API is migrated, and the timeout path skips the Monit comparison rather than masking.
-- **Type / complexity:** Test-framework fix (harness false alarm) / Medium, 5 files, +73/-80; opt-in only.
-- **Summary:** Marks four CoPP tests `enable_monit_refresh` and reworks the refresh: record the switch clock, `monit validate`, poll up to 180 s for a System sample stamped after the refresh, and on timeout return `""` (Monit comparison skipped). GCU and syslog callers move to `request_monit_refresh()`.
-- **Reviews:** Copilot only (all threads addressed); StormLiangMS posted AI findings after our review (a 180 s poll when the refresh time is unset; pin the C locale for `date`; longer syslog teardowns). No author reply; no approvals. **Matches description:** Yes. **Conflicts / dups:** none. **Linked issues:** none (ADO only).
-- **CI runs the test?** Partial. The tests run green in KVM, but the stale-sample bug can't reproduce there. Hardware run at this head: 720DT M0, 64/64 cases, 0 alarms, 0 timeouts, plus a forced-stale A/B (old 3/10 failures, head 0/20).
-- **Merge-time:** drop the Copilot trailers from the squash message.
-
-[↑ back to your decisions](#your-decisions)
-
-<a id="pr-28872"></a>
-
-### [PR #28872](https://github.com/sonic-net/sonic-mgmt/pull/28872) — [conditional_mark] Remove vs t1 multi-asic skip for gnmi/test_gnmi_countersdb.py
-- **Author / affiliation / trust:** YatishSVC / Microsoft / High
-- **➡ Recommendation:** **Approve.** Config-only skip removal; the required multi-ASIC t1 gate ran the test green.
-- **Type / complexity:** Test re-enable / Low, 1 file, -5.
-- **Summary:** Drops the `vs` + `t1-8-lag` skip for `gnmi/test_gnmi_countersdb.py` from `tests_mark_conditions_vs_t1_multiasic.yaml`.
-- **Reviews:** wrideout-arista approved at head. **Matches description:** Yes; the body cites the wrong `pr_test_scripts.yaml` list, but selection is by topology marker so the claim holds. **Conflicts / dups:** none (#28882 is the t2 sibling). **Linked issues:** none.
-- **CI runs the test?** Yes. `impacted_area_multi_asic_t1_elastictest` (4 ASICs) ran it: 20 pass / 7 skip / 0 fail.
-- **Posted:** Minor, Copilot `Co-authored-by` trailer; Nit, wrong list named in the body.
-
-[↑ back to your decisions](#your-decisions)
-
-<a id="pr-28883"></a>
-
-### [PR #28883](https://github.com/sonic-net/sonic-mgmt/pull/28883) — [conditional_mark] Remove vs t1 multi-asic skip for gnmi/test_gnoi_system_reboot.py
-- **Author / affiliation / trust:** YatishSVC / Microsoft / High
-- **➡ Recommendation:** **Approve.** Five-line KVM-only skip removal, validated by the source and a green multi-ASIC t1 run.
-- **Type / complexity:** Test-coverage restore / Low, 1 file, -5.
-- **Summary:** Removes the `vs` + `t1-8-lag` skip for `gnmi/test_gnoi_system_reboot.py`. Only the cold-reboot case runs; the author's four-ASIC run passed it.
-- **Reviews:** kkosciuszkiewicz-arista approved at head. **Matches description:** Yes. **Conflicts / dups:** none. **Linked issues:** none (ADO only).
-- **CI runs the test?** Yes (`impacted_area_multi_asic_t1_elastictest` green at head).
-- **Merge-time:** Copilot `Co-authored-by` trailer and a handle-only Signed-off-by; fix in the squash message.
-
-[↑ back to your decisions](#your-decisions)
-
-<a id="pr-28886"></a>
-
-### [PR #28886](https://github.com/sonic-net/sonic-mgmt/pull/28886) — [conditional_mark] Remove vs t2 skip for gnmi/test_gnoi_file.py
-- **Author / affiliation / trust:** YatishSVC / Microsoft / High
-- **➡ Recommendation:** **Approve.** Removes a vs-only t2 skip, backed by 3 repeat runs and a green kvmtest-t2 run.
-- **Type / complexity:** Test enablement / Low, 1 file, -5.
-- **Summary:** Drops the `vs` + `t2` flakiness skip for `gnmi/test_gnoi_file.py` added in #20124.
-- **Reviews:** none besides ours; the conditional-mark owners haven't responded. **Matches description:** Yes. **Conflicts / dups:** trivial text conflict with sibling #28866. **Linked issues:** none (ADO only).
-- **CI runs the test?** Yes (kvmtest-t2 green on the merge ref).
-- **Posted (nits):** the author's repeat runs predate sonic-gnmi #851; #28866 conflict heads-up; Copilot trailer; two cases can't fail (pre-existing).
-- **Your call:** it carries the `chassis` label, but our review reads it as not chassis (a vs t2 KVM conditional mark only). Whether Rule 11 applies is yours to decide.
-
-[↑ back to your decisions](#your-decisions)
-
-<a id="pr-28953"></a>
-
-### [PR #28953](https://github.com/sonic-net/sonic-mgmt/pull/28953) — [vxlan]: Wait for the PortChannel to rejoin ECMP in test_underlay_portchannel_shutdown
-- **Author / affiliation / trust:** wsycqyz / Microsoft / Expert
-- **➡ Recommendation:** **Approve.** Waits on the real readiness signal; CI runs the changed code.
-- **Type / complexity:** Bug fix (test race) / Low, 2 files, +34/-5.
-- **Summary:** After restarting the PortChannel members, polls `get_egress_interfaces()` for up to 300 s until the PC is back in every endpoint's ECMP set, and hardens the `show ip route` next-hop parser.
-- **Reviews:** Bojun-Feng approved at head. **Matches description:** Yes; the body overstates the parser's role (master FRR prints inactive next hops without `*`). **Conflicts / dups:** none. **Linked issues:** none.
-- **CI runs the test?** Yes (t1-lag-vpp green at head).
-- **Posted (nits):** fix the FRR example in the code comment; Copilot trailer.
-
-[↑ back to your decisions](#your-decisions)
-
-<a id="pr-28957"></a>
-
-### [PR #28957](https://github.com/sonic-net/sonic-mgmt/pull/28957) — Stabilize VPP inner hashing ECMP balancing with more samples
-- **Author / affiliation / trust:** mssonicbld / Microsoft (AI) / Expert
-- **➡ Recommendation:** **Approve.** More samples at the same threshold, so detection power goes up.
-- **Type / complexity:** Bug fix (test flake) / Low, 1 file, +4/-1.
-- **Summary:** VPP non-thorough inner hashing goes from 20 to 40 samples; the 0.7 threshold, other ASICs and thorough mode are unchanged.
-- **Reviews:** none besides ours. **Matches description:** Yes. **Conflicts / dups:** none. **Linked issues:** none.
-- **CI runs the test?** Yes (t0-vpp gate green; the author's log shows 40 samples running).
-- **Posted (optional):** `test_inner_hashing_lag.py` has the same 20/0.7 exposure.
-
-[↑ back to your decisions](#your-decisions)
-
-<a id="pr-29051"></a>
-
-### [PR #29051](https://github.com/sonic-net/sonic-mgmt/pull/29051) — [golden_config]: Skip dual-ToR MUX_CABLE fields unsupported by DUT YANG
-- **Author / affiliation / trust:** yyynini / Microsoft / Expert
-- **➡ Recommendation:** **Approve.** No-op on master images; adds tolerance for older images whose YANG lacks the leaves.
-- **Type / complexity:** Bug fix (deploy-mg) / Low, +24/-7 library plus a 156-line unit test.
-- **Summary:** `generate_dualtor_golden_config_db()` writes `prober_type` / `neighbor_mode` only if `sonic-mux-cable.yang` on the DUT has the leaf, else warns and skips it.
-- **Reviews:** lolyu and zjswhhh approved at head; lolyu's three non-blocking items (unit test not collected by CI, warning-only skip, YANG read per field) have no author reply. **Matches description:** Yes. **Conflicts / dups:** none. **Linked issues:** none.
-- **CI runs the test?** Partial. dualtor-aa-vpp and dualtor-vpp deploy-mg runs pass the leaf-present path; the unit test runs in no CI job.
-- **Posted (nits):** nudge to answer lolyu; have the unit test name the fix it guards. Merge-time: strip Copilot trailers.
 
 [↑ back to your decisions](#your-decisions)
 
