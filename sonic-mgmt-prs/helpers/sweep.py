@@ -1565,7 +1565,8 @@ BOTS = {"mssonicbld", "azure-pipelines", "github-actions",
         "github-advanced-security", "coderabbitai", "dependabot", "mssonicbld[bot]",
         # GraphQL drops the [bot] suffix; REST reports Copilot inline comments as "Copilot".
         "copilot", "copilot-pull-request-reviewer", "copilot-swe-agent",
-        "microsoft-github-policy-service", "linux-foundation-easycla", "codecov"}
+        "microsoft-github-policy-service", "linux-foundation-easycla", "codecov",
+        "azure-pipelines-wrapper"}
 
 
 def is_bot(login):
