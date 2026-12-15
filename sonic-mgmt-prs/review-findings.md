@@ -2,13 +2,15 @@
 
 **Everything that is waiting on Brad**, top to bottom: your open decisions, people who answered our hand-offs, mechanical posts the sweep wants to send, and the results of the deep-review passes (2026-12-11 and 2026-12-13). Each decision row links to its brief (click, read, back, next). Full state and history live in `actions.jsonl` and git. Recommendations weigh whether the diff matches the description, complexity, **author trust** (§8.1), and **whether CI actually runs the test** (a green check on a skipped test proves nothing; see the CI column). _"Approve" here is internal decision support for Brad. It is never posted, and approval is the human reviewer's call._
 
-**Tally:** [Your decisions](#your-decisions) 42 open (Approve 35 · Get another opinion 3 · Reject 2 · Needs human decision 2) · [Deep-review results](#deep-review-results) 213 posted in three batches (163 Request changes · 50 Comment) · [People responded](#people-responded-re-evaluate) 29 · [Planned posts](#planned-mechanical-posts-not-sent) 77 held (65 CI-fail · 3 conflict · 9 escalate; plus 40 infra holds and 30 `/azp run`s: 24 no-CI, 6 stale reruns)
+**Tally:** [Your decisions](#your-decisions) 41 open (Approve 34 · Get another opinion 3 · Reject 2 · Needs human decision 2) · [Deep-review results](#deep-review-results) 213 posted in three batches (163 Request changes · 50 Comment) · [People responded](#people-responded-re-evaluate) 29 · [Planned posts](#planned-mechanical-posts-not-sent) 77 held (65 CI-fail · 3 conflict · 9 escalate; plus 40 infra holds and 30 `/azp run`s: 24 no-CI, 6 stale reruns)
 
 ### 2026-12-15: approvals on your instruction
 
 The repo merges only through the merge queue, so `sweep.py --merge --apply` now enqueues there, and logs whether GitHub queued the PR or only turned on auto-merge.
 
 **Merged:** #29573 (skip Redfish CACL checkpoint setup on non-BMC DUTs), #29580 (IPv6 subnet decap route `add` → `replace`), #29585 (wait for the ACL test's ARP responder), #29774 (management VRF tests on VPP), #27126 (po2vlan teardown runs even if reload fails), #29582 (logrotate test flushes permanent neighbors), #29605 (FDB MAC-move ARPs to the VLAN MAC), #29512 (link-flap memory check ignores FRR buffer data; closed #29629), #29648 (HFT test with several object types), #29827 and #29828 (dualtor mux setup and watermark scheduler restore; re-reviewed at their new heads), #26699 (SPC4+ lower-bound margin for wm_pg_shared_lossy), #27184 (cache EosHost.is_multiagent), #27321 (copp nano install skips libssl-dev on FIPS), #29801 (staticroutebfd blackhole-only route check).
+
+**In the merge queue:** #28185 (apply-patch perf overhead margin; fixes #24984 and #29379).
 
 **Auto-merge on, not yet queued.** GitHub reports these blocked, most likely awaiting a qualified or CODEOWNERS approver. They queue themselves when it lands:
 - #25914 (Delta PSU 322285 sensors entry)
@@ -74,7 +76,6 @@ The 18 open rows carried from 12-10, plus 20 new rows from the 12-11 first pass 
 | [#29641](#pr-29641) | [docs/testplan] Add EVPN multihoming PTF test plan | srajarajendran / unknown / Unproven | N-A (doc) | **Approve**: land with or after #29067 | No change (companion #29067 has a [planned CI-fail notice](#ci-fail-notices-65)) |
 | [#27253](#pr-27253) | [bgp] Exclude supervisor no-op DUTs from prefix_list tests | xwjiang-ms / Microsoft / Expert | Partial (False path only) | **Approve**: Correct, harmless guard mirroring the CLI's supervisor skip; changes selection on no in-tree platform | New 12-11: brb Comment posted (round 1); no reply yet. chassis heuristic will trip (Rule 11): human call whether chassis; drop Copilot co-author at squash |
 | [#29836](#pr-29836) | [ci/impacted_area]: Estimate new scripts' running time from other checkers | lolyu / Microsoft / Expert | Yes (own CI ran it) | **Approve**: Small, correct, validated on all 12 checkers in its own CI; latent skip-only near-0s estimate (non-blocking) | New 12-11: brb Comment posted (round 1); no reply yet. merge before dependent #29834 |
-| [#28185](#pr-28185) | [generic_config_updater]: Give the apply-patch perf overhead term a safety margin | rimunagala / Microsoft / Low | Partial (+ HW) | **Approve**: correct, narrow flake fix; HW run shows the new path; description understates the loosening (non-blocking) | New 12-11 (2nd batch): brb Comment posted (round 1); no reply yet. GCU owners have not reviewed; fix the mangled squash message; `Fixes` auto-closes #24984 and #29379 |
 | [#27800](https://github.com/sonic-net/sonic-mgmt/pull/27800) | Add mgmt test for inode monit change | FengPan-Frank / Microsoft / High | Yes | **Approve** (with nits): its only blocking item (release gate for older images) was invalid under the branch-pairing rule; remaining notes optional | 12-12: our Request changes dismissed and [correction posted](https://github.com/sonic-net/sonic-mgmt/pull/27800#issuecomment-7655823520); no reply yet |
 | [#27908](https://github.com/sonic-net/sonic-mgmt/pull/27908) | [loganalyzer] Do not log ignore_regex | vitor-arista / Arista / High | Yes | **Approve**: One-line removal of a debug log in `LogAnalyzer.analyze()`; no behaviour change, no in-repo consumer | New 12-13: brb [Comment (r1)](https://github.com/sonic-net/sonic-mgmt/pull/27908#pullrequestreview-6316673080) posted |
 | [#27928](https://github.com/sonic-net/sonic-mgmt/pull/27928) | [dualtor] Wait for NIC simulator RPC readiness after restart | Xichen96 / Microsoft / Expert | Yes (dualtor-aa-vpp; + HW) | **Approve**: Fixed 5 s sleep after the NIC simulator restart becomes a bounded RPC readiness poll, checked against the simulator contract; nits only | New 12-13: brb [Comment (r1)](https://github.com/sonic-net/sonic-mgmt/pull/27928#pullrequestreview-6316680769) posted |
@@ -415,7 +416,6 @@ Worth your judgement even though they wait on the author: [#27313](https://githu
 
 | PR | Title | Author / Trust | CI runs test? | Verdict | Posted | Top finding |
 |----|-------|----------------|---------------|---------|--------|-------------|
-| [#28185](#pr-28185) | [generic_config_updater]: Give the apply-patch perf overhead term a safety margin | rimunagala / Microsoft / Low | Partial (+ HW) | Approve | [Comment (r1)](https://github.com/sonic-net/sonic-mgmt/pull/28185#pullrequestreview-6303932819) | Flake fix with HW run on the new path; description understates the loosening; three nits (non-blocking) |
 
 #### Request changes: evidence request (waiting on author) (8)
 
@@ -650,20 +650,6 @@ _Same order as [Your decisions](#your-decisions) (the 43 rows that have briefs),
 - **CI runs the test?** N-A (not a test), but build 1302819 ran the new query on all 12 checkers with sane counts (4-28).
 - **Posted (non-blocking, round 1 on `0cc5f6b`):** the fallback keeps `skipped` rows (`:95`), so a skip-only script can be costed at under 1 s rather than 1800 s; exclude skips or add a floor. Nit: commit the stubbed-client cases as a unit test.
 - **Before merging:** merge before the dependent #29834.
-
-[↑ back to your decisions](#your-decisions)
-
-<a id="pr-28185"></a>
-
-### [PR #28185](https://github.com/sonic-net/sonic-mgmt/pull/28185) — [generic_config_updater]: Give the apply-patch perf overhead term a safety margin
-- **Author / affiliation / trust:** rimunagala / Microsoft / Low (assignee of #24984; well evidenced)
-- **➡ Recommendation:** **Approve.** Correct, narrowly scoped flake fix with a hardware run showing the new path; all six assertions intact and real outliers still fail.
-- **Type / complexity:** Bug fix (test flake) / Low, 1 file, +42/-11.
-- **Summary:** `test_apply_patch_perf` takes a second overhead sample (the calibration cleanup) and adds a margin to the overhead term, fixing near-0% overshoot flakes on vs and physical beds.
-- **Reviews:** none; isabelmsft, yutongzhang-microsoft and xincunli-sonic requested. **Matches description:** Partial (the loosening is a bit larger than stated). **Conflicts / dups:** none. **Linked issues:** `Fixes` #24984 and #29379 (both auto-close; closing #24984 lifts the vs xfail).
-- **CI runs the test?** Partial: KVM runs it under a non-strict xfail; before/after run on Mellanox-SN4700 shows the two-sample path.
-- **Posted (non-blocking, round 1 on `068872c`):** description understates the loosening and the rc guard misses the likeliest slow path; Nits: unchecked calibrate rc, dead vs xfail entry, stale comment in test_dt2_addcluster.py.
-- **Before merging:** GCU owner sign-off preferred; rewrite the squash message (Signed-off-by sits mid-body); after merge check #24984/#29379 closed and the vs xfail is gone.
 
 [↑ back to your decisions](#your-decisions)
 
