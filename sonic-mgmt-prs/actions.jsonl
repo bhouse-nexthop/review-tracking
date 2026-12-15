@@ -1389,3 +1389,4 @@
 {"pr": 26808, "action": "merge", "date": "2026-12-15", "sha": "50f87cc63dab039f8b4644513f1bd511c655f3e0", "detail": "auto-merge enabled, not queued (mergeStateStatus=BLOCKED): [route] Skip IPv4 static route config-reload test on IPv6-only topology", "ts": "2026-12-15T14:12:07Z"}
 {"pr": 27152, "action": "merge", "date": "2026-12-15", "sha": "decd9578d5870797250478d2c6dc501e573f175f", "detail": "auto-merge enabled, not queued (mergeStateStatus=BLOCKED): [tests/bgp] Set VNET VXLAN ttl_mode=pipe for Cisco-8000 platforms", "ts": "2026-12-15T14:12:36Z"}
 {"pr": 27184, "action": "merge", "date": "2026-12-15", "sha": "0d4616edc3cfa178266cd39ba398cf43ca6b4c3f", "detail": "merge queue (queued): [bgp] Cache EosHost.is_multiagent to avoid cEOS mgmt-SSH storm during BGP session flaps", "ts": "2026-12-15T14:13:12Z"}
+{"pr": 27298, "action": "chassis_handoff", "date": "2026-12-15", "detail": "approved; merge left to the chassis team", "ts": "2026-12-15T14:14:33Z"}
