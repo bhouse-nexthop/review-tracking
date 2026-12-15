@@ -66,11 +66,13 @@ only nudge authors and surface state, they never render a positive verdict.)
      Only an automatic dismissal qualifies; one dismissed by hand with a message
      doesn't (Brad, 2026-12-15, #28600). `sweep.py` checks this.
      **A comment after approving also blocks.** If a participant comments
-     (top-level, inline, or a COMMENTED review) **after** their latest APPROVED
-     review, the gate blocks until a **human** reads it and clears it with
+     (top-level, inline, or a COMMENTED review) **more than 15 minutes after**
+     their latest APPROVED review, the gate blocks until a **human** reads it and clears it with
      `sweep.py --merge <PR> --participant-ok <login>` (logged as
      `participant_cleared`; a later comment blocks again). The agent never
-     clears it on its own judgment.
+     clears it on its own judgment. Comments within 15 minutes of the approval
+     belong to it ("LGTM", "retriggered CI") and don't block (Brad, 2026-12-15,
+     #28600).
      **The same human clear covers a participant who never approved** when
      their comments aren't review concerns, e.g. only a backport request
      (Brad, 2026-12-15, #29330). The agent surfaces the case; only a human

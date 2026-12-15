@@ -1066,6 +1066,18 @@ def push_dismissed_approvals(pr, d):
     return {w: True for w, ok in out.items() if ok}
 
 
+SAME_SITTING_MIN = 15   # Rule 8.6: comments this soon after an approval belong to it
+
+
+def _plus_minutes(ts, minutes):
+    """ISO timestamp + minutes, same format; '' stays ''."""
+    if not ts:
+        return ts
+    import datetime as _dt
+    t = _dt.datetime.fromisoformat(ts.replace("Z", "+00:00")) + _dt.timedelta(minutes=minutes)
+    return t.strftime("%Y-%m-%dT%H:%M:%SZ")
+
+
 def unapproved_participants(pr, d, ledger=()):
     """Rule 8 precondition 6. Returns [(login, why)] for humans other than the author
     and us who reviewed or commented (incl. inline line comments) and either
@@ -1122,7 +1134,8 @@ def unapproved_participants(pr, d, ledger=()):
             if last_said[w] and last_said[w] <= cleared.get(w, ""):
                 continue
             out.append((w, "not approved"))
-        elif last_said[w] > approved_at.get(w, "") and last_said[w] > cleared.get(w, ""):
+        elif (last_said[w] > _plus_minutes(approved_at.get(w, ""), SAME_SITTING_MIN)
+              and last_said[w] > cleared.get(w, "")):
             out.append((w, f"commented after approving ({last_said[w][:16]}) — human must clear"))
     return out
 
