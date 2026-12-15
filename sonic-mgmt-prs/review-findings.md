@@ -2,7 +2,7 @@
 
 This page lists the sonic-net/sonic-mgmt PRs that are waiting on Brad, as they stand now. PRs waiting on an author or another party are not listed. Each decision row links to its brief below; the full reasoning is in that PR's `synthesis.md`. Recommendations weigh whether the diff matches the description, complexity, **author trust** (§8.1), and **whether CI actually runs the test** (a green check on a skipped test proves nothing). _"Approve" is internal decision support. We never post an approval until Brad says "approve #N"._ History lives in `actions.jsonl` and git.
 
-**Tally:** [Statistics](#statistics) · [Your decisions](#your-decisions) 6 (Approve 5, Reject 1) · [Approved, not merged yet](#approved-not-merged-yet) 9 · [People responded](#people-responded) 27 · [Escalations](#escalations) 7 · [Research](#research-on-your-request) 3
+**Tally:** [Statistics](#statistics) · [Your decisions](#your-decisions) 6 (Approve 5, Reject 1) · [Approved, not merged yet](#approved-not-merged-yet) 9 · [Replies waiting on you](#replies-waiting-on-you) 6 · [Escalations](#escalations) 7 · [Research](#research-on-your-request) 3
 
 ## Statistics
 
@@ -66,39 +66,18 @@ bhouse-nexthop has approved each of these at its current head. None is in the me
 - [#29490](https://github.com/sonic-net/sonic-mgmt/pull/29490): static-route churn recording guarded against log rotation. Conflicts with master; the author is mssonicbld. A rebase dismisses our approval.
 - [#25058](https://github.com/sonic-net/sonic-mgmt/pull/25058): HA `get_pending_operation_id()` made atomic. SmartSwitch (Rule 11b): we approve only; the SmartSwitch maintainers merge. zjswhhh approved. GitHub shows it clean.
 
-## People responded
+## Replies waiting on you
 
-A person other than us or a bot responded after our hand-off and we haven't acted on it. Responses that are only an `/azp run` are left out. "Re-review" means the author answered our items; a re-review turns the row into a decision.
+An author or reviewer answered us and the next step is yours: a reply, or a call on the PR.
 
-| PR | Title | Who said what | Suggested next step |
-|----|-------|---------------|---------------------|
-| [#25998](https://github.com/sonic-net/sonic-mgmt/pull/25998) | [chassis] Increase the zebra memory increasement threshold on ft2-64 topo | yaopingzhu-arista (author) resolved the conflict. Our change request is on an older head | Re-review |
-| [#26752](https://github.com/sonic-net/sonic-mgmt/pull/26752) | docs: add BGP EVPN multihoming Octans test plan for dTor | shiviprakash (author) submitted a review with no text. Head unchanged since our change request | Check his thread replies |
+| PR | Title | Who said what | Your next step |
+|----|-------|---------------|----------------|
 | [#27466](https://github.com/sonic-net/sonic-mgmt/pull/27466) | [bgp] Get LLDP neighbor by nbrhosts membership | wenyiz2021 (author) points at `lldp/test_lldp_syncd.py`, which reads LLDP entries from APPL_DB, as another way to do it | Reply on the approach |
-| [#27731](https://github.com/sonic-net/sonic-mgmt/pull/27731) | [conditional_mark]: Skip saitests folder for BMC as they are unit tests | vivekverma-arista agrees with our inline item: the skip should key on `bmc-dual-mgmt` or `bmc-shared-mgmt`. No author change | None from us; the author owes the fix |
-| [#27992](https://github.com/sonic-net/sonic-mgmt/pull/27992) | [chassis] [snappi] Fix fabric counter checks for non-chassis DNX DUTs and cards outside --host-pattern | sdszhang asked vmittal-msft to re-review. Head unchanged since our change request | None from us |
 | [#28000](https://github.com/sonic-net/sonic-mgmt/pull/28000) | [bgp/test_traffic_shift] Increase route recovery wait to 900s | zypgithub (author) reworded the description. A T1 run still failed with the 900 s wait; he says the evidence doesn't show the longer wait is a full fix | Decide: narrow, or ask to close |
 | [#28004](https://github.com/sonic-net/sonic-mgmt/pull/28004) | [generic_hash] Drop unsupported combos at collection from HASH_CAPABILITIES | echuawu (author) answered items 1-5 (long-run passes; wants MSFT to judge removing the t0/t1 xfail) and asks us to explain items 6-8 | Reply on items 6-8 |
-| [#28056](https://github.com/sonic-net/sonic-mgmt/pull/28056) | Skip test_seq_idf_isolation on backendspinerouter | echuawu (author) posted the BackEndSpineRouter skip line; regular t2 isn't supported, so no run there | Re-review |
 | [#28165](https://github.com/sonic-net/sonic-mgmt/pull/28165) | Skip snappi fast reboot tests on SPC4 and later platforms | echuawu (author) asks for a better idea than updating the skip condition for every new platform | Reply with a suggestion |
-| [#28188](https://github.com/sonic-net/sonic-mgmt/pull/28188) | [dualtor] Prevent neighbor relearning during standby removal | Ndancejic (author) posted hardware logs: both cases pass at head on the 202605 image | Re-review |
-| [#28779](https://github.com/sonic-net/sonic-mgmt/pull/28779) | pfc: use actual DSCP values for test flows in m2o fluctuating lossless | YatishSVC approved at head. Head unchanged since our change request | None from us; our request stands |
 | [#28988](https://github.com/sonic-net/sonic-mgmt/pull/28988) | Add PTF as NTP server always | saiarcot895 (author): no matching physical or multi-server testbed; the rest comes in a follow-up PR | Decide whether to accept without hardware evidence |
-| [#29071](https://github.com/sonic-net/sonic-mgmt/pull/29071) | [pfcwd] Account for additional detection confirmation poll in test_pfcwd_timer_accuracy.py | StormLiangMS: on matching Arista-7260CX3 hardware both timer checks passed; the run failed on unrelated loganalyzer teardown errors | Re-review |
-| [#29094](https://github.com/sonic-net/sonic-mgmt/pull/29094) | [evpn-mh]: Add bridge-port protection test plan | pbrisset left 8+ inline asks (peer-PE VTEP checks, recovery cases, three ESIs, flap loops) | None from us; the author owes answers |
-| [#29399](https://github.com/sonic-net/sonic-mgmt/pull/29399) | Fix SRV6 configuration update and removal tests on multi-ASIC devices | jchanArista (author) added a passing multi-ASIC run. vvolam approved | Re-review |
-| [#29430](https://github.com/sonic-net/sonic-mgmt/pull/29430) | [bgp] Run t0 BGP checks in the ASIC namespace on isolated topologies | YatishSVC (author): VS multi-ASIC t1 can't exercise the test. jchanArista approved after a pass on a dual-ASIC 202605 box | Re-review |
-| [#29432](https://github.com/sonic-net/sonic-mgmt/pull/29432) | [vlan] Run test_host_vlan in the VLAN's ASIC namespace on multi-ASIC DUTs | YatishSVC (author): passes per ASIC on a 2-ASIC VS testbed; no hardware run yet | Re-review |
-| [#29506](https://github.com/sonic-net/sonic-mgmt/pull/29506) | Add software-control transceiver tests | echuawu (author) posted results on a normal and a CPO platform | Re-review |
-| [#29552](https://github.com/sonic-net/sonic-mgmt/pull/29552) | [fdb] Run FDB flush/aging/learning/move tests per ASIC on isolated topologies | YatishSVC (author) pushed fixes for our items, rebased, and re-ran the tests | Re-review |
 | [#29579](https://github.com/sonic-net/sonic-mgmt/pull/29579) | [gnmi] Raise pygnmi receive limit for full COUNTERS_DB responses | aftabarista (author): xwjiang-ms hasn't answered about #28401, so he is going ahead with this PR; he answered our items and matches the 8 MiB server limit from sonic-buildimage#31155. vitor-arista approved | Decide between this and #28401 |
-| [#29643](https://github.com/sonic-net/sonic-mgmt/pull/29643) | [transceiver] Add VDM Adv TC1 and S1 tests | pnakka28 (author) updated the description with the latest results and asks for a re-review | Re-review |
-| [#29661](https://github.com/sonic-net/sonic-mgmt/pull/29661) | [route] Run static route and BGP ECMP tests on isolated multi-ASIC topologies | YatishSVC (author) pushed fixes, re-ran with and without the change, and rebased | Re-review |
-| [#29672](https://github.com/sonic-net/sonic-mgmt/pull/29672) | Relax TH5 IPv4 IP-in-IP protocol hash tolerance in t1-isolated-d448u15-lag | markx-arista (author): Kusto ID for the passing run updated | Re-review |
-| [#29674](https://github.com/sonic-net/sonic-mgmt/pull/29674) | [stress] Wait for CRM route counts to stabilize before capturing announced baseline | xixuej (author) posted before and after logs on `dualtor-aa-64-breakout` | Re-review |
-| [#29753](https://github.com/sonic-net/sonic-mgmt/pull/29753) | [testbed] Add VS testbed with 2 isolated front-end ASICs | YatishSVC (author) now depends on sonic-buildimage#31465 and #29418, dropped the `minigraph_dpg_asic.j2` change, and re-ran deploy and BGP | Re-review |
-| [#29755](https://github.com/sonic-net/sonic-mgmt/pull/29755) | [parallel] Propagate pytest failures from child processes | ydumanskyi-arista requested changes: a worker that fails late is still missed | None from us; the author owes the fix |
-| [#29856](https://github.com/sonic-net/sonic-mgmt/pull/29856) | [attestz] Add OpenConfig EnrollZ/AttestZ TPM 2.0 remote attestation test | yxieca (author) updated items 2 and 3; a live KVM `swtpm` run passes both tests | Re-review |
 
 ## Escalations
 
