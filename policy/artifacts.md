@@ -29,6 +29,12 @@ Part of the review-tracking policy — see [POLICY.md](../POLICY.md) for scope, 
   participant was asked, how stale CI is). Regenerate the page from current
   GitHub + ledger state rather than appending to the previous version. History
   lives in `actions.jsonl` and git.
+  **Only items Brad acts on (Brad, 2026-12-15).** Every entry must need a decision
+  or action from Brad. Autonomous sweep actions never appear: CI-fail notices,
+  conflict pings, `/azp run`s, infra holds, CLA asks, participant asks. The sweep
+  posts those itself and the ledger records them. Escalations stay, in an
+  `## Escalations` section, because they're handed to him.
+
   **Statistics table (Brad, 2026-12-15).** The page opens with a `## Statistics`
   section, right after the intro and tally: the output of `sweep.py --stats`,
   pasted as is. Each PR in our queue (review requested, `triage-Nexthop` label,
