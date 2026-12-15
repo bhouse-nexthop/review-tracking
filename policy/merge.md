@@ -30,7 +30,7 @@ there, approval is the whole job and the merge is the chassis team's (Rule 11).
 decide to approve. Once they instruct it and the gates hold, it merges.)
 
 So: **the human decides to approve; the agent then executes approval + merge together**,
-applying the rules below. (The mechanical hygiene actions — `conflict_ping`, `azp_run`,
+applying the rules below. (The mechanical hygiene actions — `conflict_ping`, `azp_run`, `easycla_run`,
 `ci_fail_notify`, commit-message and title/description fixes — remain autonomous; they
 only nudge authors and surface state, they never render a positive verdict.)
 
@@ -68,8 +68,42 @@ only nudge authors and surface state, they never render a positive verdict.)
      clears it on its own judgment.
   7. **Not a chassis PR** (Rule 11) — those are never merged by us.
   8. **Ansible/topology changes carry their extra evidence** (Rule 10).
+  9. **Required checks pass on the head.** master's merge queue also waits on
+     `EasyCLA` and `Semgrep` (`REQUIRED_CHECKS` in `sweep.py`). Both became required
+     after many open PRs were pushed, so an old head has no result for them. CI
+     looks green, approvals are in, and the PR still sits BLOCKED. See *Merge
+     queue: check, fix, merge* below.
   The agent never merges on a third-party approval alone without these met; when
   in doubt, leave it for the human.
+- **Merge queue: check, fix, merge.** master merges only through the merge
+  queue. The REST merge returns 405; `sweep.py --merge <PR> --apply` then runs
+  `gh pr merge --squash --match-head-commit <sha>`, which queues the PR when
+  GitHub sees it as mergeable. If GitHub still sees a gate, the same command only
+  turns on auto-merge and the PR waits (BLOCKED). Steps:
+  1. **Check.** `sweep.py --merge <PR>` (dry run) lists every unmet gate,
+     including required checks with no SUCCESS on the head. Confirm with
+     `gh pr view <PR> --json mergeStateStatus,statusCheckRollup` and the queue
+     (GraphQL `repository.mergeQueue(branch:"master").entries`, or
+     `pullRequest.isInMergeQueue`).
+  2. **Fix, by cause:**
+
+     | Cause | Fix | Who |
+     |---|---|---|
+     | `EasyCLA` missing on the head | Comment `/easycla`; the check reports in about a minute. Ledger `easycla_run`. `--merge --apply` posts it once per head. | Agent, autonomous |
+     | `EasyCLA` FAILURE | The author hasn't signed the CLA. Ask them to sign via the link on the PR. | Author |
+     | `Semgrep` (or another required check) missing on the head | Update the branch from master so CI runs on a new head. The push dismisses approvals. | Brad decides; then re-approve once CI passes |
+     | Head moved, approvals dismissed | Re-review the new head; re-approve only on Brad's instruction. | Brad |
+     | Other Rule 8 gate | As that gate says. | As that gate says |
+
+  3. **Merge.** Re-run `sweep.py --merge <PR> --apply` once the checks pass. A
+     PR that already has auto-merge on enters the queue by itself when the last
+     check passes. One without auto-merge (or still not queued) needs the
+     re-run. Confirm it shows in the queue; it is not "merging" until it does.
+  4. **After it lands,** run `sweep.py --close-issues <PR>`.
+
+  Qualified-approval coverage (the mssonicbld comment) is **not** a merge gate:
+  #29580 merged on our approval alone. Don't wait on it.
+
 - **Finding a cross-company reviewer (for our own PRs).** When a NextHop-authored
   PR lacks a non-NextHop approval, don't just wait — proactively line up a
   suitable external reviewer: someone who has **previously contributed to / has

@@ -13,10 +13,10 @@ Every action is appended to `<repo>/actions.jsonl`, one JSON object per line:
 {"pr": 21144, "action": "ci_fail_notify","date": "2026-06-24", "detail": "<comment url>"}
 ```
 
-Action types: `conflict_ping`, `azp_run`, `ci_fail_notify`, `deep_review`,
+Action types: `conflict_ping`, `azp_run`, `easycla_run` (`/easycla` re-trigger), `ci_fail_notify`, `deep_review`,
 `escalate`, `issue_close`, `misleading_flag`, `commit_msg_notice`, `merge`,
 `changes_requested`, `evidence_request`, `opinion_request`, `participant_ask` /
-`participant_cleared` (Rule 8 precondition 6), `chassis_handoff` / `chassis_override` (Rule 11), `smartswitch_handoff` (Rule 11b),
+`participant_cleared` (Rule 8 precondition 6), `chassis_handoff` / `chassis_override` (Rule 11), `smartswitch_handoff` (Rule 11b), `pr_close` (closing a PR on Brad's explicit instruction only),
 `backport_route` (Rule 12), `ci_infra_hold` (infra CI failure held, no author
 notice; nudges.md), `review_comment` (a posted non-blocking brb review;
 not a hand-off), `correction` (a posted note retracting an earlier bot

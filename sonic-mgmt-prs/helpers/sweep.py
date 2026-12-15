@@ -60,6 +60,14 @@ CI_FIX_TMPL = ("Hi @{author}, CI is failing on this PR (it ran on the current co
                "so a re-run won't help — could you take a look at the failures and fix "
                "them? Once CI is green we'll proceed with review. Thanks!")
 AZP_BODY = "/azp run"
+EASYCLA_BODY = "/easycla"
+# Required status checks on master that are NOT in the PR-gate CI rollup's normal
+# pass/fail: they were made required after many PRs' heads were pushed, so an old
+# head simply has no result and GitHub keeps the PR BLOCKED (auto-merge turns on,
+# the queue never takes it). We can't read org rulesets (needs admin:org), so this
+# list is from observation (2026-12-15): EasyCLA missing on heads <= 2026-09-08,
+# Semgrep missing on a 2026-09-22 head. Add a name here if a new one shows up.
+REQUIRED_CHECKS = ("EasyCLA", "Semgrep")
 # Rule 4 red flag — dead/fixed sleeps are racy; reply with the poll-until-ready fix.
 SLEEP_FIX_MSG = ("This uses a fixed `{what}`, which is racy — it can be too short under "
                  "load (reintroducing the flake) and wastes time otherwise. Please gate it "
@@ -546,6 +554,51 @@ def days_since(iso_date):
     return (datetime.date.today() - d).days
 
 
+def required_check_gaps(checks):
+    """Required checks (REQUIRED_CHECKS) with no SUCCESS result on the head:
+    returns {name: state}, state = 'MISSING' or the check's conclusion/state."""
+    seen = {}
+    for c in checks or []:
+        n = c.get("name") or c.get("context")
+        if n in REQUIRED_CHECKS:
+            st = (c.get("conclusion") or c.get("state") or "PENDING").upper()
+            if seen.get(n) != "SUCCESS":
+                seen[n] = st
+    return {n: seen.get(n, "MISSING") for n in REQUIRED_CHECKS if seen.get(n) != "SUCCESS"}
+
+
+def fix_required_checks(pr, d, ledger, apply):
+    """Merge-queue gate: report what blocks the required checks and apply the
+    autonomous fix. Returns a list of blocker strings (empty = clear)."""
+    miss = []
+    sha = d.get("headRefOid", "")
+    for name, st in required_check_gaps(d.get("statusCheckRollup")).items():
+        if name == "EasyCLA" and st == "MISSING":
+            done = any(e["pr"] == pr and e["action"] == "easycla_run" and e.get("sha") == sha
+                       for e in ledger)
+            if apply and not done:
+                url = post_comment(pr, EASYCLA_BODY)
+                if url:
+                    append_ledger({"pr": pr, "action": "easycla_run", "date": today(),
+                                   "sha": sha, "detail": url})
+                    done = True
+            miss.append("EasyCLA never ran on this head — " +
+                        ("/easycla posted; re-run --merge once it reports SUCCESS"
+                         if done else "post /easycla (pass --apply)"))
+        elif name == "EasyCLA" and st in ("FAILURE", "ERROR", "ACTION_REQUIRED"):
+            miss.append("EasyCLA FAILURE — the author hasn't signed the CLA; ask them to "
+                        "sign via the EasyCLA link on the PR")
+        elif st == "MISSING":
+            miss.append(f"{name} never ran on this head (head predates the requirement) — "
+                        "needs the branch updated from master. Human decision: the push "
+                        "dismisses approvals, so re-approve once CI passes")
+        elif st in ("PENDING", "QUEUED", "IN_PROGRESS", "EXPECTED"):
+            miss.append(f"{name} still running ({st})")
+        else:
+            miss.append(f"{name}={st}")
+    return miss
+
+
 def any_action(ledger, pr, action):
     return any(e["pr"] == pr and e["action"] == action for e in ledger)
 
@@ -961,6 +1014,9 @@ def merge_pr(pr, apply, topology_validated=False, not_chassis=None, participant_
         miss.append(f"CI={ci}")
     if d.get("isDraft"):
         miss.append("draft")
+    # Required checks the merge queue waits on (EasyCLA, Semgrep). Missing ones keep
+    # the PR BLOCKED even with CI green and approvals in place.
+    miss += fix_required_checks(pr, d, ledger, apply)
     if any(e["pr"] == pr and e["action"] == "misleading_flag" for e in ledger):
         miss.append("open misleading_flag (not reviewable)")
     # Cross-company (COI) gate: a NextHop-authored PR needs a non-NextHop approval
@@ -1067,6 +1123,14 @@ def merge_pr(pr, apply, topology_validated=False, not_chassis=None, participant_
             queued = (((qd.get("data") or {}).get("repository") or {}).get("pullRequest") or {}).get("isInMergeQueue")
             how = ("merge queue (queued)" if queued else
                    f"auto-merge enabled, not queued (mergeStateStatus={st.get('mergeStateStatus')})")
+            if not queued:
+                # Auto-merge on but not queued = GitHub still sees a gate. Name it.
+                d3 = gh_json(["pr", "view", str(pr), "-R", REPO, "--json",
+                              "statusCheckRollup"]) or {}
+                gaps = required_check_gaps(d3.get("statusCheckRollup"))
+                if gaps:
+                    how += "; required checks without SUCCESS: " + ", ".join(
+                        f"{n}={v}" for n, v in gaps.items())
             append_ledger({"pr": pr, "action": "merge", "date": today(), "sha": d["headRefOid"],
                            "detail": f"{how}: {subject}"})
             print(f"  {'QUEUED' if queued else 'AUTO-MERGE ON, NOT QUEUED'} (#{pr}): {how}. "
