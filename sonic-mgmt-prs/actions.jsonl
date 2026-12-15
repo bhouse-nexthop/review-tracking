@@ -1795,3 +1795,5 @@
 {"pr": 27114, "action": "changes_requested", "date": "2026-12-15", "sha": "7569f4fe0ecd21609ea061bccbd0de70674dc79d", "detail": "https://github.com/sonic-net/sonic-mgmt/pull/27114#pullrequestreview-6359950900", "ts": "2026-12-15T20:52:14Z"}
 {"pr": 24829, "action": "deep_review", "date": "2026-12-15", "sha": "6854ba193ddfa246441d58576e65799f6e615de0", "detail": "/home/bhouse/.cache/review-tracking/975226037316/24829/synthesis.md", "ts": "2026-12-15T20:52:28Z"}
 {"pr": 24829, "action": "changes_requested", "date": "2026-12-15", "sha": "6854ba193ddfa246441d58576e65799f6e615de0", "detail": "https://github.com/sonic-net/sonic-mgmt/pull/24829#pullrequestreview-6359954638", "ts": "2026-12-15T20:52:28Z"}
+{"pr": 28600, "action": "correction", "date": "2026-12-15", "detail": "deleted participant_ask 7742864030: bingwang-ms's approval was push-dismissed with the PR diff unchanged (Rule 8.6)", "ts": "2026-12-15T21:05:57Z"}
+{"pr": 29669, "action": "correction", "date": "2026-12-15", "detail": "deleted participant_ask 7747096430: dypet's and aaronber0614's approvals were push-dismissed with the PR diff unchanged (Rule 8.6)", "ts": "2026-12-15T21:05:57Z"}
