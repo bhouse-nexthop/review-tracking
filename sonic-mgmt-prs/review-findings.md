@@ -2,9 +2,9 @@
 
 **Everything that is waiting on Brad**, top to bottom: your open decisions, people who answered our hand-offs, mechanical posts the sweep wants to send, and the results of the deep-review passes (2026-12-11 and 2026-12-13). Each decision row links to its brief (click, read, back, next). Full state and history live in `actions.jsonl` and git. Recommendations weigh whether the diff matches the description, complexity, **author trust** (§8.1), and **whether CI actually runs the test** (a green check on a skipped test proves nothing; see the CI column). _"Approve" here is internal decision support for Brad. It is never posted, and approval is the human reviewer's call._
 
-**Tally:** [Your decisions](#your-decisions) 68 open (Approve 61 · Get another opinion 3 · Reject 2 · Needs human decision 2) · [Deep-review results](#deep-review-results) 213 posted in three batches (163 Request changes · 50 Comment) · [People responded](#people-responded-re-evaluate) 29 · [Planned posts](#planned-mechanical-posts-not-sent) 77 held (65 CI-fail · 3 conflict · 9 escalate; plus 40 infra holds and 31 `/azp run`s: 24 no-CI, 7 stale reruns)
+**Tally:** [Your decisions](#your-decisions) 67 open (Approve 60 · Get another opinion 3 · Reject 2 · Needs human decision 2) · [Deep-review results](#deep-review-results) 213 posted in three batches (163 Request changes · 50 Comment) · [People responded](#people-responded-re-evaluate) 29 · [Planned posts](#planned-mechanical-posts-not-sent) 77 held (65 CI-fail · 3 conflict · 9 escalate; plus 40 infra holds and 31 `/azp run`s: 24 no-CI, 7 stale reruns)
 
-_2026-12-15: on your instruction, #29573 (skip Redfish CACL checkpoint setup on non-BMC DUTs), #29580 (IPv6 subnet decap route `add` → `replace`) #29585 (wait for the ACL test's ARP responder to be ready) and #29774 (enable management VRF tests on VPP) were approved and added to the merge queue. The repo merges only through the queue, so `sweep.py --merge --apply` now enqueues there. All four are off Your decisions. Found while checking #29585, separate from it: `/tmp/from_t1.json` is written on the sonic-mgmt host and shared by concurrent runs on different testbeds (6 test files use it). That race is older than #29585 and could be a separate issue._
+_2026-12-15: on your instruction, #29573 (skip Redfish CACL checkpoint setup on non-BMC DUTs), #29580 (IPv6 subnet decap route `add` → `replace`) #29585 (wait for the ACL test's ARP responder to be ready) #29774 (enable management VRF tests on VPP) and #27126 (po2vlan fixture teardown runs even if reload fails) were approved and added to the merge queue. #29573 and #29580 have merged; the rest are still queued. The repo merges only through the queue, so `sweep.py --merge --apply` now enqueues there. All five are off Your decisions. Found while checking #29585, separate from it: `/tmp/from_t1.json` is written on the sonic-mgmt host and shared by concurrent runs on different testbeds (6 test files use it). That race is older than #29585 and could be a separate issue._
 
 _2026-12-13 (third deep-review batch complete): the 12-13 dry run (626 open PRs) found **62 PRs** ready for deep review: 53 never reviewed, mostly PRs that went green after our `/azp run`s, and 9 re-reviews after new pushes (#25349, #25739, #27040, #27207, #28405, #28675, #28779, #29111, #29828). **All 62 are reviewed and posted** (35 Request changes, 27 Comment); see the [2026-12-13 batch](#2026-12-13-batch-62). The 27 Comments are internal Approves and are now in [Your decisions](#your-decisions), with two Get-another-opinion verdicts (#28779, #29856). Five of the new Approves are chassis PRs, review only, never merge: #28867, #28882, #28885, #28887, #28888. #29349 also has the `chassis` label, but the reviewers read it as not chassis work; clearing that is your call. Holds: #29644 must merge before #27040, #27207, #28405 and #28675; #28956 waits on buildimage#31405; #29119 waits on buildimage#30607. The planned mechanical posts are **still held** and nothing in them was sent. The CI-fail list grew from 35 to 65, and **#26530 is back on it, so the sweep.py bug (note a) is not fixed**._
 
@@ -36,7 +36,6 @@ The 18 open rows carried from 12-10, plus 20 new rows from the 12-11 first pass 
 |----|-------|----------------|---------------|------------------|--------------------|
 | [#29772](#pr-29772) | [gcu] Enable Monit refresh for BGP listener tests | zypgithub / NVIDIA / High | Yes | **Approve**: 2-line opt-in marker with precedent | No change |
 | [#29831](#pr-29831) | [dns] Run dns_resolv_conf and migrate_dns tests on multi-ASIC DUTs | YatishSVC / Microsoft / High | Yes (incl. multi-ASIC) | **Approve**: skip removal plus per-ASIC backup fix | **12-13 sweep: CI now fails on current code (12-12)**; on the held [CI-fail list](#ci-fail-notices-65) |
-| [#27126](#pr-27126) | Ensure teardown on reload failure for setup_po2vlan fixture | ytzur1 / NVIDIA / High | Partial | **Approve**: rewrite squash message (drop "kill teamd") | No change |
 | [#29582](#pr-29582) | Fix orchagent logrotate neighbor cleanup | mssonicbld / Microsoft (AI) / Expert | Partial | **Approve**: multi-ASIC line checked by analogy only | 12-13 sweep: CI passed but is stale (11-27/28), so a `/azp run` is in the held [planned posts](#planned-mechanical-posts-not-sent) |
 | [#29786](#pr-29786) | [crm] Move test_crm_nexthop_group routes off neighbor IPs | isiddeeq-cisco / Cisco / High | Partial (+ HW) | **Approve**: cisco-8000 before/after posted | No change |
 | [#29605](#pr-29605) | [fdb]: Send test_fdb_mac_move ARPs to the VLAN MAC and pin mux on dualtor | yyynini / Microsoft / Expert | Partial (+ HW) | **Approve**: no findings; active-standby HW run | No change |
@@ -592,20 +591,6 @@ _Same order as [Your decisions](#your-decisions) (the 43 rows that have briefs),
 - **CI runs the test?** Yes, including `impacted-area-kvmtest-multi-asic-t1` (17 pass / 7 skip / 0 fail).
 - **Posted (non-blocking):** migrate_dns cases 01/04 use a flat golden config, not the namespaced multi-ASIC format; restore should use `range(num_asics())`; drop the Copilot trailer.
 - **Note:** `test_dns_resolv_conf` is `topology("any")`, so it will now reload physical multi-ASIC T2 linecards that used to skip. 202511 backport is for release managers.
-
-[↑ back to your decisions](#your-decisions)
-
-<a id="pr-27126"></a>
-
-### [PR #27126](https://github.com/sonic-net/sonic-mgmt/pull/27126) — Ensure teardown on reload failure for setup_po2vlan fixture
-- **Author / affiliation / trust:** ytzur1 / NVIDIA / High
-- **➡ Recommendation:** **Approve.** Minimal cleanup guarantee in a shared fixture; success path unchanged, reload failures still reported.
-- **Type / complexity:** Bug fix (teardown hardening) / Low, 1 file, +5/-3.
-- **Summary:** In `tests/common/helpers/portchannel_to_vlan.py`, wraps the teardown `config_reload` in `try/finally` so `ptf_teardown` still runs if the reload raises.
-- **Reviews:** RapaportOded (NVIDIA) APPROVED at head. **Matches description:** Yes (it says "teamd", but the PTF LAG is a kernel bond). **Conflicts / dups:** none. **Linked issues:** none.
-- **CI runs the test?** Partial. All four consumers run in t0 CI (normal path); the failure branch can't be exercised, and the author ran an internal failure-injection test.
-- **Posted (non-blocking):** the default squash message would record a "kill teamd" step that commit 2 reverted; fix the wording.
-- **Before merging:** rewrite the squash message; qualified-approval bot shows 0/1 files covered.
 
 [↑ back to your decisions](#your-decisions)
 

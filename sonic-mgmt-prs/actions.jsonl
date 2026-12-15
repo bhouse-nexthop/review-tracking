@@ -1368,3 +1368,4 @@
 {"pr": 29580, "action": "merge", "date": "2026-12-15", "sha": "1f83749966770b862ddd1194c85dd80b01909945", "detail": "merge queue (queued): Make IPv6 subnet decap route setup idempotent; human-directed approve+merge", "ts": "2026-12-15T13:48:27Z"}
 {"pr": 29585, "action": "merge", "date": "2026-12-15", "sha": "b66a0cc26b22d5259f1556205f4163296f9daacd", "detail": "merge queue (queued): [acl] Wait for ARP responder readiness", "ts": "2026-12-15T13:50:53Z"}
 {"pr": 29774, "action": "merge", "date": "2026-12-15", "sha": "f7d6a935a124ebd7c931d76f050068f7c08781ce", "detail": "merge queue (queued): [vpp] Enable management VRF tests on T0 and T1-LAG on sonic-vpp.", "ts": "2026-12-15T13:52:22Z"}
+{"pr": 27126, "action": "merge", "date": "2026-12-15", "sha": "2c7b757e2ad9c082250ad9cc1d560624b8a15d12", "detail": "merge queue (queued): Ensure teardown on reload failure for setup_po2vlan fixture", "ts": "2026-12-15T13:53:25Z"}
