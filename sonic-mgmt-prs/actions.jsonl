@@ -1383,3 +1383,4 @@
 {"pr": 29827, "action": "deep_review", "date": "2026-12-15", "sha": "ba40a7402ca2af82f505aec6a77e24238ce2db97", "detail": "/home/bhouse/.cache/review-tracking/975226037316/29827/synthesis.md", "ts": "2026-12-15T14:05:42Z"}
 {"pr": 29828, "action": "deep_review", "date": "2026-12-15", "sha": "24d7545687f5350b2140f6d04009f9c8abbbc0f8", "detail": "/home/bhouse/.cache/review-tracking/975226037316/29828/synthesis.md", "ts": "2026-12-15T14:05:42Z"}
 {"pr": 27819, "action": "deep_review", "date": "2026-12-15", "sha": "b6f9097a82d7cb1d81fa49ae0bd84fc0abcce347", "detail": "delta check 7d243d4..b6f9097: still Approve", "ts": "2026-12-15T14:05:42Z"}
+{"pr": 26158, "action": "merge", "date": "2026-12-15", "sha": "7538e5d79542613b7707df4a44ac819290daf06b", "detail": "auto-merge enabled, not queued (mergeStateStatus=BLOCKED): [bgp]: Move ping neighbor skip to conditional mark", "ts": "2026-12-15T14:09:04Z"}
