@@ -86,6 +86,12 @@ Part of the review-tracking policy — see [POLICY.md](../POLICY.md) for scope, 
     its own branch's pin (item 3 above), and backport decisions belong to the
     release managers. The only valid version question for a master PR is
     item 2: is the product change merged and present at **master's** pin?
+  - **The converse: reject a master PR that only adds tolerance for older
+    images.** *(User decision, 2026-12-15, #29051.)* If the change is a no-op
+    at buildimage master's pin and exists only so master sonic-mgmt runs on an
+    older image (a capability probe, a version gate, a skip "if the DUT's YANG
+    lacks X"), recommend **Reject**. The DUT should run the matching image. A
+    working fix and owner approvals don't change that.
   - Record what you checked in the brief's "verified" line: the file, the
     buildimage branch and the pin SHA. A stated negative ("no such column in
     `show interfaces status` at 202505 pin `abc123`") is a finding with evidence
