@@ -27,6 +27,16 @@ _2026-12-12 update:_
 - **Audit of posted reviews against the validated-pattern rule:** 289 screened, 10 candidates, none needing a correction. The closest is #27466, a helper swap that fixes a race rather than a required API change, so it is out of scope.
   - Report: `~/.cache/review-tracking/975226037316/audit-branchpair/report.md`.
 
+## Research on your request
+
+- **2026-12-15, #29641 (EVPN multihoming PTF test plan) vs our EVPN suites.** Full report: `~/.cache/review-tracking/975226037316/29641/evpn-suite-compare.md`.
+  - No collisions with upstream #28581 (`tests/vxlan/`) or internal private-sonic-mgmt `tests/evpn/`: files, fixtures, CLI options, VLAN/VNI ranges and topologies are all distinct.
+  - Internal private-sonic-mgmt master already has EVPN-MH tests (`tests/vxlan/test_vxlan_evpn_mh*.py`, not upstream). They cover most of the plan's cases (TC1/2, 5, 6, 8, 11, parts of 7, 10, 13); not TC9 (two of three uplinks lost) or TC12 (config reload).
+  - MAC sync mode: the plan calls FPM "future", but FPM sync is on master (sonic-swss#4857, sonic-buildimage#29312), selectable, default still `kernel`; `L3EvpnMH` always uses FPM. Our private images refuse an ES in kernel mode, so #29067's default run can't work on them. (The first pass wrongly said upstream removed kernel mode; corrected in the report.)
+  - Three copies of a MAC-sync-mode helper (#28581, #29067, internal); a shared `tests/common` helper would be better.
+  - **Posted:** [comment on #29641](https://github.com/sonic-net/sonic-mgmt/pull/29641#issuecomment-7737765476) asking for FPM coverage and which image produced the results, and offering to share #28581's helper.
+- **2026-12-15, #29585 static `/tmp` path.** The new `/tmp/arp_responder_acl.ready` marker lives on the PTF container, which is per testbed, so concurrent users don't collide. Separate, older race: `/tmp/from_t1.json` (`ARP_RESPONDER_DEFAULT_CONFIG`) is written on the sonic-mgmt host and shared across concurrent runs; 6 test files use it. Candidate for its own issue. #29585 is merged.
+
 ## Your decisions
 
 The 18 open rows carried from 12-10, plus 20 new rows from the 12-11 first pass (Approve, Reject and Get another opinion verdicts), plus 5 Approve rows from the [second batch](#second-batch-30) (#27413, #27424, #27808, #28099, #28185; listed after #29836), plus #27800 (12-12), plus 26 Approve and 2 Get-another-opinion rows from the [2026-12-13 batch](#2026-12-13-batch-62) (Approves listed after #27800, the two Get-another-opinion rows after #28955). #29828 was re-reviewed 12-13 and its row is updated in place. The 12-11 rows were refreshed against GitHub on 12-11; they were not re-checked on 12-13 beyond what the 12-13 sweep shows (noted in the State column). New 12-13 rows have no brief; they link to the PR and the posted review, and the full reasoning is in each PR's `synthesis.md`.
