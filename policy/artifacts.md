@@ -17,6 +17,18 @@ Part of the review-tracking policy — see [POLICY.md](../POLICY.md) for scope, 
 
   No "approved"/"done"/"waiting"/historic rows linger — keep it scannable. The
   detail and history of removed items live in the JSON + git history.
+
+  **Current state only — never history (Brad, 2026-12-15).** The page shows what is
+  true now and nothing about how it got there. Never add:
+  - dated update notes, batch or pass narratives ("12-13 batch", "second pass",
+    "since 12-10"), "moved out", "resolved", "merged" or "carried" lists;
+  - per-batch result sections or tallies of what we posted;
+  - cell text that narrates past events ("New 12-11: brb Comment posted (round 1);
+    no reply yet") — state the current fact instead ("our review: Approve; no reply").
+  Dates appear only where they are a current fact someone acts on (e.g. when a
+  participant was asked, how stale CI is). Regenerate the page from current
+  GitHub + ledger state rather than appending to the previous version. History
+  lives in `actions.jsonl` and git.
 - **`actions.jsonl`** — the **machine system of record** (append-only ledger, §3).
   Holds every action + timestamp, the awaiting-other state, and (on re-sweep) when
   the author responds — which is what brings a PR *back* into `review-findings.md`.

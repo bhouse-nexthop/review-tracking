@@ -241,3 +241,4 @@ Part of the review-tracking policy — see [POLICY.md](POLICY.md) for scope, def
   unexercised sites follow the same form, those sites are not raised. Only
   hunks that deviate from the pattern need evidence. Prompted by #28833.
 - **2026-12-15** — Rule 11b: SmartSwitch PRs (DPU, DASH, SmartSwitch HA) are approve-only; we are not authorized to merge them. `sweep.py --merge` refuses them and logs `smartswitch_handoff`. Also: `--merge --apply` enqueues in the merge queue when the branch requires it.
+- **2026-12-15** — §10: `review-findings.md` is current state only. No dated notes, batch narratives, merged/resolved lists or past-event cell text; regenerate it from current state each time.
