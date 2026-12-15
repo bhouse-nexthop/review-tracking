@@ -1028,6 +1028,18 @@ def merge_pr(pr, apply, topology_validated=False, not_chassis=None, participant_
             break
         if "401" in out.stderr or "Requires authentication" in out.stderr:
             continue                                    # transient — retry
+        if "merge queue" in out.stderr:
+            # Branch requires the merge queue: enqueue instead. The queue's own
+            # settings pick the method and message; our squash text is not used.
+            q = subprocess.run(["gh", "pr", "merge", str(pr), "-R", REPO, "--squash",
+                                "--match-head-commit", d["headRefOid"]],
+                               capture_output=True, text=True)
+            if q.returncode != 0:
+                sys.stderr.write(q.stderr); raise SystemExit("enqueue failed")
+            append_ledger({"pr": pr, "action": "merge", "date": today(), "sha": d["headRefOid"],
+                           "detail": f"merge queue (queued): {subject}"})
+            print(f"  QUEUED (#{pr}) in the merge queue. Run --close-issues {pr} once it lands.")
+            return
         sys.stderr.write(out.stderr); raise SystemExit("merge failed")
     if not merged:
         print(f"  could not merge #{pr} (transient auth); will retry next sweep (pending-merge guard)")

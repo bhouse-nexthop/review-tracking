@@ -2,7 +2,9 @@
 
 **Everything that is waiting on Brad**, top to bottom: your open decisions, people who answered our hand-offs, mechanical posts the sweep wants to send, and the results of the deep-review passes (2026-12-11 and 2026-12-13). Each decision row links to its brief (click, read, back, next). Full state and history live in `actions.jsonl` and git. Recommendations weigh whether the diff matches the description, complexity, **author trust** (§8.1), and **whether CI actually runs the test** (a green check on a skipped test proves nothing; see the CI column). _"Approve" here is internal decision support for Brad. It is never posted, and approval is the human reviewer's call._
 
-**Tally:** [Your decisions](#your-decisions) 72 open (Approve 65 · Get another opinion 3 · Reject 2 · Needs human decision 2) · [Deep-review results](#deep-review-results) 213 posted in three batches (163 Request changes · 50 Comment) · [People responded](#people-responded-re-evaluate) 29 · [Planned posts](#planned-mechanical-posts-not-sent) 77 held (65 CI-fail · 3 conflict · 9 escalate; plus 40 infra holds and 33 `/azp run`s: 24 no-CI, 9 stale reruns)
+**Tally:** [Your decisions](#your-decisions) 70 open (Approve 63 · Get another opinion 3 · Reject 2 · Needs human decision 2) · [Deep-review results](#deep-review-results) 213 posted in three batches (163 Request changes · 50 Comment) · [People responded](#people-responded-re-evaluate) 29 · [Planned posts](#planned-mechanical-posts-not-sent) 77 held (65 CI-fail · 3 conflict · 9 escalate; plus 40 infra holds and 31 `/azp run`s: 24 no-CI, 7 stale reruns)
+
+_2026-12-15: on your instruction, #29573 (skip Redfish CACL checkpoint setup on non-BMC DUTs) and #29580 (IPv6 subnet decap route `add` → `replace`) were approved and added to the merge queue. The repo merges only through the queue, so `sweep.py --merge --apply` now enqueues there. Both are off Your decisions._
 
 _2026-12-13 (third deep-review batch complete): the 12-13 dry run (626 open PRs) found **62 PRs** ready for deep review: 53 never reviewed, mostly PRs that went green after our `/azp run`s, and 9 re-reviews after new pushes (#25349, #25739, #27040, #27207, #28405, #28675, #28779, #29111, #29828). **All 62 are reviewed and posted** (35 Request changes, 27 Comment); see the [2026-12-13 batch](#2026-12-13-batch-62). The 27 Comments are internal Approves and are now in [Your decisions](#your-decisions), with two Get-another-opinion verdicts (#28779, #29856). Five of the new Approves are chassis PRs, review only, never merge: #28867, #28882, #28885, #28887, #28888. #29349 also has the `chassis` label, but the reviewers read it as not chassis work; clearing that is your call. Holds: #29644 must merge before #27040, #27207, #28405 and #28675; #28956 waits on buildimage#31405; #29119 waits on buildimage#30607. The planned mechanical posts are **still held** and nothing in them was sent. The CI-fail list grew from 35 to 65, and **#26530 is back on it, so the sweep.py bug (note a) is not fixed**._
 
@@ -32,8 +34,6 @@ The 18 open rows carried from 12-10, plus 20 new rows from the 12-11 first pass 
 
 | PR | Title | Author / Trust | CI runs test? | ➡ Recommendation | State |
 |----|-------|----------------|---------------|------------------|--------------------|
-| [#29573](#pr-29573) | [GCU] Skip Redfish CACL checkpoint setup on non-BMC DUTs | mssonicbld / Microsoft (AI) / Expert | Yes | **Approve**: mirrors existing BMC gate; no other reviewers | 12-13 sweep: CI passed but is stale (11-27/28), so a `/azp run` is in the held [planned posts](#planned-mechanical-posts-not-sent) |
-| [#29580](#pr-29580) | Make IPv6 subnet decap route setup idempotent | mssonicbld / Microsoft (AI) / Expert | Yes | **Approve**: `route add` → `replace`; IPv4 twin left as follow-up | 12-13 sweep: CI passed but is stale (11-27/28), so a `/azp run` is in the held [planned posts](#planned-mechanical-posts-not-sent) |
 | [#29585](#pr-29585) | [acl] Wait for ARP responder readiness | mssonicbld / Microsoft (AI) / Expert | Yes | **Approve**: reuses #29340 ready-file; one nit | No change |
 | [#29772](#pr-29772) | [gcu] Enable Monit refresh for BGP listener tests | zypgithub / NVIDIA / High | Yes | **Approve**: 2-line opt-in marker with precedent | No change |
 | [#29831](#pr-29831) | [dns] Run dns_resolv_conf and migrate_dns tests on multi-ASIC DUTs | YatishSVC / Microsoft / High | Yes (incl. multi-ASIC) | **Approve**: skip removal plus per-ASIC backup fix | **12-13 sweep: CI now fails on current code (12-12)**; on the held [CI-fail list](#ci-fail-notices-65) |
@@ -152,7 +152,7 @@ From the 2026-12-13 dry run (plan: 65 CI-fail, 33 `/azp run`, 3 conflict, 9 esca
 - **(c) #20004 and #29067:** both authors pushed after the failing run. In the 12-13 run both last ran CI on 12-12, after those pushes, so the failures are probably on the new heads; confirm before notifying.
 - **(d) #29352:** the author says the failing check is an optional PR checker; confirm before treating it as a CI failure.
 - **(e) #26752 — possible wrong notice:** our 2026-12-10 "re-triggered CI, still failing" comment looks wrong (docs-only PR; Azure shows neutral) — same class as the #26530/#27992/#28405 retractions. Retraction not posted; your call.
-- **(f) `/azp run`s (33 held):** 24 are rule 2b no-CI runs: these clean PRs have no CI checks at all, and the rule posts one `/azp run` per head SHA. Same 24 as 12-11: #18406, #18519, #18653, #18722, #18899, #19020, #19234, #19256, #19962, #20344, #20504, #21115, #21176, #21242, #21388, #21420, #21621, #21651, #21689, #21957, #21960, #22300, #22331, #22520. Most were last pushed in 2025; #18653, #18722, #21115 and #22300 already have an approval from someone else. The other 9 are stale reruns: #24990 (rule 3, stale failing CI from 11-27, not yet retried) and #27504, #29142, #29143, #29144, #29147, #29573, #29580, #29582 (rule 2, clean with stale passing CI from 11-27/28). #29573, #29580 and #29582 are Approves in [Your decisions](#your-decisions). Not posted.
+- **(f) `/azp run`s (31 held):** 24 are rule 2b no-CI runs: these clean PRs have no CI checks at all, and the rule posts one `/azp run` per head SHA. Same 24 as 12-11: #18406, #18519, #18653, #18722, #18899, #19020, #19234, #19256, #19962, #20344, #20504, #21115, #21176, #21242, #21388, #21420, #21621, #21651, #21689, #21957, #21960, #22300, #22331, #22520. Most were last pushed in 2025; #18653, #18722, #21115 and #22300 already have an approval from someone else. The other 7 are stale reruns: #24990 (rule 3, stale failing CI from 11-27, not yet retried) and #27504, #29142, #29143, #29144, #29147, #29582 (rule 2, clean with stale passing CI from 11-27/28). #29582 is an Approve in [Your decisions](#your-decisions). #29573 and #29580 were approved on 12-15 and are in the merge queue. Not posted.
 
 ### CI-fail notices (65)
 
@@ -569,32 +569,6 @@ Worth your judgement even though they wait on others: the **chassis** Approves (
 ## Briefs
 
 _Same order as [Your decisions](#your-decisions) (the 43 rows that have briefs), then the first batch's Request-changes results (101). #27800, the 28 rows added from the 2026-12-13 batch, and second-batch Request-changes rows have no brief; their rows link to the PR and the posted review. The 12-10 Approve rows each have a non-blocking brb Comment review (round 1) from 12-10; every 2026-12-11 brief names its own posted round. Merged PRs' briefs are dropped; see git history._
-
-<a id="pr-29573"></a>
-
-### [PR #29573](https://github.com/sonic-net/sonic-mgmt/pull/29573) — [GCU] Skip Redfish CACL checkpoint setup on non-BMC DUTs
-- **Author / affiliation / trust:** mssonicbld (Elastictest AI worker) / Microsoft / Expert
-- **➡ Recommendation:** **Approve.** The skip mirrors the BMC gate already in the test body, so the set of skipped runs is unchanged. Not skip-to-green.
-- **Type / complexity:** Bug fix (test applicability) / Low, 1 file, +7/-1.
-- **Summary:** `setup_env` in `generic_config_updater/test_cacl.py` skips `test_cacl_redfish_feature_gating` on non-BMC DUTs before taking a checkpoint, avoiding a pointless checkpoint/rollback that exposed a flaky teardown read.
-- **Reviews:** none. **Matches description:** Yes. **Conflicts / dups:** none seen. **Linked issues:** none.
-- **CI runs the test?** Yes. KVM DUTs are non-BMC, so CI runs exactly the new branch; all checks green.
-- **Posted (non-blocking):** the same flaky teardown still hits every other case: the CACL-table read after rollback has no `wait_until`, and `get_cacl_tables` ignores `show acl table` failures. Follow-up PR.
-
-[↑ back to your decisions](#your-decisions)
-
-<a id="pr-29580"></a>
-
-### [PR #29580](https://github.com/sonic-net/sonic-mgmt/pull/29580) — Make IPv6 subnet decap route setup idempotent
-- **Author / affiliation / trust:** mssonicbld (Elastictest AI worker) / Microsoft / Expert
-- **➡ Recommendation:** **Approve.** Correct, strictly-better one-liner, demonstrated with a seeded stale route.
-- **Type / complexity:** Bug fix (fixture robustness) / Low, 1 file, +1/-1.
-- **Summary:** `setup_IPv6_SLB_connection` in `decap/test_subnet_decap.py` uses `ip -6 route replace` instead of `add`, so a stale /128 no longer fails with "File exists".
-- **Reviews:** none. **Matches description:** Yes ("idempotent" slightly overstated). **Conflicts / dups:** none. **Linked issues:** none.
-- **CI runs the test?** Yes (t0, dualtor, t1-lag; `impacted-area-kvmtest-t0` green at head).
-- **Posted (non-blocking):** the IPv4 twin (`:307`) has the same `route add` collision; the neighbouring `addr add` / `neigh add` and the missing `try/finally` can still leak state.
-
-[↑ back to your decisions](#your-decisions)
 
 <a id="pr-29585"></a>
 
