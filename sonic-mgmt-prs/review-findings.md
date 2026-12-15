@@ -2,9 +2,14 @@
 
 **Everything that is waiting on Brad**, top to bottom: your open decisions, people who answered our hand-offs, mechanical posts the sweep wants to send, and the results of the deep-review passes (2026-12-11 and 2026-12-13). Each decision row links to its brief (click, read, back, next). Full state and history live in `actions.jsonl` and git. Recommendations weigh whether the diff matches the description, complexity, **author trust** (§8.1), and **whether CI actually runs the test** (a green check on a skipped test proves nothing; see the CI column). _"Approve" here is internal decision support for Brad. It is never posted, and approval is the human reviewer's call._
 
-**Tally:** [Your decisions](#your-decisions) 62 open (Approve 55 · Get another opinion 3 · Reject 2 · Needs human decision 2) · [Deep-review results](#deep-review-results) 213 posted in three batches (163 Request changes · 50 Comment) · [People responded](#people-responded-re-evaluate) 29 · [Planned posts](#planned-mechanical-posts-not-sent) 77 held (65 CI-fail · 3 conflict · 9 escalate; plus 40 infra holds and 30 `/azp run`s: 24 no-CI, 6 stale reruns)
+**Tally:** [Your decisions](#your-decisions) 56 open (Approve 49 · Get another opinion 3 · Reject 2 · Needs human decision 2) · [Deep-review results](#deep-review-results) 213 posted in three batches (163 Request changes · 50 Comment) · [People responded](#people-responded-re-evaluate) 29 · [Planned posts](#planned-mechanical-posts-not-sent) 77 held (65 CI-fail · 3 conflict · 9 escalate; plus 40 infra holds and 30 `/azp run`s: 24 no-CI, 6 stale reruns)
 
-_2026-12-15: on your instruction, #29573 (skip Redfish CACL checkpoint setup on non-BMC DUTs), #29580 (IPv6 subnet decap route `add` → `replace`) #29585 (wait for the ACL test's ARP responder to be ready) #29774 (enable management VRF tests on VPP) #27126 (po2vlan fixture teardown runs even if reload fails) #29582 (logrotate test flushes permanent neighbor entries) #29605 (FDB MAC-move test ARPs to the VLAN MAC, mux pinned on dualtor) #29512 (link-flap memory check ignores FRR buffer data; fixes #29629) and #29648 (HFT test with several object types in one profile) were approved and added to the merge queue. #29573, #29580, #29585 and #29774 have merged; the rest are still queued. The repo merges only through the queue, so `sweep.py --merge --apply` now enqueues there. All nine are off Your decisions. #25058 (SmartSwitch HA helper reads ids and types atomically) was approved but **not merged**: we're not authorized to merge SmartSwitch PRs (new Rule 11b), so the merge is left to the SmartSwitch maintainers. Found while checking #29585, separate from it: `/tmp/from_t1.json` is written on the sonic-mgmt host and shared by concurrent runs on different testbeds (6 test files use it). That race is older than #29585 and could be a separate issue._
+_2026-12-15: on your instruction, #29573 (skip Redfish CACL checkpoint setup on non-BMC DUTs), #29580 (IPv6 subnet decap route `add` → `replace`) #29585 (wait for the ACL test's ARP responder to be ready) #29774 (enable management VRF tests on VPP) #27126 (po2vlan fixture teardown runs even if reload fails) #29582 (logrotate test flushes permanent neighbor entries) #29605 (FDB MAC-move test ARPs to the VLAN MAC, mux pinned on dualtor) #29512 (link-flap memory check ignores FRR buffer data; fixes #29629) and #29648 (HFT test with several object types in one profile) were approved and added to the merge queue. #29573, #29580, #29585 and #29774 have merged; the rest are still queued. The repo merges only through the queue, so `sweep.py --merge --apply` now enqueues there. All nine are off Your decisions. #25058 (SmartSwitch HA helper reads ids and types atomically) was approved but **not merged**: we're not authorized to merge SmartSwitch PRs (new Rule 11b), so the merge is left to the SmartSwitch maintainers. Later on 12-15: #29827 and #29828 (dualtor mux setup and watermark scheduler restore, re-reviewed at their new heads, both Approve) and #25914 (Delta PSU 322285 sensors entry) were approved and queued; #27819 (BMC graceful-shutdown test plan) was approved without merging, on your instruction.
+
+**Waiting to merge (approved on your instruction, a merge gate blocks):**
+- #29669 (t0-vpp enables packet_trimming and test_cacl_application): conflicts with master. Rebase asked of yue-fred-gao on 12-15.
+- #23937 (techsupport ssd.dump check): yxieca, liat-grozovik and dprital took part and haven't approved. Asked on 12-15.
+- #25591 (SN6600 HWSKUs in memory-utilization map): AharonMalkin (approval dismissed) and dprital haven't approved. Asked on 12-15. Found while checking #29585, separate from it: `/tmp/from_t1.json` is written on the sonic-mgmt host and shared by concurrent runs on different testbeds (6 test files use it). That race is older than #29585 and could be a separate issue._
 
 _2026-12-13 (third deep-review batch complete): the 12-13 dry run (626 open PRs) found **62 PRs** ready for deep review: 53 never reviewed, mostly PRs that went green after our `/azp run`s, and 9 re-reviews after new pushes (#25349, #25739, #27040, #27207, #28405, #28675, #28779, #29111, #29828). **All 62 are reviewed and posted** (35 Request changes, 27 Comment); see the [2026-12-13 batch](#2026-12-13-batch-62). The 27 Comments are internal Approves and are now in [Your decisions](#your-decisions), with two Get-another-opinion verdicts (#28779, #29856). Five of the new Approves are chassis PRs, review only, never merge: #28867, #28882, #28885, #28887, #28888. #29349 also has the `chassis` label, but the reviewers read it as not chassis work; clearing that is your call. Holds: #29644 must merge before #27040, #27207, #28405 and #28675; #28956 waits on buildimage#31405; #29119 waits on buildimage#30607. The planned mechanical posts are **still held** and nothing in them was sent. The CI-fail list grew from 35 to 65, and **#26530 is back on it, so the sweep.py bug (note a) is not fixed**._
 
@@ -26,8 +31,6 @@ _2026-12-12 update:_
 
 The 18 open rows carried from 12-10, plus 20 new rows from the 12-11 first pass (Approve, Reject and Get another opinion verdicts), plus 5 Approve rows from the [second batch](#second-batch-30) (#27413, #27424, #27808, #28099, #28185; listed after #29836), plus #27800 (12-12), plus 26 Approve and 2 Get-another-opinion rows from the [2026-12-13 batch](#2026-12-13-batch-62) (Approves listed after #27800, the two Get-another-opinion rows after #28955). #29828 was re-reviewed 12-13 and its row is updated in place. The 12-11 rows were refreshed against GitHub on 12-11; they were not re-checked on 12-13 beyond what the 12-13 sweep shows (noted in the State column). New 12-13 rows have no brief; they link to the PR and the posted review, and the full reasoning is in each PR's `synthesis.md`.
 
-**Two need a dismissal decision:** [#27819](#pr-27819) and [#29669](#pr-29669) were re-reviewed today as Approve (posted as Comment). Our 12-10 Request-changes review on each still stands; a Comment does not clear it, and GitHub still reports CHANGES_REQUESTED, so it blocks merge until you dismiss it (or approve).
-
 **Moved out:** [#23283](#pr-23283) (COI, NextHop author) was re-reviewed today as Request changes (evidence request), so it now waits on the author and sits in the [results](#deep-review-results-2026-12-11); a cross-company approver is still required at merge.
 
 **Resolved on 12-10/12-11 (7 merged, all at the head we reviewed):** #29743, #29347, #29825, #29829, #28029, #29034, #29286. See git history for their rows.
@@ -38,13 +41,7 @@ The 18 open rows carried from 12-10, plus 20 new rows from the 12-11 first pass 
 | [#29831](#pr-29831) | [dns] Run dns_resolv_conf and migrate_dns tests on multi-ASIC DUTs | YatishSVC / Microsoft / High | Yes (incl. multi-ASIC) | **Approve**: skip removal plus per-ASIC backup fix | **12-13 sweep: CI now fails on current code (12-12)**; on the held [CI-fail list](#ci-fail-notices-65) |
 | [#29786](#pr-29786) | [crm] Move test_crm_nexthop_group routes off neighbor IPs | isiddeeq-cisco / Cisco / High | Partial (+ HW) | **Approve**: cisco-8000 before/after posted | No change |
 | [#27181](#pr-27181) | [qos] Skip DPC backplane ports in traditional buffer test | prabhataravind / Microsoft / Expert | No (+ author rerun) | **Approve**: matches product DPC design; has `automerge` | No new activity; now also labelled `Qualified-approval`, so it may merge on its own |
-| [#29828](#pr-29828) | [watermark]: Restore queue blocking scheduler after each case | lolyu / Microsoft / Expert | No (+ HW) | **Approve**: round 2 at `72acd60`: all round-1 items fixed (range keys, one queue key, tolerant restore); no PG-watermark HW run; coordinate with #29603 and #29827 | 12-13: brb [Comment (r2)](https://github.com/sonic-net/sonic-mgmt/pull/29828#pullrequestreview-6317182042) posted at `72acd60` |
 | [#29641](#pr-29641) | [docs/testplan] Add EVPN multihoming PTF test plan | srajarajendran / unknown / Unproven | N-A (doc) | **Approve**: land with or after #29067 | No change (companion #29067 has a [planned CI-fail notice](#ci-fail-notices-65)) |
-| [#27819](#pr-27819) | [Test Plan]: Add test plan for BMC graceful shutdown | weiguo-nvidia / Nvidia / Expert | N-A (doc) | **Approve**: Round-1 asks resolved; non-blocking: success cases should pin graceful_shutdown_timeout (upgrades keep 0) | **Your call: dismiss our 12-10 Request changes at `34d4f50`?** Today's round 2 is a Comment, which does not clear it; GitHub still shows CHANGES_REQUESTED, so it blocks merge |
-| [#29669](#pr-29669) | vpp: enable packet_trimming and test_cacl_application in t0-vpp | yue-fred-gao / Cisco / High | Yes | **Approve**: Hash-helper change reverted; six t0-vpp lines mirror t1-lag-vpp and passed gating t0-vpp run (0 fail) | **Your call: dismiss our 12-10 Request changes at `51aaf72`?** Today's round 2 is a Comment, which does not clear it; GitHub still shows CHANGES_REQUESTED, so it blocks merge |
-| [#23937](#pr-23937) | Add test_techsupport_ssd_dump to check ssd.dump | fzjalfred / Nvidia / High | Partial (Mellanox HW only) | **Approve**: Correct Nvidia-on-Nvidia coverage, product facts check out; ssd_size > 0 check can't fail (non-blocking) | New 12-11: brb Comment posted (round 1); no reply yet. yxieca's RC is DISMISSED with no approval; yxieca, liat-grozovik, dprital still need to approve |
-| [#25591](#pr-25591) | [memory utilization] Add SN6600 t0 and t1 HWSKUs to memory utilization dependence | AntonHryshchuk / Nvidia / Expert | No (vendor HW) | **Approve**: One-line own-vendor mapping of real SKUs to existing SN6600 thresholds; zebra two-tier note non-blocking | New 12-11: brb Comment posted (round 1); no reply yet. approval stale (illia-kotvitskyi on c849259); qualified approver needed on head |
-| [#25914](#pr-25914) | Adding support to Delta PSU 322285 in test_sensors | gshemesh2 / NVIDIA / Medium | No (vendor HW) | **Approve**: Raw PMBus labels match what buildimage generates for an unlisted PN; vendor-own-HW exception covers CI gap | New 12-11: brb Comment posted (round 1); no reply yet |
 | [#26158](#pr-26158) | [bgp]: Move ping neighbor skip to conditional mark | StormLiangMS / Microsoft / Expert | Partial (gate only) | **Approve**: Correct, minimal relocation of a long-standing skip to collection time; maintainer approved at head | New 12-11: brb Comment posted (round 1); no reply yet. mergeable_state blocked (likely CODEOWNERS wangxin/yxieca); squash must drop Copilot co-author and ADO URL |
 | [#26699](#pr-26699) | Fix asymmetric lower-bound margin for wm_pg_shared_lossy on SPC4 and later | AharonMalkin / Nvidia / High | No (vendor HW) | **Approve**: Narrow vendor-owned tolerance mirroring accepted upper margin; non-blocking ask for observed shortfall data | New 12-11: brb Comment posted (round 1); no reply yet. check qualified approver for tests/qos/files/mellanox/ (bot: 0 of 1 files) |
 | [#26808](#pr-26808) | [route] Skip IPv4 static route config-reload test on IPv6-only topology | yxieca / Microsoft / Expert | Partial (dual-stack t0 only) | **Approve**: Correct applicability skip (IPv4 test crashes on -v6- topos); _ipv6 companion keeps coverage; v6 branch unrun | New 12-11: brb Comment posted (round 1); no reply yet. Brad may choose to wait for a t0-isolated-v6 run first |
@@ -260,9 +257,6 @@ Approve, Reject and Get-another-opinion rows are also in [Your decisions](#your-
 
 | PR | Title | Author / Trust | CI runs test? | Verdict | Posted | Top finding |
 |----|-------|----------------|---------------|---------|--------|-------------|
-| [#23937](#pr-23937) | Add test_techsupport_ssd_dump to check ssd.dump | fzjalfred / Nvidia / High | Partial (Mellanox HW only) | Approve | Comment (r1) | Correct Nvidia-on-Nvidia coverage, product facts check out; ssd_size > 0 check can't fail (non-blocking) |
-| [#25591](#pr-25591) | [memory utilization] Add SN6600 t0 and t1 HWSKUs to memory utilization dependence | AntonHryshchuk / Nvidia / Expert | No (vendor HW) | Approve | Comment (r1) | One-line own-vendor mapping of real SKUs to existing SN6600 thresholds; zebra two-tier note non-blocking |
-| [#25914](#pr-25914) | Adding support to Delta PSU 322285 in test_sensors | gshemesh2 / NVIDIA / Medium | No (vendor HW) | Approve | Comment (r1) | Raw PMBus labels match what buildimage generates for an unlisted PN; vendor-own-HW exception covers CI gap |
 | [#26158](#pr-26158) | [bgp]: Move ping neighbor skip to conditional mark | StormLiangMS / Microsoft / Expert | Partial (gate only) | Approve | Comment (r1) | Correct, minimal relocation of a long-standing skip to collection time; maintainer approved at head |
 | [#26699](#pr-26699) | Fix asymmetric lower-bound margin for wm_pg_shared_lossy on SPC4 and later | AharonMalkin / Nvidia / High | No (vendor HW) | Approve | Comment (r1) | Narrow vendor-owned tolerance mirroring accepted upper margin; non-blocking ask for observed shortfall data |
 | [#26808](#pr-26808) | [route] Skip IPv4 static route config-reload test on IPv6-only topology | yxieca / Microsoft / Expert | Partial (dual-stack t0 only) | Approve | Comment (r1) | Correct applicability skip (IPv4 test crashes on -v6- topos); _ipv6 companion keeps coverage; v6 branch unrun |
@@ -271,9 +265,7 @@ Approve, Reject and Get-another-opinion rows are also in [Your decisions](#your-
 | [#27253](#pr-27253) | [bgp] Exclude supervisor no-op DUTs from prefix_list tests | xwjiang-ms / Microsoft / Expert | Partial (False path only) | Approve | Comment (r1) | Correct, harmless guard mirroring the CLI's supervisor skip; changes selection on no in-tree platform |
 | [#27298](#pr-27298) | tests/autorestart: improve test_supervisor_listener_syslog_reconnects robustness | xq9mend / unknown / Low | Yes | Approve | Comment (r1) | Correct one-assert tightening (listener PID unchanged) matching its Step 6 comment; CI green |
 | [#27321](#pr-27321) | [copp] Fix libssl-dev install conflict with FIPS libssl3t64 on trixie | AntonHryshchuk / NVIDIA / Expert | Partial (+ HW) | Approve | Comment (r1) | Sound fallback hardening with HW logs for changed block; description overstates reach (INCLUDE_FIPS, #27726) |
-| [#27819](#pr-27819) | [Test Plan]: Add test plan for BMC graceful shutdown | weiguo-nvidia / Nvidia / Expert | N-A (doc) | Approve | Comment (r2) | Round-1 asks resolved; non-blocking: success cases should pin graceful_shutdown_timeout (upgrades keep 0) |
 | [#28865](#pr-28865) | [conditional_mark] Remove stale vs t2 skip for non-existent gnmi/test_fr.py | YatishSVC / Microsoft / High | N-A (config) | Approve | Comment (r1) | Dead conditional-mark key for a module that never existed; removal un-skips nothing |
-| [#29669](#pr-29669) | vpp: enable packet_trimming and test_cacl_application in t0-vpp | yue-fred-gao / Cisco / High | Yes | Approve | Comment (r2) | Hash-helper change reverted; six t0-vpp lines mirror t1-lag-vpp and passed gating t0-vpp run (0 fail) |
 | [#29797](#pr-29797) | [wred] Clean up SRv6 static route after each test case | xixuej / NVIDIA / High | No (HW evidence ok) | Approve | Comment (r1) | Correct, minimal finalizer; `config route del` mirrors the add; HW evidence covers both files |
 | [#29801](#pr-29801) | [route]: Check staticroutebfd with a blackhole-only static route | yyynini / Microsoft / Expert | Yes (+ HW runs) | Approve | Comment (r1) | Decisive regression guard for staticroutebfd crash (#22344); fails pre-fix two ways; only doc nits |
 | [#29836](#pr-29836) | [ci/impacted_area]: Estimate new scripts' running time from other checkers | lolyu / Microsoft / Expert | Yes (own CI ran it) | Approve | Comment (r1) | Small, correct, validated on all 12 checkers in its own CI; latent skip-only near-0s estimate (non-blocking) |
@@ -617,22 +609,6 @@ _Same order as [Your decisions](#your-decisions) (the 43 rows that have briefs),
 
 [↑ back to your decisions](#your-decisions)
 
-<a id="pr-29828"></a>
-
-### [PR #29828](https://github.com/sonic-net/sonic-mgmt/pull/29828) — [watermark]: Restore queue blocking scheduler after each watermark test case
-- **Author / affiliation / trust:** lolyu / Microsoft / Expert
-- **➡ Recommendation:** **Approve.** Fixes the root cause (UC7 starved across cases) with before/after HW evidence.
-- **Type / complexity:** Bug fix (test infra) / Low, 1 file, +62/-24.
-- **Summary:** Applies the pir=1 blocking scheduler per case in `run_watermark_test()`, snapshots and restores each queue's scheduler in `finally`, and rolls back partial applies.
-- **Reviews:** Copilot only; its two inline threads addressed. **Matches description:** Yes (companion #29827 not linked). **Linked issues:** none.
-- **Conflicts / dups:** **Medium.** Open #29603 edits the same loop for VOQ queue keys; whichever lands second must keep the new restore paths on the VOQ key.
-- **CI runs the test?** No (`tests/watermark` skipped on VS). Arista-7050CX3 dualtor run: 8/8 vs 2/8 before. No run shown for `test_pg_shared_watermark`.
-- **Posted (non-blocking):** link #29827 and say if both must land together; range-keyed QUEUE SKUs; build the queue key once; a PG-watermark run; restore loop stops at first failure; stale docstring.
-- **Before merging:** coordinate with #29603; strip Copilot trailers.
-- **Since 12-10 (head moved):** we reviewed `b50f043`; head is now `72acd60` (12-11 02:12). lolyu says every item is addressed: #29827 linked (needed together only on active-standby dualtor), `_find_range_queue_scheduler()` fallback for range-keyed queues, queue key built once (one-line merge with #29603), per-queue restore that doesn't mask failures. Still no `test_pg_shared_watermark` HW run. Copilot: "approval recommended". The recommendation stands pending a look at the delta.
-
-[↑ back to your decisions](#your-decisions)
-
 <a id="pr-29641"></a>
 
 ### [PR #29641](https://github.com/sonic-net/sonic-mgmt/pull/29641) — [docs/testplan] Add EVPN multihoming PTF test plan
@@ -644,78 +620,6 @@ _Same order as [Your decisions](#your-decisions) (the 43 rows that have briefs),
 - **CI runs the test?** N-A (not a test).
 - **Posted:** no findings (CLI, `EVPN_ETHERNET_SEGMENT` handling, topology and all 13 case names checked).
 - **Before merging:** it documents files that exist only in unmerged #29067. An EVPN SME glance would help, given an Unproven author.
-
-[↑ back to your decisions](#your-decisions)
-
-<a id="pr-27819"></a>
-
-### [PR #27819](https://github.com/sonic-net/sonic-mgmt/pull/27819) — [Test Plan]: Add test plan for BMC graceful shutdown
-- **Author / affiliation / trust:** weiguo-nvidia / Nvidia / Expert
-- **➡ Recommendation:** **Approve.** Both round-1 asks are resolved and the plan matches the product source; one Minor precondition gap and Nits remain.
-- **Type / complexity:** New test plan (doc) / Low, 1 file, +225.
-- **Summary:** 10-case plan for BMC-driven graceful shutdown of the switch host: success, forced and failure outcomes, leak preemption and blocking, `shutdown-timeout` bounds, forensics. Automation is in #28078.
-- **Reviews:** our round-1 CHANGES_REQUESTED (34d4f50), both asks resolved; ediwibowo-msft COMMENTED, threads addressed; william8545 approved a stale commit; three reviews dismissed. **Matches description:** Yes. **Conflicts / dups:** none. **Linked issues:** none (#28078 is a PR).
-- **CI runs the test?** N-A — doc only; HW evidence belongs on #28078.
-- **Posted (non-blocking, round 2 on `7d243d4`):** pin `graceful_shutdown_timeout` in success cases (upgraded BMCs keep `0` → `timeout_zero`); TC3 `already_off` via Rack Manager `GRACEFUL_SHUT`; define TC5 "production value"; note where TC8 `POWER_CYCLE` and TC7 timing are covered.
-- **Before merging:** confirm ediwibowo-msft's threads resolved; 202611/202608 backport boxes ticked but those branches lack #923 (release managers' call).
-- **Note:** our round-1 CHANGES_REQUESTED still stands; a COMMENT doesn't clear it, so approve or dismiss it.
-
-[↑ back to your decisions](#your-decisions)
-
-<a id="pr-29669"></a>
-
-### [PR #29669](https://github.com/sonic-net/sonic-mgmt/pull/29669) — vpp: enable packet_trimming and test_cacl_application in t0-vpp
-- **Author / affiliation / trust:** yue-fred-gao / Cisco / High
-- **➡ Recommendation:** **Approve.** The bundled hash-helper change is fully reverted; the six remaining YAML lines are product-backed, mirror t1-lag-vpp and passed a gating t0-vpp run.
-- **Type / complexity:** CI test enablement / Low, 1 file, +6/-0.
-- **Summary:** Adds `cacl/test_cacl_application.py` and the four `packet_trimming/*` modules to the `t0-vpp` list in `.azure-pipelines/pr_test_scripts.yaml`.
-- **Reviews:** our round-1 CHANGES_REQUESTED (51aaf72), all items now moot; author confirmed the hash change was an unrelated experiment. **Matches description:** Yes. **Conflicts / dups:** none; merges cleanly. **Linked issues:** none (VPP skips tracked by sonic-buildimage#25789).
-- **CI runs the test?** Yes — gating t0-vpp Elastictest run on head: 74 tests, 36 pass, 38 skip, 0 fail.
-- **Posted (non-blocking, round 2 on `0493d09`):** all three round-1 items resolved; no new findings; squash with the first commit's message.
-- **Before merging:** no human approval yet; use the first commit's message, drop "Remove trailing space".
-- **Note:** our round-1 CHANGES_REQUESTED still stands; dismiss it or approve to clear it.
-
-[↑ back to your decisions](#your-decisions)
-
-<a id="pr-23937"></a>
-
-### [PR #23937](https://github.com/sonic-net/sonic-mgmt/pull/23937) — Add test_techsupport_ssd_dump to check ssd.dump
-- **Author / affiliation / trust:** fzjalfred / Nvidia / High
-- **➡ Recommendation:** **Approve.** Every product fact checks out against buildimage, and the presence assertion is a real regression guard. What's left is non-blocking.
-- **Type / complexity:** Test improvement / Low, 1 file, +17/-0.
-- **Summary:** `validate_dump_file_content()` now asserts that `dump/ssd.dump` is present and non-empty on Mellanox DUTs that have `/dev/nvme*` and `generate_ssd_dump` (covers sonic-utilities#4508).
-- **Reviews:** nhe-NV APPROVED at head. yxieca's RC was DISMISSED; its blocking items are resolved, but the title nit is still open. **Matches description:** Partial (title names a test function that doesn't exist; body says `/dev/nvme0`). **Conflicts / dups:** none. **Linked issues:** none.
-- **CI runs the test?** Partial. KVM runs `test_techsupport`, but the Mellanox-gated block never runs there. The vendor-own-hardware exception applies (author reports an SN4280 pass).
-- **Posted (non-blocking, round 1 on `70733d9`):** `ssd_size > 0` (`:456-457`) can't fail because status lines are always written, so assert on success-only output or drop the check; +1 to yxieca's title nit, and fix `/dev/nvme0` in the body.
-- **Before merging:** yxieca (dismissed RC, no approval), liat-grozovik and dprital have not approved. The qualified-approval bot shows 0 of 1 folders.
-
-[↑ back to your decisions](#your-decisions)
-
-<a id="pr-25591"></a>
-
-### [PR #25591](https://github.com/sonic-net/sonic-mgmt/pull/25591) — [memory utilization] Add SN6600 t0 and t1 HWSKUs to memory utilization dependence
-- **Author / affiliation / trust:** AntonHryshchuk / Nvidia / Expert
-- **➡ Recommendation:** **Approve.** One-line, own-vendor mapping of two real SKUs to the platform's existing thresholds; no blocking findings.
-- **Type / complexity:** Test framework data change (threshold mapping) / Low, 1 file, +1/-1.
-- **Summary:** Adds `Mellanox-SN6600_LD-P64O128C2` and `Mellanox-SN6600_LD-P128C2` to `HWSKU["Mellanox-SN6600"]` in `memory_utilization_dependence.json`, so they use SN6600 FRR thresholds instead of COMMON.
-- **Reviews:** illia-kotvitskyi APPROVED on c849259 (stale); AharonMalkin DISMISSED; dprital merge ping unanswered. **Matches description:** Yes (zebra side effect undisclosed). **Conflicts / dups:** none. **Linked issues:** none.
-- **CI runs the test?** No; KVM HWSKUs never match. Vendor-own-hardware exception applies; author reports 202605/202611 passing, no logs.
-- **Posted (non-blocking, round 1 on `26e4aa8`):** SN6600 `frr_zebra` block lacks `memory_increase_fail_threshold`, so zebra growth check becomes single-tier fail on these SKUs (intended?); `V320P48C2` missing and `V448P16C2` listed but nonexistent.
-- **Before merging:** approval is stale and mergeable_state=blocked; a qualified approver must approve the head; both reviewers are Nvidia.
-
-[↑ back to your decisions](#your-decisions)
-
-<a id="pr-25914"></a>
-
-### [PR #25914](https://github.com/sonic-net/sonic-mgmt/pull/25914) — Adding support to Delta PSU 322285 in test_sensors
-- **Author / affiliation / trust:** gshemesh2 / NVIDIA / Medium
-- **➡ Recommendation:** **Approve.** The raw labels are exactly what `psu_sensors_conf_updater` writes for a PN missing from `psu_sensors.json`. The schema matches the consumer, and two approvals are already in.
-- **Type / complexity:** Test improvement (coverage gap) / Low, 1 file, +33/-0.
-- **Summary:** Adds a `"322285"` Delta PSU entry to `sensors_utils/psu_data.yaml` with raw PMBus hwmon paths, so `test_sensors` passes on msn2700 DUTs that have this PSU.
-- **Reviews:** AntonHryshchuk and bpar9 APPROVED at head; no threads. **Matches description:** Yes. **Conflicts / dups:** append conflict with #28211 (different PSU). **Linked issues:** none.
-- **CI runs the test?** No. It's skipped on VS. The vendor-own-hardware exception applies (author states a pass on master and 202611; no `sensors` output posted).
-- **Posted (non-blocking, round 1 on `bdf3719`):** is a buildimage label block for 322285 planned? Adding one would break this entry. Nit: the `Tested for 202605 branch` label has no 202605 result.
-- **Before merging:** the qualified-approval bot shows 0/1 files.
 
 [↑ back to your decisions](#your-decisions)
 
