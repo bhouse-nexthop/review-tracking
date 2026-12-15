@@ -242,3 +242,4 @@ Part of the review-tracking policy — see [POLICY.md](POLICY.md) for scope, def
   hunks that deviate from the pattern need evidence. Prompted by #28833.
 - **2026-12-15** — Rule 11b: SmartSwitch PRs (DPU, DASH, SmartSwitch HA) are approve-only; we are not authorized to merge them. `sweep.py --merge` refuses them and logs `smartswitch_handoff`. Also: `--merge --apply` enqueues in the merge queue when the branch requires it.
 - **2026-12-15** — §10: `review-findings.md` is current state only. No dated notes, batch narratives, merged/resolved lists or past-event cell text; regenerate it from current state each time.
+- **2026-12-15** — Rule 8: an approval Brad asks for is a bare APPROVE review with an empty body. No brb identity line and no approval summary: a bot write-up on Brad's own approval makes it look like no human looked. The reasoning stays in the brief and `review-findings.md`.

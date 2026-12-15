@@ -147,33 +147,18 @@ only nudge authors and surface state, they never render a positive verdict.)
     a commit is bot/AI-authored (author email is a Copilot/bot `users.noreply`), the
     PR author is the accountable human: drop the bot co-author line and carry the PR
     author's `Signed-off-by` (their commit email, or the GitHub `<id>+<login>@users.
-    noreply.github.com` fallback if none). Note in the approval summary that the
-    commit was AI-authored.
+    noreply.github.com` fallback if none). Note in the brief that the commit was
+    AI-authored.
   - Do not invent test/verification claims.
 - **Rebase case:** each preserved commit keeps its own message + signoff; we
   don't rewrite individual commit messages (if one is inadequate, that's a
   Rule 9 comment, not a block).
-- **Approval summary comment (required whenever we approve).** When we approve a
-  PR, post a short comment (opening with the brb identity line, see
-  [deep-review.md](deep-review.md)) recording **how we reached that conclusion**, so the
-  rationale is on the public record and others can see what our approval did (and
-  didn't) rest on. Include:
-  1. **PR type** — bug fix / feature / new test / test improvement / backport / doc.
-  1b. **Backport requests (information only)**: if a `Request for <branch>
-     branch` label is present and our review found the change does **not**
-     apply to that branch (code path absent there, depends on newer-only
-     functionality), say so in one line for the release managers. Never as a
-     label (see below).
-  2. **Did CI actually run the test and pass?** — the crucial item. If **yes**,
-     say so and name the job/topology (e.g. "exercised on the t1-lag-vpp PR-gate
-     job"). If CI does **not** exercise the test (Rule 4 field 9b — hardware-only,
-     skipped topology, etc.), **say that explicitly** and state how we gained
-     confidence instead (depth of code review, the author's hardware run, etc.).
-  3. A one-line rationale (e.g. "simple None-guard bug fix", "adds isolated new
-     test coverage") and any caveats.
-  Keep it brief. This is what makes an approval auditable and stops a misleading
-  green check from being mistaken for validation. (The summary lives on the PR;
-  GitHub records the approval — no ledger entry needed.)
+- **Approvals are bare (Brad, 2026-12-15).** When Brad tells us to approve, post
+  a plain GitHub APPROVE review with an empty body: no brb identity line, no
+  summary, no rationale. A bot-style write-up on an approval makes it look like
+  no human looked at the PR. The reasoning (PR type, whether CI ran the test, how
+  we gained confidence, caveats) stays in the brief and `review-findings.md`; the
+  brb review rounds before approval are the public record of what was checked.
 - **Backport branch labels are the release managers' call — NEVER touch them.**
   SONiC tracks backports with `Request for <branch> branch` →
   `Approved for <branch> branch` / `Reject for <branch> branch` labels (the
@@ -183,13 +168,12 @@ only nudge authors and surface state, they never render a positive verdict.)
   `Request for …` label, on any PR, for any reason: not on approval, not on
   merge, not because the author asked us to, and not when the backport looks
   obviously right. If an author asks us to approve a backport, point them to
-  the release managers. Our only input is the one-line applicability note in the
-  approval summary (1b above), and only when the review actually found a
-  problem. `sweep.py --branch-eval <PR>` lists the requested branches for that
+  the release managers. Our only input is a one-line applicability note in a brb
+  review, and only when the review actually found a problem. `sweep.py --branch-eval <PR>` lists the requested branches for that
   note. It never applies labels.
 - **Remove from tracking once approved.** As soon as we approve a PR, it **drops
   out of `review-findings.md`** (the single human doc) — see §10. We don't keep
-  stale "approved"/"merged" rows; the approval summary comment, GitHub's record, and
+  stale "approved"/"merged" rows; GitHub's record, the ledger and
   git history preserve anything we'd ever need.
 - **On merge:** run the close-on-merge step (Rule 6) for linked issues and
   record a `merge` ledger entry (detail = method + resulting commit/PR).

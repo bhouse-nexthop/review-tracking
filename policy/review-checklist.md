@@ -250,7 +250,7 @@ Part of the review-tracking policy — see [POLICY.md](../POLICY.md) for scope, 
     the issue and whether it still reproduces (next red flag), and what the
     skip/xfail hides. The default answer is still "fix it". The agent never
     recommends Approve on such a PR. Only an explicit human decision lets one
-    through, and the approval summary records that decision.
+    through, and the ledger records that decision.
   - **Removing a skip/xfail** (re-enabling a test) is welcome; review it as a
     normal change.
   - **Reply template:** "This skips/xfails `<test>` on `<target>` rather than

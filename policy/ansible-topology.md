@@ -40,4 +40,4 @@ topologies, so a green check says little.
   release managers before review.)
 - **Merge:** `sweep.py --merge` refuses any PR touching `ansible/` unless
   `--topology-validated` is passed, which the agent only passes once the evidence
-  above is recorded in the approval summary.
+  above is recorded in the brief and ledger.

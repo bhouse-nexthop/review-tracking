@@ -22,12 +22,10 @@ Chassis-related PRs (and their linked issues) are owned by the chassis team.
   the chassis team's: we review it and never merge it.
 - **We may:** deep-review, post review comments, request changes, and run the
   autonomous hygiene nudges (conflict ping, `/azp run`, CI-fail, commit-message).
-  If a human tells us to approve one, we post the APPROVE review and the approval
-  summary comment.
+  If a human tells us to approve one, we post a bare APPROVE review (Rule 8).
 - **We never merge it** — not even with every precondition met. "Approve ⇒ merge"
   (Rule 8) does **not** apply: approval is our review verdict, and the merge is
-  the chassis team's call. Say so in the approval summary ("merge left to the
-  chassis team"). `sweep.py --merge` refuses chassis PRs.
+  the chassis team's call. `sweep.py --merge` refuses chassis PRs.
 - **We don't close their linked issues** (Rule 6) — that's the chassis team's call.
 - In `review-findings.md`, tag these rows **[chassis]**. Once we've approved one,
   the merge refusal records `chassis_handoff`, which keeps it out of the findings
@@ -41,8 +39,8 @@ We are not authorized to merge SmartSwitch PRs (DPU, DASH, SmartSwitch HA).
   `smart_switch`, `dpu`, `dash`, or an `ha/` directory (`tests/ha/`,
   `tests/common/ha/`). `sweep.py` flags these with `SMARTSWITCH_RE`.
 - **We may** do everything Rule 11 allows: review, request changes, nudges, and,
-  when a human says to, post the APPROVE review with the approval summary. Say in
-  the summary that the merge is left to the SmartSwitch maintainers.
+  when a human says to, post a bare APPROVE review (Rule 8). The merge is left to the
+  SmartSwitch maintainers.
 - **We never merge it.** `sweep.py --merge` refuses it and, once we've approved,
   records `smartswitch_handoff`, which keeps it out of the merge-pending retry.
   There is no override flag; if the heuristic misfires, a human merges by hand.
