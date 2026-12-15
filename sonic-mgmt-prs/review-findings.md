@@ -2,7 +2,7 @@
 
 This page lists the sonic-net/sonic-mgmt PRs that are waiting on Brad, as they stand now. PRs waiting on an author or another party are not listed. Each decision row links to its brief below; the full reasoning is in that PR's `synthesis.md`. Recommendations weigh whether the diff matches the description, complexity, **author trust** (§8.1), and **whether CI actually runs the test** (a green check on a skipped test proves nothing). _"Approve" is internal decision support. We never post an approval until Brad says "approve #N"._ History lives in `actions.jsonl` and git.
 
-**Tally:** [Statistics](#statistics) · [Your decisions](#your-decisions) 6 (Approve 5, Reject 1) · [Approved, not merged yet](#approved-not-merged-yet) 9 · [Replies waiting on you](#replies-waiting-on-you) 6 · [Escalations](#escalations) 7 · [Research](#research-on-your-request) 3
+**Tally:** [Statistics](#statistics) · [Your decisions](#your-decisions) 6 (Approve 5, Reject 1) · [Approved, not merged yet](#approved-not-merged-yet) 9 · [Replies waiting on you](#replies-waiting-on-you) 6 · [Escalations](#escalations) 7
 
 ## Statistics
 
@@ -92,23 +92,6 @@ Conflicting for over 14 days after our ping. "Last author activity" is the autho
 | [#20331](https://github.com/sonic-net/sonic-mgmt/pull/20331) | Fixing an issue in outer IPv6 VxLAN hash tests | mramezani95 | 2025-08-19 | Close |
 | [#21144](https://github.com/sonic-net/sonic-mgmt/pull/21144) | test_container_autorestart: ensure database container is covered | qiluo-msft | 2025-12-29 | Close: deepak-singhal0408 says database autorestart won't be supported |
 | [#21925](https://github.com/sonic-net/sonic-mgmt/pull/21925) | fix the issue with skip_yang usage Issue 21923 | aronovic | 2026-01-15 | Close |
-
-## Research on your request
-
-- **Why approved PRs with auto-merge sit at BLOCKED.**
-  - Cause: a required check has no result on heads pushed before that check became required. Both EasyCLA and Semgrep are required on master; EasyCLA most likely became required between 2026-09-08 and 2026-09-22. GitHub shows such a PR as BLOCKED with no failing check.
-  - Qualified-approval coverage is not a merge gate: #29580 merged with only our approval.
-  - Fix for a missing EasyCLA result: comment `/easycla`.
-  - Fix for a missing Semgrep run: update the branch from master. On a fork PR, GitHub then holds the Semgrep and CodeQL workflows at `action_required` until a maintainer approves each run. Our approval stayed on the new head.
-  - EasyCLA FAILURE means the author hasn't signed the CLA; `/easycla` can't fix that. Each sweep asks those authors once to sign.
-  - The full steps are in `policy/merge.md` ("Merge queue: check, fix, merge").
-- **[#29641](https://github.com/sonic-net/sonic-mgmt/pull/29641) (EVPN multihoming PTF test plan) against our EVPN suites.** Full report: `~/.cache/review-tracking/975226037316/29641/evpn-suite-compare.md`.
-  - No collisions with upstream #28581 (`tests/vxlan/`) or internal private-sonic-mgmt `tests/evpn/`: files, fixtures, CLI options, VLAN/VNI ranges and topologies are all distinct.
-  - Internal private-sonic-mgmt master already has EVPN-MH tests (`tests/vxlan/test_vxlan_evpn_mh*.py`, not upstream). They cover most of the plan's cases (TC1/2, 5, 6, 8, 11, parts of 7, 10, 13); not TC9 (two of three uplinks lost) or TC12 (config reload).
-  - MAC sync mode: the plan calls FPM "future", but FPM sync is on master (sonic-swss#4857, sonic-buildimage#29312). It is selectable and the default is still `kernel`; `L3EvpnMH` always uses FPM. Our private images refuse an ES in kernel mode, so #29067's default run can't work on them.
-  - There are three copies of a MAC-sync-mode helper (#28581, #29067, internal); a shared `tests/common` helper would be better.
-  - [Our comment on #29641](https://github.com/sonic-net/sonic-mgmt/pull/29641#issuecomment-7737765476) asks for FPM coverage and which image produced the results, and offers to share #28581's helper.
-- **`/tmp/from_t1.json` race (candidate issue).** `ARP_RESPONDER_DEFAULT_CONFIG` is written on the sonic-mgmt host and shared across concurrent runs; 6 test files use it. The `/tmp/arp_responder_acl.ready` marker is not affected: it lives on the PTF container, which is per testbed.
 
 ## Briefs
 
