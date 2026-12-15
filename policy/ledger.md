@@ -13,7 +13,7 @@ Every action is appended to `<repo>/actions.jsonl`, one JSON object per line:
 {"pr": 21144, "action": "ci_fail_notify","date": "2026-06-24", "detail": "<comment url>"}
 ```
 
-Action types: `conflict_ping`, `azp_run`, `easycla_run` (`/easycla` re-trigger), `branch_update` (update-branch from master on Brad's instruction), `cla_fail_notify` (ask the author to sign the CLA, once per PR), `ci_fail_notify`, `deep_review`,
+Action types: `conflict_ping`, `azp_run`, `easycla_run` (`/easycla` re-trigger), `branch_update` (update-branch from master on Brad's instruction), `cla_fail_notify` (ask the author to sign the CLA, once per PR), `workflow_approve` (approve a fork PR's held Actions run), `ci_fail_notify`, `deep_review`,
 `escalate`, `issue_close`, `misleading_flag`, `commit_msg_notice`, `merge`,
 `changes_requested`, `evidence_request`, `opinion_request`, `participant_ask` /
 `participant_cleared` (Rule 8 precondition 6), `chassis_handoff` / `chassis_override` (Rule 11), `smartswitch_handoff` (Rule 11b), `pr_close` (closing a PR on Brad's explicit instruction only),
