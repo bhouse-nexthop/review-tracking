@@ -1058,9 +1058,19 @@ def merge_pr(pr, apply, topology_validated=False, not_chassis=None, participant_
                                capture_output=True, text=True)
             if q.returncode != 0:
                 sys.stderr.write(q.stderr); raise SystemExit("enqueue failed")
+            # gh enables auto-merge instead of enqueuing when GitHub still reports
+            # the PR as BLOCKED (e.g. a required code-owner review). Say which.
+            st = gh_json(["pr", "view", str(pr), "-R", REPO, "--json",
+                          "mergeStateStatus,autoMergeRequest"]) or {}
+            qd = gh_json(["api", "graphql", "-f", "query={repository(owner:\"%s\",name:\"%s\")"
+                          "{pullRequest(number:%d){isInMergeQueue}}}" % (*REPO.split("/"), pr)]) or {}
+            queued = (((qd.get("data") or {}).get("repository") or {}).get("pullRequest") or {}).get("isInMergeQueue")
+            how = ("merge queue (queued)" if queued else
+                   f"auto-merge enabled, not queued (mergeStateStatus={st.get('mergeStateStatus')})")
             append_ledger({"pr": pr, "action": "merge", "date": today(), "sha": d["headRefOid"],
-                           "detail": f"merge queue (queued): {subject}"})
-            print(f"  QUEUED (#{pr}) in the merge queue. Run --close-issues {pr} once it lands.")
+                           "detail": f"{how}: {subject}"})
+            print(f"  {'QUEUED' if queued else 'AUTO-MERGE ON, NOT QUEUED'} (#{pr}): {how}. "
+                  f"Run --close-issues {pr} once it lands.")
             return
         sys.stderr.write(out.stderr); raise SystemExit("merge failed")
     if not merged:
