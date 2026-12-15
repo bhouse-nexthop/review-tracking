@@ -8,9 +8,7 @@
 
 The repo merges only through the merge queue, so `sweep.py --merge --apply` now enqueues there, and logs whether GitHub queued the PR or only turned on auto-merge.
 
-**Merged:** #29573 (skip Redfish CACL checkpoint setup on non-BMC DUTs), #29580 (IPv6 subnet decap route `add` → `replace`), #29585 (wait for the ACL test's ARP responder), #29774 (management VRF tests on VPP), #27126 (po2vlan teardown runs even if reload fails), #29582 (logrotate test flushes permanent neighbors), #29605 (FDB MAC-move ARPs to the VLAN MAC), #29512 (link-flap memory check ignores FRR buffer data; closed #29629), #29648 (HFT test with several object types), #29827 and #29828 (dualtor mux setup and watermark scheduler restore; re-reviewed at their new heads).
-
-**In the merge queue:** #26699 (SPC4+ lower-bound margin for wm_pg_shared_lossy), #27184 (cache EosHost.is_multiagent), #27321 (copp nano install skips libssl-dev on FIPS), #29801 (staticroutebfd blackhole-only route check).
+**Merged:** #29573 (skip Redfish CACL checkpoint setup on non-BMC DUTs), #29580 (IPv6 subnet decap route `add` → `replace`), #29585 (wait for the ACL test's ARP responder), #29774 (management VRF tests on VPP), #27126 (po2vlan teardown runs even if reload fails), #29582 (logrotate test flushes permanent neighbors), #29605 (FDB MAC-move ARPs to the VLAN MAC), #29512 (link-flap memory check ignores FRR buffer data; closed #29629), #29648 (HFT test with several object types), #29827 and #29828 (dualtor mux setup and watermark scheduler restore; re-reviewed at their new heads), #26699 (SPC4+ lower-bound margin for wm_pg_shared_lossy), #27184 (cache EosHost.is_multiagent), #27321 (copp nano install skips libssl-dev on FIPS), #29801 (staticroutebfd blackhole-only route check).
 
 **Auto-merge on, not yet queued.** GitHub reports these blocked, most likely awaiting a qualified or CODEOWNERS approver. They queue themselves when it lands:
 - #25914 (Delta PSU 322285 sensors entry)
