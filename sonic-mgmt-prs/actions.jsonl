@@ -1798,3 +1798,4 @@
 {"pr": 28600, "action": "correction", "date": "2026-12-15", "detail": "deleted participant_ask 7742864030: bingwang-ms's approval was push-dismissed with the PR diff unchanged (Rule 8.6)", "ts": "2026-12-15T21:05:57Z"}
 {"pr": 29669, "action": "correction", "date": "2026-12-15", "detail": "deleted participant_ask 7747096430: dypet's and aaronber0614's approvals were push-dismissed with the PR diff unchanged (Rule 8.6)", "ts": "2026-12-15T21:05:57Z"}
 {"pr": 28600, "action": "merge", "date": "2026-12-15", "sha": "ebc0fa5f028db2d1acb98a4718a44348bdc6cc7b", "detail": "merge queue (queued): [copp]: Read UDLD fanout platform only on SONiC fanouts", "ts": "2026-12-15T21:13:26Z"}
+{"pr": 29669, "action": "merge", "date": "2026-12-15", "sha": "291a9e05575989b51e04260b2f3ff4790389666b", "detail": "merge queue (queued): vpp: enable packet_trimming and test_cacl_application in t0-vpp", "ts": "2026-12-15T21:20:40Z"}
