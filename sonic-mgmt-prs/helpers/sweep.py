@@ -550,7 +550,30 @@ def fetch_prs():
 
 
 def resolved_mergeable(d):
-    return d.get("mergeable", "UNKNOWN")
+    """GitHub computes `mergeable` lazily: the first query returns UNKNOWN and starts
+    the computation. Re-poll a few times (§4 step 2) so the PR is classified this
+    cycle instead of being skipped."""
+    m = d.get("mergeable", "UNKNOWN")
+    pr = d.get("number")
+    tries = 0
+    while m == "UNKNOWN" and pr and tries < 3:
+        tries += 1
+        time.sleep(3 * tries)
+        m = (gh_json(["pr", "view", str(pr), "--repo", REPO, "--json", "mergeable"]) or {}).get("mergeable", "UNKNOWN")
+    d["mergeable"] = m
+    return m
+
+
+AZP_REFUSED = "will not run the associated pipelines"
+
+
+def azp_refused_since(pr, since_ts):
+    """True if Azure Pipelines replied to a /azp run after since_ts by refusing it
+    ("...because the pull request was updated after the run command was issued").
+    Old PRs hit this when GitHub rebuilds the test-merge ref; a second /azp run works."""
+    cs = gh_json(["api", f"repos/{REPO}/issues/{pr}/comments?per_page=100", "--jq",
+                  '[.[]|select(.user.login=="azure-pipelines[bot]")|{created_at,body}]']) or []
+    return any(c.get("created_at", "") > since_ts and AZP_REFUSED in (c.get("body") or "") for c in cs)
 
 
 def days_since(iso_date):
@@ -758,8 +781,14 @@ def classify_and_plan(detail, ledger):
             # Without this the PR never enters Rules 2-5 and sits untouched forever.
             sha = d.get("headRefOid", "")
             tag = f"no-ci:{sha[:12]}"
-            if any(e["pr"] == pr and e["action"] == "azp_run" and (e.get("detail") or "").startswith(tag)
-                   for e in ledger):
+            runs = [e for e in ledger if e["pr"] == pr and e["action"] == "azp_run"
+                    and (e.get("sha") == sha or (e.get("detail") or "").startswith(tag))]
+            retried = any("azp-retry" in (e.get("detail") or "") for e in runs)
+            if runs and not retried and azp_refused_since(pr, max(e.get("ts", "") for e in runs)):
+                # Azure refused the run (PR "updated" after the command); one retry per head.
+                row["action"] = "azp_run"; row["detail_tag"] = f"{tag} azp-retry:"
+                row["reason"] = "Rule 2b: Azure refused our /azp run; retry once"
+            elif runs:
                 row["action"] = "none"; row["reason"] = f"Rule 2b: no CI; /azp run already posted for {sha[:12]}"
             else:
                 row["action"] = "azp_run"; row["detail_tag"] = tag
@@ -1087,7 +1116,7 @@ def stats_table():
         if mine == "CHANGES_REQUESTED":
             return "Changes requested by us"
         if mine == "COMMENTED":
-            return "Reviewed by us, awaiting your decision"
+            return "Our latest review is a comment"
         if n.get("isDraft"):
             return "Draft, not reviewed"
         if n.get("mergeable") == "CONFLICTING":
@@ -1100,7 +1129,7 @@ def stats_table():
             return "No CI run, not reviewed"
         return "Ready for review"
     order = ["In the merge queue", "Approved by us, merge held",
-             "Reviewed by us, awaiting your decision", "Changes requested by us",
+             "Our latest review is a comment", "Changes requested by us",
              "Ready for review", "CI running, not reviewed", "CI failing, not reviewed",
              "No CI run, not reviewed", "Merge conflict, not reviewed", "Draft, not reviewed"]
     from collections import Counter
@@ -1142,6 +1171,11 @@ def merge_pr(pr, apply, topology_validated=False, not_chassis=None, participant_
         d["mergeable"] = d2.get("mergeable", "UNKNOWN")
     ci, _ = ci_state(d.get("statusCheckRollup"))
     ledger = load_ledger()
+    # Brad said "approve, don't merge": a merge_hold entry stops every merge path,
+    # including the sweep's merge-pending retries.
+    if any_action(ledger, pr, "merge_hold"):
+        print(f"#{pr}: NOT merging — merge_hold (approve only, on Brad's instruction)")
+        return
     miss = []
     if d.get("reviewDecision") != "APPROVED":
         miss.append(f"reviewDecision={d.get('reviewDecision')} (need human APPROVED)")

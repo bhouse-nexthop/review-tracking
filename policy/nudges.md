@@ -28,8 +28,16 @@ Part of the review-tracking policy — see [POLICY.md](../POLICY.md) for scope, 
   untouched forever (seen 2026-12-11: 22 such PRs, most last pushed in 2025).
 - **Action:** post `/azp run`; record `azp_run` with detail `no-ci:<sha12> <url>`.
   Next sweep it resolves to PENDING, Rule 3/5 or Rule 4 like any other PR.
-- **No repeats:** if CI still doesn't appear on the same head, stay silent; a new
-  push (new SHA) allows one more.
+- **One retry when Azure refuses.** On old PRs Azure Pipelines often replies "will
+  not run the associated pipelines, because the pull request was updated after the
+  run command was issued", even though nothing changed (GitHub rebuilt the
+  test-merge ref). A second `/azp run` starts the pipeline. The sweep checks for
+  that reply and retries once per head (`azp_run` detail `... azp-retry: <url>`).
+- **No repeats otherwise:** if CI still doesn't appear on the same head, stay
+  silent; a new push (new SHA) allows one more.
+- **UNKNOWN mergeability isn't a skip.** GitHub computes `mergeable` lazily; the
+  sweep re-polls a PR that reads UNKNOWN before classifying it (§4 step 2), so
+  old PRs aren't left out of Rule 2b.
 
 ### Rule 3 — Clean + failing CI → re-run ONLY if the failure is stale; else ask to fix
 - **Trigger:** `MERGEABLE`, CI = FAIL.

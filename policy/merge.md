@@ -113,6 +113,11 @@ only nudge authors and surface state, they never render a positive verdict.)
   Qualified-approval coverage (the mssonicbld comment) is **not** a merge gate:
   #29580 merged on our approval alone. Don't wait on it.
 
+- **Approve only, no merge.** When Brad says "approve but don't merge #N", record
+  a `merge_hold` ledger entry with the approval. Every merge path, including the
+  sweep's merge-pending retry, checks it and refuses. A note in the approval's
+  detail text is not enough.
+
 - **Finding a cross-company reviewer (for our own PRs).** When a NextHop-authored
   PR lacks a non-NextHop approval, don't just wait — proactively line up a
   suitable external reviewer: someone who has **previously contributed to / has
