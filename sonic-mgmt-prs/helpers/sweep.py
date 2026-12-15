@@ -1022,6 +1022,50 @@ def is_bot_command(body):
     return bool(b) and b.startswith("/") and "\n" not in b
 
 
+def _pr_patch(base, sha):
+    """The PR's own change at <sha>: {file: its added/removed lines}, against
+    the merge base with <base>. Merges from master don't change it."""
+    cmp = gh_json(["api", f"repos/{REPO}/compare/{base}...{sha}"]) or {}
+    out = {}
+    for f in cmp.get("files") or []:
+        body = "\n".join(l for l in (f.get("patch") or "").splitlines()
+                         if l[:1] in "+-")   # the PR's own lines; context moves with master
+        out[f.get("filename")] = (f.get("status"), body)
+    return out
+
+
+def push_dismissed_approvals(pr, d):
+    """login -> True for a participant whose approval GitHub auto-dismissed on a push
+    (no dismissal message) when the PR's own diff is unchanged since that approval,
+    e.g. the author only merged master in. Such an approval still counts (Brad,
+    2026-12-15, #28600)."""
+    events = gh_json(["api", "--paginate", f"repos/{REPO}/issues/{pr}/events"]) or []
+    dismissed = {}
+    for e in events:
+        if e.get("event") != "review_dismissed":
+            continue
+        dr = e.get("dismissed_review") or {}
+        if (dr.get("state") or "").lower() == "approved" and not dr.get("dismissal_message"):
+            dismissed[dr.get("review_id")] = True
+    if not dismissed:
+        return {}
+    reviews = gh_json(["api", "--paginate", f"repos/{REPO}/pulls/{pr}/reviews"]) or []
+    base = d.get("baseRefName") or "master"
+    head = d.get("headRefOid") or ""
+    head_patch, out = None, {}
+    for rv in sorted(reviews, key=lambda r: r.get("submitted_at") or ""):
+        who = ((rv.get("user") or {}).get("login") or "").lower()
+        if rv.get("state") in ("COMMENTED", "PENDING"):
+            continue
+        if rv.get("id") in dismissed and rv.get("commit_id"):
+            if head_patch is None:
+                head_patch = _pr_patch(base, head)
+            out[who] = bool(head_patch) and _pr_patch(base, rv["commit_id"]) == head_patch
+        else:
+            out[who] = False
+    return {w: True for w, ok in out.items() if ok}
+
+
 def unapproved_participants(pr, d, ledger=()):
     """Rule 8 precondition 6. Returns [(login, why)] for humans other than the author
     and us who reviewed or commented (incl. inline line comments) and either
@@ -1059,10 +1103,19 @@ def unapproved_participants(pr, d, ledger=()):
         if e.get("pr") == pr and e.get("action") == "participant_cleared":
             who = (e.get("detail") or "").split(":")[0].strip().lower()
             cleared[who] = max(cleared.get(who, ""), e.get("ts", ""))
-    out = []
+    out, push_ok = [], None
     for w in sorted(last_said):
         if not w or w in (author, REVIEWER.lower()) or w in bots or is_bot(w):
             continue
+        if latest.get(w) == "DISMISSED":
+            if push_ok is None:
+                push_ok = push_dismissed_approvals(pr, d)
+            if push_ok.get(w):
+                # Approval auto-dismissed by a push that left the PR's diff unchanged.
+                approved_at[w] = max(approved_at.get(w, ""),
+                                     *[rv.get("submittedAt") or "" for rv in (d.get("reviews") or [])
+                                       if ((rv.get("author") or {}).get("login") or "").lower() == w])
+                latest = dict(latest, **{w: "APPROVED"})
         if latest.get(w) != "APPROVED":
             # A human can clear a participant whose comments aren't review
             # concerns (e.g. only a backport request); a later comment blocks again.

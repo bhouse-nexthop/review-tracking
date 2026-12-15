@@ -60,6 +60,11 @@ only nudge authors and surface state, they never render a positive verdict.)
      hand-off: the PR returns to us when they respond.
      We never merge over another participant's silence, and never because their
      comment "looks addressed" to us.
+     **An approval GitHub dismissed on a push still counts** when the PR's own
+     diff (its added and removed lines against the merge base) is the same at
+     the head as at the approved commit, e.g. the author only merged master in.
+     Only an automatic dismissal qualifies; one dismissed by hand with a message
+     doesn't (Brad, 2026-12-15, #28600). `sweep.py` checks this.
      **A comment after approving also blocks.** If a participant comments
      (top-level, inline, or a COMMENTED review) **after** their latest APPROVED
      review, the gate blocks until a **human** reads it and clears it with
