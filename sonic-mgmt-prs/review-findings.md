@@ -2,7 +2,7 @@
 
 This page lists the sonic-net/sonic-mgmt PRs that are waiting on Brad, as they stand now. PRs waiting on an author or another party are not listed. Each decision row links to its brief below; the full reasoning is in that PR's `synthesis.md`. Recommendations weigh whether the diff matches the description, complexity, **author trust** (§8.1), and **whether CI actually runs the test** (a green check on a skipped test proves nothing). _"Approve" is internal decision support. We never post an approval until Brad says "approve #N"._ History lives in `actions.jsonl` and git.
 
-**Tally:** [Your decisions](#your-decisions) 30 (Approve 27 · Get another opinion 1 · Needs human decision 2) · [Approved, not merged yet](#approved-not-merged-yet) 16 · [People responded](#people-responded) 43 · [Held mechanical posts](#held-mechanical-posts) 97 (57 CI-fail · 1 conflict ping · 9 escalations · 30 `/azp run`s; plus 40 infra holds) · [Research](#research-on-your-request) 3
+**Tally:** [Your decisions](#your-decisions) 14 (Approve 11 · Get another opinion 1 · Needs human decision 2) · [Approved, not merged yet](#approved-not-merged-yet) 24 · [People responded](#people-responded) 43 · [Held mechanical posts](#held-mechanical-posts) 97 (57 CI-fail · 1 conflict ping · 9 escalations · 30 `/azp run`s; plus 40 infra holds) · [Research](#research-on-your-request) 3
 
 ## Your decisions
 
@@ -12,22 +12,6 @@ This page lists the sonic-net/sonic-mgmt PRs that are waiting on Brad, as they s
 |----|-------|----------------|---------------|------------------|-------|
 | [#29641](#pr-29641) | [docs/testplan] Add EVPN multihoming PTF test plan | srajarajendran / unknown / Unproven | N-A (doc) | **Approve**: land with or after #29067 | Our comment asks for FPM coverage and which image produced the results; no reply. Companion #29067 fails DCO. No other reviews |
 | [#28328](#pr-28328) | Add tests to verify BGP Withdrawal of static route when associated interface is down | sridhartalari / Cisco / Low | Yes (t0; + sim run) | **Needs re-review before approval**: decisive static-route BGP-withdraw tests that KVM t0 CI runs | **Head moved since our review; needs re-review.** The author says `1057e01` fixes both our items. **EasyCLA fails**: the author hasn't signed the CLA; we asked, no reply |
-| [#29061](#pr-29061) | Fix bgmon for masic platforms | rawal01 / Nokia / High | Partial (single-ASIC only; + HW) | **Approve**: per-ASIC bgpmon calls match the per-namespace model; coordinate with #29832 (open) | No other reviews |
-| [#29174](#pr-29174) | [gnmi] Reset start limit before CONFIG_DB VRF restoration | mssonicbld / Microsoft (AI) / Expert | Yes (+ KVM repro) | **Approve**: `systemctl reset-failed gnmi` before the restart | bpar9 approved; GitHub shows Approved |
-| [#29180](#pr-29180) | [H6-128][snmp] Extend yes watchdog on high vCPU platforms and fix teardown | sanjair-git / Nokia / Expert | Partial (+ HW) | **Approve**: sizes the `yes` watchdog for >16 vCPUs and fixes teardown; one non-blocking Minor | No other reviews |
-| [#29245](#pr-29245) | [bgp] Handle coalesced UPDATE messages in update timer tests | mssonicbld / Microsoft (AI) / Expert | Yes | **Approve**: matches every BGPUpdate in coalesced segments | No other reviews |
-| [#29285](#pr-29285) | [zmq] Bound gNMI client execution and report failures | mssonicbld / Microsoft (AI) / Expert | Yes | **Approve**: bounds the gNMI client run and asserts its rc | No other reviews |
-| [#29323](#pr-29323) | [show_techsupport] Fix test_techsupport_commands on SimX platforms | AntonHryshchuk / NVIDIA / Expert | Partial (vendor HW) | **Approve**: on SimX expects only `show platform summary`, matching sonic-utilities#2042 | congh-nvidia (same company) approved; review still required |
-| [#29330](#pr-29330) | bgp: scope converged EOS cleanup in IPv6 NLRI test | bingwang-ms / Microsoft / Expert | No (+ HW pass) | **Approve**: VRF-scoped converged-EOS cleanup; physical LT2 pass including teardown | wenjwang-nv asked for a 202605 backport. 2 Copilot threads unanswered. No approvals |
-| [#29490](#pr-29490) | [route] Guard static-route churn recording against log rotation | mssonicbld / Microsoft (AI) / Expert | Yes | **Approve**: wraps the recording window in `DisableLogrotateCronContext` | **Conflicts with master.** No other reviews |
-| [#29518](#pr-29518) | Wait for mux recovery before Y-cable fault injection | mssonicbld / Microsoft (AI) / Expert | Yes (dualtor, dualtor-vpp) | **Approve**: waits for mux health using the teardown's own predicate | No other reviews |
-| [#29530](#pr-29530) | gnmi: subscribe before triggering interface events | nhegde-microsoft / Microsoft / High | Yes | **Approve**: subscribe before triggering events; checked against product source | aaronber0614 approved; GitHub shows Approved and mergeable |
-| [#28600](#pr-28600) | [copp]: Read UDLD fanout platform only on SONiC fanouts | gshemesh2 / NVIDIA / Medium | No (needs a fanout) | **Approve**: two-line reorder fixes a crash on non-SONiC fanouts | vivekverma-arista and RapaportOded approved; bingwang-ms's approval was dismissed by a push. Review still required |
-| [#25514](#pr-25514) | [tacacs]: Fix ssh_run_command hang on large Paramiko SSH output | Verma-Anukul / Cisco / Medium | Yes (+ HW repro) | **Approve**: every round-1 finding fixed, with offline regressions | **Our round-1 Request changes still counts on GitHub** until we approve. yxieca dismissed his own Request changes and hasn't approved |
-| [#29269](#pr-29269) | [qos] Preserve Mellanox schedulers during probe initialization | zypgithub / NVIDIA / High | Partial (UT; vendor HW) | **Approve**: root cause verified; the UT fails if the bug returns | lipxu approved at head; GitHub shows Approved and mergeable |
-| [#29859](#pr-29859) | [qos] Convert the SPC4+ LossyQueue margin from cells to packets | zypgithub / NVIDIA / High | No (vendor HW) | **Approve**: correct units fix scoped to SPC4+ | No other reviews |
-| [#29865](#pr-29865) | [dualtor] Run ICMP responder in test_bgp_block_loopback1 | lolyu / Microsoft / Expert | Yes (dualtor-vpp) | **Approve**: one-line fixture import following the documented contract | No other reviews |
-| [#29867](#pr-29867) | [link_local] Wait for downlink router interfaces to be removed before VLAN config | lolyu / Microsoft / Expert | Yes (t1-lag-vpp, t0-vpp) | **Approve**: polls the real RIF signal; asks for product-race tracking in the comment | ashutosh-agrawal approved; GitHub shows Approved and mergeable |
 | [#29925](#pr-29925) | [packet_trimming] Reload config after GCU tests to prevent warm reboot failures | xixuej / NVIDIA / High | No (+ HW, prose) | **Approve**: config reload in place of a rollback orchagent can't apply | No other reviews |
 | [#27982](#pr-27982) | [pfcwd] Add timer validation tests | Bojun-Feng / unknown / Low | Yes | **Approve**: all four round-1 findings fixed | **Our round-1 Request changes still counts on GitHub** until we approve. No other reviews |
 | [#29854](#pr-29854) | [dhcp_relay] Derive DHCP reply fields once in PTF setUp | Xichen96 / Microsoft / Expert | Partial (+ HW at head) | **Approve**: behavior-preserving refactor | ashutosh-agrawal approved; GitHub shows Approved and mergeable |
@@ -43,27 +27,35 @@ This page lists the sonic-net/sonic-mgmt PRs that are waiting on Brad, as they s
 
 ## Approved, not merged yet
 
-bhouse-nexthop has approved each of these at its current head. Eight are in the merge queue; three are held on the blocker named.
+bhouse-nexthop has approved each of these at its current head. Ten are in the merge queue; nine are held on the blocker named.
 
 **Waiting on named participants** (GitHub shows them clean; our rule needs these participants first):
 - [#23937](https://github.com/sonic-net/sonic-mgmt/pull/23937): techsupport test checks `ssd.dump`. yxieca, liat-grozovik and dprital took part and haven't approved; asked 12-15. nhe-NV approved.
 - [#25591](https://github.com/sonic-net/sonic-mgmt/pull/25591): SN6600 t0/t1 HWSKUs in the memory-utilization map. AharonMalkin (approval dismissed) and dprital haven't approved; asked 12-15. illia-kotvitskyi approved at an older head.
 - [#29797](https://github.com/sonic-net/sonic-mgmt/pull/29797): wred tests clean up the SRv6 static route after each case (fixes #29796). AharonMalkin and rawal01 had their approvals dismissed by a later push and haven't re-approved; asked 12-15. mramezani95 and nhe-NV approved at head.
 
-**In the merge queue** (8):
-- [#29772](https://github.com/sonic-net/sonic-mgmt/pull/29772): Monit refresh for the BGP listener tests. Awaiting checks.
-- [#27800](https://github.com/sonic-net/sonic-mgmt/pull/27800): mgmt test for the inode monit change. Awaiting checks.
-- [#27908](https://github.com/sonic-net/sonic-mgmt/pull/27908): loganalyzer stops logging ignore_regex. Awaiting checks.
-- [#28043](https://github.com/sonic-net/sonic-mgmt/pull/28043): Mellanox-SN6810 memory utilization configuration. Awaiting checks.
-- [#28872](https://github.com/sonic-net/sonic-mgmt/pull/28872): remove the vs t1 multi-asic skip for gnmi/test_gnmi_countersdb.py. Queued.
-- [#28883](https://github.com/sonic-net/sonic-mgmt/pull/28883): remove the vs t1 multi-asic skip for gnmi/test_gnoi_system_reboot.py. Queued.
-- [#28953](https://github.com/sonic-net/sonic-mgmt/pull/28953): vxlan test waits for the PortChannel to rejoin ECMP. Awaiting checks.
-- [#28957](https://github.com/sonic-net/sonic-mgmt/pull/28957): VPP inner hashing test uses 40 samples. Queued.
+**In the merge queue** (10):
+- [#29061](https://github.com/sonic-net/sonic-mgmt/pull/29061): bgpmon on multi-ASIC platforms. Awaiting checks.
+- [#29174](https://github.com/sonic-net/sonic-mgmt/pull/29174): gnmi resets the start limit before the CONFIG_DB VRF restore. Awaiting checks.
+- [#29180](https://github.com/sonic-net/sonic-mgmt/pull/29180): snmp `yes` watchdog on high-vCPU platforms. Awaiting checks.
+- [#29245](https://github.com/sonic-net/sonic-mgmt/pull/29245): BGP update timer tests handle coalesced UPDATE messages. Awaiting checks.
+- [#29285](https://github.com/sonic-net/sonic-mgmt/pull/29285): zmq bounds the gNMI client run and reports failures. Awaiting checks.
+- [#29323](https://github.com/sonic-net/sonic-mgmt/pull/29323): show_techsupport test on SimX platforms. Queued.
+- [#29518](https://github.com/sonic-net/sonic-mgmt/pull/29518): mux recovery wait before Y-cable fault injection. Queued.
+- [#29530](https://github.com/sonic-net/sonic-mgmt/pull/29530): gnmi subscribes before triggering interface events. Queued.
+- [#29859](https://github.com/sonic-net/sonic-mgmt/pull/29859): SPC4+ LossyQueue margin in packets. Queued.
+- [#29865](https://github.com/sonic-net/sonic-mgmt/pull/29865): ICMP responder in test_bgp_block_loopback1. Queued.
 
 **Approved, merge held:**
 - [#29831](https://github.com/sonic-net/sonic-mgmt/pull/29831): dns tests on multi-ASIC DUTs. CI fails at head on `kvmtest-t1-lag`; we posted `/azp run`.
 - [#28822](https://github.com/sonic-net/sonic-mgmt/pull/28822): fresh Monit memory sample after CONFIG_DB restore. Waiting on StormLiangMS (Rule 8.6); we asked.
 - [#28886](https://github.com/sonic-net/sonic-mgmt/pull/28886): remove the vs t2 skip for gnmi/test_gnoi_file.py. Chassis (Rule 11): we approve only; the chassis team merges.
+- [#29330](https://github.com/sonic-net/sonic-mgmt/pull/29330): scoped converged EOS cleanup in the IPv6 NLRI test. Participant gate (Rule 8.6) on wenjwang-nv, whose only comment asks for a 202605 backport; awaiting Brad's decision whether to clear it with `--participant-ok`.
+- [#29490](https://github.com/sonic-net/sonic-mgmt/pull/29490): static-route churn recording guarded against log rotation. Conflicts with master; we asked the author (mssonicbld) to rebase. A rebase dismisses our approval.
+- [#28600](https://github.com/sonic-net/sonic-mgmt/pull/28600): UDLD fanout platform read only on SONiC fanouts. Awaiting bingwang-ms's re-approval (his approval was dismissed); we asked.
+- [#25514](https://github.com/sonic-net/sonic-mgmt/pull/25514): tacacs `ssh_run_command` hang on large Paramiko output. Awaiting yxieca, who dismissed his change request and hasn't approved; we asked.
+- [#29269](https://github.com/sonic-net/sonic-mgmt/pull/29269): qos keeps Mellanox schedulers during probe initialization. Awaiting nhe-NV and wrideout-arista re-approval (dismissed by a push); we asked.
+- [#29867](https://github.com/sonic-net/sonic-mgmt/pull/29867): link_local waits for downlink router interfaces to be removed. Approved only, on Brad's instruction; the maintainers merge.
 
 **Approved, nothing queued** (GitHub shows them clean; auto-merge is off):
 - [#27819](https://github.com/sonic-net/sonic-mgmt/pull/27819): test plan for BMC graceful shutdown. Our approval is at head `b6f9097`. ediwibowo-msft and weiguo-nvidia commented and haven't approved; william8545 approved an older head.
@@ -266,215 +258,6 @@ Same order as [Your decisions](#your-decisions).
 - **CI runs the test?** Yes (kvmtest-t0 and variants green at the reviewed head); the author reports 4/4 on a cisco-8000 T0 sim.
 - **Posted:** Minor, reword the commit message; Nit, wait for the T1 BGP session after `no_shutdown` in the failure path.
 - **Before deciding:** the head is `1057e01`, newer than our review; the author says it fixes both items. It needs a re-review. EasyCLA fails because the author hasn't signed the CLA; our comment asks them to sign, with no reply.
-
-[↑ back to your decisions](#your-decisions)
-
-<a id="pr-29061"></a>
-
-### [PR #29061](https://github.com/sonic-net/sonic-mgmt/pull/29061) — Fix bgmon for masic platforms
-- **Author / affiliation / trust:** rawal01 / Nokia / High
-- **➡ Recommendation:** **Approve.** Per-ASIC bgpmon calls match the per-namespace BGP_MONITORS model; single-ASIC behavior is unchanged.
-- **Type / complexity:** Bug fix (test only) / Low, 1 file, +12/-16.
-- **Summary:** Scopes test_bgpmon's vtysh setup/teardown and the `BGP_MONITORS` delete to the selected frontend ASIC instead of all ASICs. On multi-ASIC the old v6 path is a hard vtysh error.
-- **Reviews:** none besides ours. **Matches description:** Yes. **Conflicts / dups:** Medium: open #29832 edits the same v6 hunk; #29061 is older and broader, so it should land first. **Linked issues:** none.
-- **CI runs the test?** Partial: single-ASIC KVM only. The author's hardware v6 pass covers both changed call forms.
-- **Posted:** Minor, cross-link #29832; Nit, say the old v6 path hard-fails and name the testbed.
-
-[↑ back to your decisions](#your-decisions)
-
-<a id="pr-29174"></a>
-
-### [PR #29174](https://github.com/sonic-net/sonic-mgmt/pull/29174) — [gnmi] Reset start limit before CONFIG_DB VRF restoration
-- **Author / affiliation / trust:** mssonicbld / Microsoft (AI) / Expert
-- **➡ Recommendation:** **Approve.** Minimal fix that follows the repo's reset-failed-before-restart pattern.
-- **Type / complexity:** Bug fix (fixture lifecycle) / Low, 1 file, +2/-0.
-- **Summary:** Adds `systemctl reset-failed gnmi` before the finalizer's restart; three restarts plus an earlier start hit gnmi's start limit (burst 3 in 1200 s).
-- **Reviews:** bpar9 approved. **Matches description:** Yes. **Conflicts / dups:** none (#28858 touches the same file, other lines). **Linked issues:** none (ADO only).
-- **CI runs the test?** Yes (t0, t1-lag, t0-vpp green). CI doesn't seed the extra start; the author's before/after VPP run covers the fix.
-- **Posted:** no findings.
-
-[↑ back to your decisions](#your-decisions)
-
-<a id="pr-29180"></a>
-
-### [PR #29180](https://github.com/sonic-net/sonic-mgmt/pull/29180) — [H6-128][snmp] Extend yes watchdog on high vCPU platforms and fix teardown
-- **Author / affiliation / trust:** sanjair-git / Nokia / Expert
-- **➡ Recommendation:** **Approve.** Correct diagnosis, hardware evidence, CI green; one Minor worth posting but not blocking.
-- **Type / complexity:** Bug fix (test side) / Low, 1 file, +24/-7.
-- **Summary:** Sizes the `yes` watchdog for >16 vCPUs (464 s at 32), cancels it first in teardown, and makes `killall yes` error-tolerant.
-- **Reviews:** none besides ours. **Matches description:** Yes. **Conflicts / dups:** none. **Linked issues:** none.
-- **CI runs the test?** Partial. KVM runs only the default branch; the author's H6-128 before/after run covers the >16 vCPU branch.
-- **Posted:** Minor, the tolerant teardown lets an early watchdog produce a silent pass on ≤16 vCPU DUTs (add a "load still present" check); Nit, `max(default, formula)` would cover 9-16 vCPUs.
-
-[↑ back to your decisions](#your-decisions)
-
-<a id="pr-29245"></a>
-
-### [PR #29245](https://github.com/sonic-net/sonic-mgmt/pull/29245) — [bgp] Handle coalesced UPDATE messages in update timer tests
-- **Author / affiliation / trust:** mssonicbld / Microsoft (AI) / Expert
-- **➡ Recommendation:** **Approve.** Matches FRR's writev batching; never accepts what the old code rejected.
-- **Type / complexity:** Bug fix (packet parsing) / Low, 1 file, +20/-12.
-- **Summary:** Filters on `bgp.BGPUpdate in p` and walks every UPDATE layer in a segment, so a KEEPALIVE+UPDATE or announce+withdraw segment counts correctly.
-- **Reviews:** none besides ours. **Matches description:** Yes. **Conflicts / dups:** none. **Linked issues:** none.
-- **CI runs the test?** Yes (t0, t1-lag, multi-asic-t1, t2, VPP green). CI doesn't reliably coalesce; the author's offline replay covers that path.
-- **Follow-up (not posted):** sibling filters in dualtor and suppress-fib tests make the same first-message assumption.
-
-[↑ back to your decisions](#your-decisions)
-
-<a id="pr-29285"></a>
-
-### [PR #29285](https://github.com/sonic-net/sonic-mgmt/pull/29285) — [zmq] Bound gNMI client execution and report failures
-- **Author / affiliation / trust:** mssonicbld / Microsoft (AI) / Expert
-- **➡ Recommendation:** **Approve.** `--timeout` only bounds Subscribe; this bounds the Set call and asserts its rc.
-- **Type / complexity:** Bug fix (test robustness) / Trivial, 1 file, +4/-1.
-- **Summary:** Wraps the PTF-side `py_gnmicli.py` Set in `timeout --kill-after=5s 60s` and asserts `rc == 0`.
-- **Reviews:** none besides ours. **Matches description:** Yes. **Conflicts / dups:** none. **Linked issues:** none.
-- **CI runs the test?** Yes (t0 and t1-lag green); the author's negative runs show rc 124 on a stall and rc 1 on refusal.
-- **Posted (nits):** the same unbounded call exists in sibling gNMI helpers; the "GRPC error" check is now unreachable.
-
-[↑ back to your decisions](#your-decisions)
-
-<a id="pr-29323"></a>
-
-### [PR #29323](https://github.com/sonic-net/sonic-mgmt/pull/29323) — [show_techsupport] Fix test_techsupport_commands on SimX platforms
-- **Author / affiliation / trust:** AntonHryshchuk / NVIDIA / Expert
-- **➡ Recommendation:** **Approve.** On SimX the test expects only `show platform summary`, matching sonic-utilities#2042.
-- **Type / complexity:** Bug fix (test side) / Low, 2 files, +7/-0.
-- **Summary:** Swaps in a SimX command list when the platform matches the same `.*(mlnx|nvidia).*simx.*` regex `generate_dump` uses.
-- **Reviews:** congh-nvidia (same company) approved; StormLiangMS was asked and hasn't responded. **Matches description:** Yes. **Conflicts / dups:** none. **Linked issues:** none; the bare `#2042` link resolves to the wrong repo.
-- **CI runs the test?** Partial. KVM covers the unchanged non-SimX path; vendor-own-hardware exception covers SimX (author reports SN6600 SimX passes).
-- **Posted (nits):** add a comment pointing at the product's SimX guard; fix the `#2042` link.
-
-[↑ back to your decisions](#your-decisions)
-
-<a id="pr-29330"></a>
-
-### [PR #29330](https://github.com/sonic-net/sonic-mgmt/pull/29330) — bgp: scope converged EOS cleanup in IPv6 NLRI test
-- **Author / affiliation / trust:** bingwang-ms / Microsoft / Expert
-- **➡ Recommendation:** **Approve** (one Minor posted as a Comment). The teardown restructure is correct and the author has a physical pass including teardown.
-- **Type / complexity:** Bug fix (test teardown) / Low-Med, 1 file, +86/-20.
-- **Summary:** On converged cEOS peers, saves and re-pushes only the VRF BGP block, uses per-run peer-group and route-map names, deletes them in nested try/finally, and always runs DUT `config_reload`.
-- **Reviews:** no approvals. Two Copilot threads on the peer-group delete scope have no author reply. wenjwang-nv asked for the 202605 backport box. **Matches description:** Partial: the "global scope" delete is re-scoped into the VRF by `EosHost.eos_config`. **Conflicts / dups:** none (#27070 touches other lines). **Linked issues:** none.
-- **CI runs the test?** No (t2/lrh/urh; skipped on VS T2). Hardware evidence: TH6 LT2 pass in 2101 s, teardown included, on a module byte-identical to head.
-- **Posted:** Minor, the peer-group delete at `:244` doesn't reach global scope on converged peers.
-
-[↑ back to your decisions](#your-decisions)
-
-<a id="pr-29490"></a>
-
-### [PR #29490](https://github.com/sonic-net/sonic-mgmt/pull/29490) — [route] Guard static-route churn recording against log rotation
-- **Author / affiliation / trust:** mssonicbld / Microsoft (AI) / Expert
-- **➡ Recommendation:** **Approve.** Reuses `DisableLogrotateCronContext` around the recording window; product mechanism checks out.
-- **Type / complexity:** Bug fix (test flake) / Low, 1 file, +23/-21 (mostly indentation).
-- **Summary:** When logrotate rotates `swss.rec` between the byte-offset baseline and the read, the delta is empty and the test fails. The fix disables the logrotate cron for that window only.
-- **Reviews:** none besides ours. **Matches description:** Yes. **Conflicts / dups:** conflicts with master. **Linked issues:** none.
-- **CI runs the test?** Yes (t0, t0-vpp, t1-lag-vpp green at head).
-- **Posted:** no findings.
-
-[↑ back to your decisions](#your-decisions)
-
-<a id="pr-29518"></a>
-
-### [PR #29518](https://github.com/sonic-net/sonic-mgmt/pull/29518) — Wait for mux recovery before Y-cable fault injection
-- **Author / affiliation / trust:** mssonicbld / Microsoft (AI) / Expert
-- **➡ Recommendation:** **Approve.** Gates on the same health predicate the teardown already enforces.
-- **Type / complexity:** Bug fix (test ordering) / Low, 1 file, +6/-0.
-- **Summary:** Before swapping in the faulty Y-cable driver, waits for every active-standby mux port on both ToRs to be healthy and consistent, using `_wait_for_mux_ports_healthy`.
-- **Reviews:** none besides ours. **Matches description:** Yes. **Conflicts / dups:** none. **Linked issues:** none.
-- **CI runs the test?** Yes (dualtor and dualtor-vpp green at head).
-- **Follow-up (not posted):** the producer of the leaked state, `test_dualtor_linkmgrd_restart_mux_port_status.py` teardown, restarts the ICMP responder without waiting for health.
-
-[↑ back to your decisions](#your-decisions)
-
-<a id="pr-29530"></a>
-
-### [PR #29530](https://github.com/sonic-net/sonic-mgmt/pull/29530) — gnmi: subscribe before triggering interface events
-- **Author / affiliation / trust:** nhegde-microsoft / Microsoft / High
-- **➡ Recommendation:** **Approve.** Subscribe-first ordering, checked against `events.cpp` in swss-common.
-- **Type / complexity:** Bug fix (test ordering) / Low, 1 file, +1/-0.
-- **Summary:** The if-state event test triggered shutdown/startup before subscribing and relied on eventd's cache, which only starts after a prior subscriber's deinit. It now subscribes first.
-- **Reviews:** aaronber0614 approved at head. **Matches description:** Yes; the "Test result" section is stale. **Conflicts / dups:** none. **Linked issues:** none.
-- **CI runs the test?** Yes (t0, t1-lag, multi-asic-t1 green); the author's cSONiC T1-LAG plan passed.
-- **Posted (nits):** update the stale test-result text; the sign-off has no full name.
-
-[↑ back to your decisions](#your-decisions)
-
-<a id="pr-28600"></a>
-
-### [PR #28600](https://github.com/sonic-net/sonic-mgmt/pull/28600) — [copp]: Read UDLD fanout platform only on SONiC fanouts
-- **Author / affiliation / trust:** gshemesh2 / NVIDIA / Medium
-- **➡ Recommendation:** **Approve.** Correct two-line reorder; behavior-preserving on SONiC fanouts.
-- **Type / complexity:** Bug fix (test crash) / Low, 1 file, +3/-1.
-- **Summary:** `test_policer[UDLD]` read `fanouthost.facts["platform"]` before checking the fanout OS, which raises on Onyx, EOS and other non-SONiC fanouts. The read moves after the `get_fanout_os() == 'sonic'` check.
-- **Reviews:** vivekverma-arista and RapaportOded approved; bingwang-ms's approval was dismissed by the author's merge-commit push. **Matches description:** Partial: the body calls it a day-one issue (it's a regression from #27906) and says "skips" (they're xfails since #29443). **Conflicts / dups:** none. **Linked issues:** none.
-- **CI runs the test?** No; KVM has no fanouts. The SONiC path is unchanged by reading, and the non-SONiC path goes from a certain crash back to pre-#27906 behavior.
-- **Posted (nit, optional):** fix the description.
-
-[↑ back to your decisions](#your-decisions)
-
-<a id="pr-25514"></a>
-
-### [PR #25514](https://github.com/sonic-net/sonic-mgmt/pull/25514) — [tacacs]: Fix ssh_run_command hang on large Paramiko SSH output
-- **Author / affiliation / trust:** Verma-Anukul / Cisco / Medium
-- **➡ Recommendation:** **Approve.** Every round-1 finding is fixed and covered by an offline regression that fails if the bug returns; KVM CI is green.
-- **Type / complexity:** Bug fix (test harness) / Low-Med, 2 files, +229/-14 (mostly the unit suite).
-- **Summary:** `ssh_run_command` drains stdout/stderr non-blockingly in a 120 s deadline loop instead of blocking in `recv_exit_status()` with a full receive window; it fails with `pytest.fail` on timeout, returns `StringIO` streams, and `ssh_connect_remote_retry` raises `AuthenticationException` instead of returning None.
-- **Reviews:** our round-1 Request changes still counts on GitHub; a Comment review doesn't clear it. yxieca dismissed his own Request changes after checking the head and hasn't approved. **Matches description:** Yes. **Conflicts / dups:** none. **Linked issues:** `Fixes #25512`; check it closed after merge.
-- **CI runs the test?** Yes for the code path (KVM t0, t1-lag, t2, multi-asic-t1). The author's hardware repro (2300 extra rotated syslogs, 13/13) covers the large-output case.
-- **Posted:** no findings.
-- **Before merging:** approving replaces our Request changes. yxieca's approval is still outstanding (Rule 8 participant).
-
-[↑ back to your decisions](#your-decisions)
-
-<a id="pr-29269"></a>
-
-### [PR #29269](https://github.com/sonic-net/sonic-mgmt/pull/29269) — [qos] Preserve Mellanox schedulers during probe initialization
-- **Author / affiliation / trust:** zypgithub / NVIDIA / High
-- **➡ Recommendation:** **Approve.** Root cause verified in the framework and buildimage qos templates; the unit test fails if the bug returns.
-- **Type / complexity:** Bug fix (test framework) / Low, 2 files, +72/-6 (a 9-line guard plus a unit test).
-- **Summary:** On Mellanox, `ProbingBase.runTest` skips the initial `sai_thrift_port_tx_enable`, so the first Hold saves the DUT's real QUEUE schedulers instead of `scheduler.0` / `scheduler.1` defaults that per-SKU-scheduler SKUs don't have.
-- **Reviews:** lipxu approved at head (his consecutive-probe ask is met); nhe-NV's and wrideout-arista's approvals were dismissed by the push. **Matches description:** Yes. **Conflicts / dups:** none. **Linked issues:** #29087 related, stays open.
-- **CI runs the test?** Partial. The probe UT stage passes; real scheduler behavior is hardware-only. Vendor-own-hardware exception applies.
-- **Posted (Minor, non-blocking):** a `block_data_plane` scheduler left by a killed earlier run is now saved as "original"; ask how that case recovers.
-
-[↑ back to your decisions](#your-decisions)
-
-<a id="pr-29859"></a>
-
-### [PR #29859](https://github.com/sonic-net/sonic-mgmt/pull/29859) — [qos] Convert the SPC4+ LossyQueue margin from cells to packets
-- **Author / affiliation / trust:** zypgithub / NVIDIA / High
-- **➡ Recommendation:** **Approve.** Matches the consumer's cells-per-packet formula, scoped to SPC4+ in NVIDIA's own generator.
-- **Type / complexity:** Bug fix (units) / Low, 1 file, +6/-1.
-- **Summary:** The SPC4+ LossyQueue `pkts_num_margin` is 2% of a cell count but used as a packet count; the PR converts it to packets, rounded up.
-- **Reviews:** none besides ours; five requested reviewers pending. **Matches description:** Yes, but the body doesn't say the margin shrinks 5-7x. **Conflicts / dups:** none. **Linked issues:** none.
-- **CI runs the test?** No (Mellanox DUT only). Vendor-own-hardware exception applies.
-- **Posted (Minor, non-blocking):** the margin drops to about 1/7 (SPC4/5) or 1/5 (SPC6) on a test tuned for stability in #19830; ask for repeat-run evidence and a line in the body.
-
-[↑ back to your decisions](#your-decisions)
-
-<a id="pr-29865"></a>
-
-### [PR #29865](https://github.com/sonic-net/sonic-mgmt/pull/29865) — [dualtor] Run ICMP responder in test_bgp_block_loopback1
-- **Author / affiliation / trust:** lolyu / Microsoft / Expert
-- **➡ Recommendation:** **Approve.** Follows the toggle fixture's documented contract and the pattern 23 other dualtor modules use.
-- **Type / complexity:** Bug fix (fixture hygiene) / Low, 1 file, +1/-0.
-- **Summary:** The module restarts linkmgrd via `toggle_all_simulator_ports_to_upper_tor` but never runs the ICMP responder, so linkmgrd's TX backoff reaches 51 s and poisons the next module. The PR imports the autouse `run_icmp_responder`.
-- **Reviews:** Copilot only; no human reviewer. **Matches description:** Yes. **Conflicts / dups:** none. **Linked issues:** none.
-- **CI runs the test?** Yes (dualtor-vpp, dualtor-aa-vpp, dualtor green at head).
-- **Posted (Minor, follow-up):** `test_standalone_tunnel_route.py` has the same gap. Merge-time: strip the Copilot trailer.
-
-[↑ back to your decisions](#your-decisions)
-
-<a id="pr-29867"></a>
-
-### [PR #29867](https://github.com/sonic-net/sonic-mgmt/pull/29867) — [link_local] Wait for downlink router interfaces to be removed before VLAN config
-- **Author / affiliation / trust:** lolyu / Microsoft / Expert
-- **➡ Recommendation:** **Approve** (with a non-blocking ask). Polls the real readiness signal, is multi-ASIC aware, and can't newly fail.
-- **Type / complexity:** Bug fix (test setup flake) / Low, 1 file, +25/-0.
-- **Summary:** After removing downlink IPs, a re-learned neighbor can keep the RIF referenced so the port can't join the VLAN. The test polls `COUNTERS_RIF_NAME_MAP` per port and flushes neighbors until the RIF is gone (120 s).
-- **Reviews:** ashutosh-agrawal approved (his two suggestions are non-blocking, no author reply). **Matches description:** Yes. **Conflicts / dups:** none. **Linked issues:** none.
-- **CI runs the test?** Yes (t1-lag-vpp, t0-vpp green). The flush branch only runs when the race hits; the author has a deterministic KVM repro.
-- **Posted (Minor):** the flush masks two old product races; cite sonic-buildimage#25699 / #30009 in the comment and file a sonic-swss issue for the NeighOrch case.
 
 [↑ back to your decisions](#your-decisions)
 
