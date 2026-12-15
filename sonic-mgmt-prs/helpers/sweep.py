@@ -898,6 +898,9 @@ def execute(plan, apply):
             continue
         if act in (None, "none", "skip", "escalate", "deep_review"):
             continue  # deep_review is recorded separately after the review runs
+        if act in ("conflict_ping", "ci_fail_notify") and is_bot(row.get("author")):
+            print(f"  SKIP  {act:14} #{row['pr']}: author {row.get('author')} is a bot; nobody to notify")
+            continue
         ci_tmpl = FAIL_TMPL if row.get("notify_kind") == "post_azp" else CI_FIX_TMPL
         body = {"conflict_ping": PING_TMPL.format(author=row["author"]),
                 "ci_fail_notify": ci_tmpl.format(author=row["author"]),
@@ -1769,7 +1772,7 @@ BOTS = {"mssonicbld", "azure-pipelines", "github-actions",
         # GraphQL drops the [bot] suffix; REST reports Copilot inline comments as "Copilot".
         "copilot", "copilot-pull-request-reviewer", "copilot-swe-agent",
         "microsoft-github-policy-service", "linux-foundation-easycla", "codecov",
-        "azure-pipelines-wrapper"}
+        "azure-pipelines-wrapper", "renovate"}
 
 
 def is_bot(login):
@@ -1777,7 +1780,8 @@ def is_bot(login):
     if not login:
         return True
     login = login.lower()
-    return login.endswith("[bot]") or login in BOTS
+    # GraphQL reports GitHub App authors as "app/<name>" (e.g. app/renovate).
+    return login.endswith("[bot]") or login.startswith("app/") or login in BOTS
 
 
 def human_response_since(d, ts):
