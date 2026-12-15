@@ -1918,6 +1918,10 @@ def main():
                     help="compute an author's trust level (merge history + top-20 company)")
     ap.add_argument("--stats", action="store_true",
                     help="print the statistics table for review-findings.md (live + ledger)")
+    ap.add_argument("--render-findings", action="store_true",
+                    help="regenerate review-findings.md from data/decisions.json, data/escalations.json, the ledger and GitHub")
+    ap.add_argument("--record-decision", nargs=2, metavar=("PR", "JSON"),
+                    help="record a review's decision.json in data/decisions.json (the page's only judgment input)")
     ap.add_argument("--findings-list", action="store_true",
                     help="list PRs that currently belong in review-findings.md (awaiting our action)")
     ap.add_argument("--branch-eval", type=int, metavar="PR",
@@ -1946,6 +1950,14 @@ def main():
         return
     if args.stats:
         print(stats_table())
+        return
+    if args.render_findings or args.record_decision:
+        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+        import render_findings
+        if args.record_decision:
+            render_findings.record_decision(*args.record_decision)
+        else:
+            render_findings.render()
         return
     if args.findings_list:
         ledger = load_ledger()
@@ -2010,6 +2022,10 @@ def main():
                   f"last={r['last_ci'] or '—':10} — {r['reason']}")
     print()
     execute(plan, args.apply)
+    if args.apply:
+        # The page's escalation rows are the sweep's current escalate set (§10).
+        import render_findings
+        render_findings.save_escalations([r for r in plan if r["action"] == "escalate"])
 
     # Rule 9: commit-message hygiene runs as part of the sweep (NOT at merge), so
     # the author gets a chance to fix it before the PR is ready to merge.

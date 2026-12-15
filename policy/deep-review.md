@@ -218,9 +218,15 @@ paths?" (finding a cross-company reviewer, Rule 8), "does `show <cmd>` at the
    brief and the exact text to post. If the reports conflict or leave a gap, send
    the question back to an agent; don't open the diff. Anything posted follows
    the Rule 4 posting rules (blocking review, itemized "Requested changes (to post)").
-4. Record `deep_review` in the ledger and remove your own session root.
-5. **Last step, for the batch:** regenerate `review-findings.md`, then commit
-   and push it ([sweep.md](sweep.md) §4 step 6). A review pass is not finished
+4. Record `deep_review` in the ledger. When the result leaves Brad a call (a
+   COMMENT review recommending Approve or Reject, or an escalation for Brad), the
+   synthesis agent also writes `decision.json` (`kind` review or reply, `sha`,
+   `title`, `author_trust`, `ci_runs_test`, `recommendation`, `state`, and a
+   markdown `brief` for reviews). Record it with `sweep.py --record-decision <PR>
+   decision.json`. That record is the page's only judgment input. Then remove
+   your own session root.
+5. **Last step, for the batch:** regenerate `review-findings.md` with
+   `sweep.py --render-findings`, then commit and push it ([sweep.md](sweep.md) §4 step 6). A review pass is not finished
    until the web page shows it.
 
 ### Concurrency across the queue

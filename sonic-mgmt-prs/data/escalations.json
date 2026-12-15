@@ -1,0 +1,58 @@
+{
+ "18108": {
+  "author": "ansrajpu-git",
+  "pr": 18108,
+  "reason": "",
+  "recommendation": "Close",
+  "state": "Merge conflicts unresolved for over 14 days after our ping. Last author activity 2025-04-25",
+  "title": "Minor correction in tsa/tsb command output verification in test_ro_disk.py"
+ },
+ "18620": {
+  "author": "v-jessgeorge",
+  "pr": 18620,
+  "reason": "",
+  "recommendation": "Close",
+  "state": "Merge conflicts unresolved for over 14 days after our ping. Last author activity 2025-06-27",
+  "title": "Changes related noqa and pre-commit in tests/dhcp_relay"
+ },
+ "19067": {
+  "author": "v-jessgeorge",
+  "pr": 19067,
+  "reason": "",
+  "recommendation": "Close",
+  "state": "Merge conflicts unresolved for over 14 days after our ping. Last author activity 2025-06-23",
+  "title": "Pre-commit errors fixed and Replaced noqa with noqa: in tests/s* except tests/snappi_tests with 20 files"
+ },
+ "19873": {
+  "author": "honllum",
+  "pr": 19873,
+  "reason": "",
+  "recommendation": "Close: yxieca's blocking review unanswered",
+  "state": "Merge conflicts unresolved for over 14 days after our ping. Last author activity 2025-08-05",
+  "title": "Azure CI/nightly latest skip markers"
+ },
+ "20331": {
+  "author": "mramezani95",
+  "pr": 20331,
+  "reason": "",
+  "recommendation": "Close",
+  "state": "Merge conflicts unresolved for over 14 days after our ping. Last author activity 2025-08-19",
+  "title": "Fixing an issue in outer IPv6 VxLAN hash tests"
+ },
+ "21144": {
+  "author": "qiluo-msft",
+  "pr": 21144,
+  "reason": "",
+  "recommendation": "Close: deepak-singhal0408 says database autorestart won't be supported",
+  "state": "Merge conflicts unresolved for over 14 days after our ping. Last author activity 2025-12-29",
+  "title": "test_container_autorestart: ensure database container is covered"
+ },
+ "21925": {
+  "author": "aronovic",
+  "pr": 21925,
+  "reason": "",
+  "recommendation": "Close",
+  "state": "Merge conflicts unresolved for over 14 days after our ping. Last author activity 2026-01-15",
+  "title": "fix the issue with skip_yang usage Issue 21923"
+ }
+}

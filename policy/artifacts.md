@@ -4,6 +4,15 @@ Part of the review-tracking policy — see [POLICY.md](../POLICY.md) for scope, 
 
 ## 10. Artifacts & helpers (per tracked repo)
 **Two layers: one human doc, one machine record.**
+
+**The page is generated, never hand-edited (Brad, 2026-12-15).** `sweep.py
+--render-findings` writes `review-findings.md` from `data/decisions.json` (one
+record per PR that needs Brad's call), `data/escalations.json` (the sweep's
+current escalate rows, written by `--apply`), the ledger and GitHub. Agents never
+edit the page. A review's only page input is its `decision.json`, recorded with
+`sweep.py --record-decision <PR> <file>` when the review is posted (see
+[deep-review.md](deep-review.md) § Synthesis). To change the layout, change
+`helpers/render_findings.py`; to change a row, record a new decision.
 - **`review-findings.md`** — the **single human-facing doc** (undated; regenerated
   on a recurring basis). It is a **tight, minimal list of PRs awaiting *our*
   action**, sorted by recommendation, each linking to its full brief (anchor

@@ -37,7 +37,7 @@ Part of the review-tracking policy — see [POLICY.md](../POLICY.md) for scope, 
    GitHub in a browser; it is his working view, so a stale page hides the work.
    As the final step of **every** task that changes PR state or our view of it
    (a sweep, a deep-review batch, re-reviews, corrections, approvals, merges),
-   regenerate `review-findings.md` (minimal — only PRs awaiting our action, per
+   regenerate `review-findings.md` with `sweep.py --render-findings` (minimal — only PRs awaiting our action, per
    the §10 inclusion rule, sorted by recommendation with anchor links, current
    state only, no dated or history notes), then commit and push it. Verify each listed PR's state
    (open / draft / merged) from GitHub when regenerating. The task is not done
