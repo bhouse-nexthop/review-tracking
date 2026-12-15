@@ -2,9 +2,9 @@
 
 **Everything that is waiting on Brad**, top to bottom: your open decisions, people who answered our hand-offs, mechanical posts the sweep wants to send, and the results of the deep-review passes (2026-12-11 and 2026-12-13). Each decision row links to its brief (click, read, back, next). Full state and history live in `actions.jsonl` and git. Recommendations weigh whether the diff matches the description, complexity, **author trust** (§8.1), and **whether CI actually runs the test** (a green check on a skipped test proves nothing; see the CI column). _"Approve" here is internal decision support for Brad. It is never posted, and approval is the human reviewer's call._
 
-**Tally:** [Your decisions](#your-decisions) 70 open (Approve 63 · Get another opinion 3 · Reject 2 · Needs human decision 2) · [Deep-review results](#deep-review-results) 213 posted in three batches (163 Request changes · 50 Comment) · [People responded](#people-responded-re-evaluate) 29 · [Planned posts](#planned-mechanical-posts-not-sent) 77 held (65 CI-fail · 3 conflict · 9 escalate; plus 40 infra holds and 31 `/azp run`s: 24 no-CI, 7 stale reruns)
+**Tally:** [Your decisions](#your-decisions) 69 open (Approve 62 · Get another opinion 3 · Reject 2 · Needs human decision 2) · [Deep-review results](#deep-review-results) 213 posted in three batches (163 Request changes · 50 Comment) · [People responded](#people-responded-re-evaluate) 29 · [Planned posts](#planned-mechanical-posts-not-sent) 77 held (65 CI-fail · 3 conflict · 9 escalate; plus 40 infra holds and 31 `/azp run`s: 24 no-CI, 7 stale reruns)
 
-_2026-12-15: on your instruction, #29573 (skip Redfish CACL checkpoint setup on non-BMC DUTs) and #29580 (IPv6 subnet decap route `add` → `replace`) were approved and added to the merge queue. The repo merges only through the queue, so `sweep.py --merge --apply` now enqueues there. Both are off Your decisions._
+_2026-12-15: on your instruction, #29573 (skip Redfish CACL checkpoint setup on non-BMC DUTs), #29580 (IPv6 subnet decap route `add` → `replace`) and #29585 (wait for the ACL test's ARP responder to be ready) were approved and added to the merge queue. The repo merges only through the queue, so `sweep.py --merge --apply` now enqueues there. All three are off Your decisions. Found while checking #29585, separate from it: `/tmp/from_t1.json` is written on the sonic-mgmt host and shared by concurrent runs on different testbeds (6 test files use it). That race is older than #29585 and could be a separate issue._
 
 _2026-12-13 (third deep-review batch complete): the 12-13 dry run (626 open PRs) found **62 PRs** ready for deep review: 53 never reviewed, mostly PRs that went green after our `/azp run`s, and 9 re-reviews after new pushes (#25349, #25739, #27040, #27207, #28405, #28675, #28779, #29111, #29828). **All 62 are reviewed and posted** (35 Request changes, 27 Comment); see the [2026-12-13 batch](#2026-12-13-batch-62). The 27 Comments are internal Approves and are now in [Your decisions](#your-decisions), with two Get-another-opinion verdicts (#28779, #29856). Five of the new Approves are chassis PRs, review only, never merge: #28867, #28882, #28885, #28887, #28888. #29349 also has the `chassis` label, but the reviewers read it as not chassis work; clearing that is your call. Holds: #29644 must merge before #27040, #27207, #28405 and #28675; #28956 waits on buildimage#31405; #29119 waits on buildimage#30607. The planned mechanical posts are **still held** and nothing in them was sent. The CI-fail list grew from 35 to 65, and **#26530 is back on it, so the sweep.py bug (note a) is not fixed**._
 
@@ -34,7 +34,6 @@ The 18 open rows carried from 12-10, plus 20 new rows from the 12-11 first pass 
 
 | PR | Title | Author / Trust | CI runs test? | ➡ Recommendation | State |
 |----|-------|----------------|---------------|------------------|--------------------|
-| [#29585](#pr-29585) | [acl] Wait for ARP responder readiness | mssonicbld / Microsoft (AI) / Expert | Yes | **Approve**: reuses #29340 ready-file; one nit | No change |
 | [#29772](#pr-29772) | [gcu] Enable Monit refresh for BGP listener tests | zypgithub / NVIDIA / High | Yes | **Approve**: 2-line opt-in marker with precedent | No change |
 | [#29831](#pr-29831) | [dns] Run dns_resolv_conf and migrate_dns tests on multi-ASIC DUTs | YatishSVC / Microsoft / High | Yes (incl. multi-ASIC) | **Approve**: skip removal plus per-ASIC backup fix | **12-13 sweep: CI now fails on current code (12-12)**; on the held [CI-fail list](#ci-fail-notices-65) |
 | [#29774](#pr-29774) | [vpp] Enable management VRF tests on T0 and T1-LAG on sonic-vpp | dypet / Cisco / High | Yes | **Approve**: will conflict with #28772 on the Py3 fix | No change |
@@ -569,19 +568,6 @@ Worth your judgement even though they wait on others: the **chassis** Approves (
 ## Briefs
 
 _Same order as [Your decisions](#your-decisions) (the 43 rows that have briefs), then the first batch's Request-changes results (101). #27800, the 28 rows added from the 2026-12-13 batch, and second-batch Request-changes rows have no brief; their rows link to the PR and the posted review. The 12-10 Approve rows each have a non-blocking brb Comment review (round 1) from 12-10; every 2026-12-11 brief names its own posted round. Merged PRs' briefs are dropped; see git history._
-
-<a id="pr-29585"></a>
-
-### [PR #29585](https://github.com/sonic-net/sonic-mgmt/pull/29585) — [acl] Wait for ARP responder readiness
-- **Author / affiliation / trust:** mssonicbld (Elastictest AI worker) / Microsoft / Expert
-- **➡ Recommendation:** **Approve.** Correct, CI-exercised fix for a real startup race, reusing the merged #29340 readiness marker.
-- **Type / complexity:** Bug fix (test flake) / Low, 1 fixture, +32/-25.
-- **Summary:** `populate_vlan_arp_entries` in `acl/test_acl.py` starts `arp_responder` with `--ready-file`, waits up to 60 s for the marker before pinging, and moves teardown into `finally`.
-- **Reviews:** none. **Matches description:** Yes, except the stale-state cleanup claim (see nit). **Conflicts / dups:** none (#29570 is the separate drop-counter variant). **Linked issues:** "Related: #29569" (closed); nothing closes.
-- **CI runs the test?** Yes (t0, t1-lag, t0-vpp, t1-lag-vpp; traffic runs on t0-vpp).
-- **Posted (nit):** `ptfhost.copy` / `ptfhost.template` (`:722-728`) sit before the `try:`, so a failure there skips the cleanup.
-
-[↑ back to your decisions](#your-decisions)
 
 <a id="pr-29772"></a>
 
