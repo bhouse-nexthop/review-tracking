@@ -95,7 +95,11 @@ only nudge authors and surface state, they never render a positive verdict.)
      | Head moved, approvals dismissed | Re-review the new head; re-approve only on Brad's instruction. | Brad |
      | Other Rule 8 gate | As that gate says. | As that gate says |
 
-  3. **Merge.** Re-run `sweep.py --merge <PR> --apply` once the checks pass. A
+  3. **Merge.** Re-run `sweep.py --merge <PR> --apply` once the checks pass.
+     Always enqueue through `sweep.py --merge`, never a raw `gh pr merge`: the
+     tool re-checks every Rule 8 gate, including chassis (Rule 11), and a raw
+     call skips them. Before enqueueing, check the ledger for a
+     `chassis_handoff` or `smartswitch_handoff` on the PR. A
      PR that already has auto-merge on enters the queue by itself when the last
      check passes. One without auto-merge (or still not queued) needs the
      re-run. Confirm it shows in the queue; it is not "merging" until it does.
