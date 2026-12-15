@@ -1566,3 +1566,4 @@
 {"pr": 29269, "action": "participant_ask", "date": "2026-12-15", "sha": "8ea4f98d47cd70fd6965ae25b9f86aefe3081e1c", "detail": "nhe-nv,wrideout-arista: https://github.com/sonic-net/sonic-mgmt/pull/29269#issuecomment-7742865443", "ts": "2026-12-15T16:57:58Z"}
 {"pr": 29330, "action": "participant_cleared", "date": "2026-12-15", "detail": "wenjwang-nv: late comment reviewed by human", "ts": "2026-12-15T17:27:49Z"}
 {"pr": 29330, "action": "merge", "date": "2026-12-15", "sha": "d4318ccb61bd3c96fb8a8aed8dd0365a4c32e375", "detail": "merge queue (queued): bgp: scope converged EOS cleanup in IPv6 NLRI test", "ts": "2026-12-15T17:28:08Z"}
+{"pr": 29831, "action": "merge", "date": "2026-12-15", "sha": "a065e133a09d63996c60788df8fbe00c4574370d", "detail": "merge queue (queued): [dns] Run dns_resolv_conf and migrate_dns tests on multi-ASIC DUTs", "ts": "2026-12-15T17:51:55Z"}
