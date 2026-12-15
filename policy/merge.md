@@ -30,7 +30,7 @@ there, approval is the whole job and the merge is the chassis team's (Rule 11).
 decide to approve. Once they instruct it and the gates hold, it merges.)
 
 So: **the human decides to approve; the agent then executes approval + merge together**,
-applying the rules below. (The mechanical hygiene actions — `conflict_ping`, `azp_run`, `easycla_run`,
+applying the rules below. (The mechanical hygiene actions — `conflict_ping`, `azp_run`, `easycla_run`, `cla_fail_notify`,
 `ci_fail_notify`, commit-message and title/description fixes — remain autonomous; they
 only nudge authors and surface state, they never render a positive verdict.)
 
@@ -90,7 +90,7 @@ only nudge authors and surface state, they never render a positive verdict.)
      | Cause | Fix | Who |
      |---|---|---|
      | `EasyCLA` missing on the head | Comment `/easycla`; the check reports in about a minute. Ledger `easycla_run`. `--merge --apply` posts it once per head. | Agent, autonomous |
-     | `EasyCLA` FAILURE | The author hasn't signed the CLA. Ask them to sign via the link on the PR. | Author |
+     | `EasyCLA` FAILURE | The author hasn't signed the CLA. Ask them once per PR to sign and comment `/easycla` (ledger `cla_fail_notify`; `sweep.py --cla-notify [PR ...] --apply`, all open PRs when none given; skips automation accounts). They fix it. | Agent asks, autonomous; author signs |
      | `Semgrep` (or another required check) missing on the head | Update the branch from master so CI runs on a new head. The push dismisses approvals. | Brad decides; then re-approve once CI passes |
      | Head moved, approvals dismissed | Re-review the new head; re-approve only on Brad's instruction. | Brad |
      | Other Rule 8 gate | As that gate says. | As that gate says |

@@ -19,6 +19,11 @@ Part of the review-tracking policy — see [POLICY.md](../POLICY.md) for scope, 
    post the one-time policy notice to any with weak/missing-signoff messages, so
    the author can fix it before the PR is merge-ready. Not gated on CI/merge
    state; idempotent via `commit_msg_notice`.
+4d. **CLA hygiene:** run `sweep.py --cla-notify --apply` (all open PRs). Where
+   EasyCLA fails, it asks the author once per PR to sign the CLA and comment
+   `/easycla` (`cla_fail_notify`). Not gated on CI/merge state. A *missing*
+   EasyCLA result is different: that's ours to fix with `/easycla` at merge time
+   (see "Merge queue: check, fix, merge" in [merge.md](merge.md)).
 5. **Commit & push — always, every cycle.** Any change this repo makes to its own
    tracked files — `actions.jsonl` (the ledger), `review-findings.md`, the
    `helpers/` tool, `data/` snapshots, or these docs — **must be committed and
@@ -33,8 +38,8 @@ Part of the review-tracking policy — see [POLICY.md](../POLICY.md) for scope, 
    As the final step of **every** task that changes PR state or our view of it
    (a sweep, a deep-review batch, re-reviews, corrections, approvals, merges),
    regenerate `review-findings.md` (minimal — only PRs awaiting our action, per
-   the §10 inclusion rule, sorted by recommendation with anchor links, one dated
-   note for this run), then commit and push it. Verify each listed PR's state
+   the §10 inclusion rule, sorted by recommendation with anchor links, current
+   state only, no dated or history notes), then commit and push it. Verify each listed PR's state
    (open / draft / merged) from GitHub when regenerating. The task is not done
    until the pushed page matches the ledger.
 7. **Report** to the human, after the page is pushed: new actions taken,

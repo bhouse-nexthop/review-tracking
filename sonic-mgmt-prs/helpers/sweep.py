@@ -61,6 +61,12 @@ CI_FIX_TMPL = ("Hi @{author}, CI is failing on this PR (it ran on the current co
                "them? Once CI is green we'll proceed with review. Thanks!")
 AZP_BODY = "/azp run"
 EASYCLA_BODY = "/easycla"
+CLA_FAIL_TMPL = ("Hi @{author}, the EasyCLA check is failing on this PR, which means the "
+                 "Linux Foundation CLA isn't signed for the commit author. The PR can't "
+                 "merge until it passes. Please sign through the link in the EasyCLA "
+                 "comment or check details, then comment `/easycla` to re-run the check. "
+                 "If the commit email isn't the one tied to your CLA, amend the commits "
+                 "to use it. Thanks!")
 # Required status checks on master that are NOT in the PR-gate CI rollup's normal
 # pass/fail: they were made required after many PRs' heads were pushed, so an old
 # head simply has no result and GitHub keeps the PR BLOCKED (auto-merge turns on,
@@ -567,6 +573,41 @@ def required_check_gaps(checks):
     return {n: seen.get(n, "MISSING") for n in REQUIRED_CHECKS if seen.get(n) != "SUCCESS"}
 
 
+def cla_fail_notify(pr, d, ledger, apply):
+    """Ask the author to sign the CLA, once per PR (signing isn't per head).
+    Returns True if the ask is on record."""
+    if any_action(ledger, pr, "cla_fail_notify"):
+        return True
+    author = (d.get("author") or {}).get("login", "")
+    # Automation accounts can't sign a CLA; their owners handle it.
+    if (not apply or not author or (d.get("author") or {}).get("is_bot")
+            or author.endswith("[bot]") or "elastictest" in author):
+        return False
+    url = post_comment(pr, CLA_FAIL_TMPL.format(author=author))
+    if url:
+        append_ledger({"pr": pr, "action": "cla_fail_notify", "date": today(),
+                       "sha": d.get("headRefOid", ""), "detail": url})
+    return bool(url)
+
+
+def cla_sweep(prs, apply):
+    """Ask authors of the given PRs (all open PRs if none) to sign when EasyCLA fails."""
+    ledger = load_ledger()
+    if not prs:
+        prs = [int(x) for x in (gh_json(["pr", "list", "--repo", REPO, "--state", "open",
+                                         "--limit", "2000", "--json", "number",
+                                         "--jq", "[.[].number]"]) or [])]
+    for pr in prs:
+        d = gh_json(["pr", "view", str(pr), "--repo", REPO, "--json",
+                     "author,headRefOid,statusCheckRollup"]) or {}
+        st = required_check_gaps(d.get("statusCheckRollup")).get("EasyCLA")
+        if st not in ("FAILURE", "ERROR", "ACTION_REQUIRED"):
+            continue
+        done = cla_fail_notify(pr, d, ledger, apply)
+        print(f"#{pr} @{(d.get('author') or {}).get('login')}: EasyCLA {st} — "
+              + ("asked" if done else "would ask (dry-run)" if apply is False else "skipped"))
+
+
 def fix_required_checks(pr, d, ledger, apply):
     """Merge-queue gate: report what blocks the required checks and apply the
     autonomous fix. Returns a list of blocker strings (empty = clear)."""
@@ -586,8 +627,10 @@ def fix_required_checks(pr, d, ledger, apply):
                         ("/easycla posted; re-run --merge once it reports SUCCESS"
                          if done else "post /easycla (pass --apply)"))
         elif name == "EasyCLA" and st in ("FAILURE", "ERROR", "ACTION_REQUIRED"):
-            miss.append("EasyCLA FAILURE — the author hasn't signed the CLA; ask them to "
-                        "sign via the EasyCLA link on the PR")
+            sent = cla_fail_notify(pr, d, ledger, apply)
+            miss.append("EasyCLA FAILURE — the author hasn't signed the CLA; " +
+                        ("author asked to sign (cla_fail_notify)" if sent
+                         else "ask them to sign (pass --apply)"))
         elif st == "MISSING":
             miss.append(f"{name} never ran on this head (head predates the requirement) — "
                         "needs the branch updated from master. Human decision: the push "
@@ -1646,6 +1689,8 @@ def main():
     ap.add_argument("--review-detail", default="", help="detail string for --record-review")
     ap.add_argument("--issues", action="store_true",
                     help="report issue linkage + manual-close-on-merge candidates (uses API)")
+    ap.add_argument("--cla-notify", type=int, nargs="*", metavar="PR",
+                    help="ask authors to sign the CLA where EasyCLA fails (given PRs, or all open)")
     ap.add_argument("--close-issues", type=int, metavar="PR",
                     help="after MERGE: close the manual-close issue candidates for PR + log issue_close")
     ap.add_argument("--merge", type=int, metavar="PR",
@@ -1712,6 +1757,9 @@ def main():
         return
     if args.commits:
         report_commit_hygiene()
+        return
+    if args.cla_notify is not None:
+        cla_sweep(args.cla_notify, args.apply)
         return
     if args.close_issues:
         close_issues_for_merged_pr(args.close_issues, args.apply)
