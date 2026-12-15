@@ -1764,7 +1764,8 @@ def we_approved(d):
 
 def latest_action(pr, ledger):
     acts = [e for e in ledger if e["pr"] == pr]
-    return max(acts, key=entry_ts) if acts else None
+    # Same timestamp (deep_review + its hand-off are logged together): the later line wins.
+    return max(enumerate(acts), key=lambda ie: (entry_ts(ie[1]), ie[0]))[1] if acts else None
 
 
 BOTS = {"mssonicbld", "azure-pipelines", "github-actions",
