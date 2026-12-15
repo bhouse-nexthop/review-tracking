@@ -1370,3 +1370,4 @@
 {"pr": 29774, "action": "merge", "date": "2026-12-15", "sha": "f7d6a935a124ebd7c931d76f050068f7c08781ce", "detail": "merge queue (queued): [vpp] Enable management VRF tests on T0 and T1-LAG on sonic-vpp.", "ts": "2026-12-15T13:52:22Z"}
 {"pr": 27126, "action": "merge", "date": "2026-12-15", "sha": "2c7b757e2ad9c082250ad9cc1d560624b8a15d12", "detail": "merge queue (queued): Ensure teardown on reload failure for setup_po2vlan fixture", "ts": "2026-12-15T13:53:25Z"}
 {"pr": 29582, "action": "merge", "date": "2026-12-15", "sha": "ad76d21077172f27bdafe65060c17484aecf9014", "detail": "merge queue (queued): Fix orchagent logrotate neighbor cleanup", "ts": "2026-12-15T13:54:03Z"}
+{"pr": 29605, "action": "merge", "date": "2026-12-15", "sha": "9d8a1d39e89ab4ffb8760159669cccaf3b52311a", "detail": "merge queue (queued): [fdb]: Send test_fdb_mac_move ARPs to the VLAN MAC and pin mux on dualtor", "ts": "2026-12-15T13:55:18Z"}

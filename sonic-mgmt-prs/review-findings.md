@@ -2,9 +2,9 @@
 
 **Everything that is waiting on Brad**, top to bottom: your open decisions, people who answered our hand-offs, mechanical posts the sweep wants to send, and the results of the deep-review passes (2026-12-11 and 2026-12-13). Each decision row links to its brief (click, read, back, next). Full state and history live in `actions.jsonl` and git. Recommendations weigh whether the diff matches the description, complexity, **author trust** (§8.1), and **whether CI actually runs the test** (a green check on a skipped test proves nothing; see the CI column). _"Approve" here is internal decision support for Brad. It is never posted, and approval is the human reviewer's call._
 
-**Tally:** [Your decisions](#your-decisions) 66 open (Approve 59 · Get another opinion 3 · Reject 2 · Needs human decision 2) · [Deep-review results](#deep-review-results) 213 posted in three batches (163 Request changes · 50 Comment) · [People responded](#people-responded-re-evaluate) 29 · [Planned posts](#planned-mechanical-posts-not-sent) 77 held (65 CI-fail · 3 conflict · 9 escalate; plus 40 infra holds and 30 `/azp run`s: 24 no-CI, 6 stale reruns)
+**Tally:** [Your decisions](#your-decisions) 65 open (Approve 58 · Get another opinion 3 · Reject 2 · Needs human decision 2) · [Deep-review results](#deep-review-results) 213 posted in three batches (163 Request changes · 50 Comment) · [People responded](#people-responded-re-evaluate) 29 · [Planned posts](#planned-mechanical-posts-not-sent) 77 held (65 CI-fail · 3 conflict · 9 escalate; plus 40 infra holds and 30 `/azp run`s: 24 no-CI, 6 stale reruns)
 
-_2026-12-15: on your instruction, #29573 (skip Redfish CACL checkpoint setup on non-BMC DUTs), #29580 (IPv6 subnet decap route `add` → `replace`) #29585 (wait for the ACL test's ARP responder to be ready) #29774 (enable management VRF tests on VPP) #27126 (po2vlan fixture teardown runs even if reload fails) and #29582 (logrotate test flushes permanent neighbor entries) were approved and added to the merge queue. #29573 and #29580 have merged; the rest are still queued. The repo merges only through the queue, so `sweep.py --merge --apply` now enqueues there. All six are off Your decisions. Found while checking #29585, separate from it: `/tmp/from_t1.json` is written on the sonic-mgmt host and shared by concurrent runs on different testbeds (6 test files use it). That race is older than #29585 and could be a separate issue._
+_2026-12-15: on your instruction, #29573 (skip Redfish CACL checkpoint setup on non-BMC DUTs), #29580 (IPv6 subnet decap route `add` → `replace`) #29585 (wait for the ACL test's ARP responder to be ready) #29774 (enable management VRF tests on VPP) #27126 (po2vlan fixture teardown runs even if reload fails) #29582 (logrotate test flushes permanent neighbor entries) and #29605 (FDB MAC-move test ARPs to the VLAN MAC, mux pinned on dualtor) were approved and added to the merge queue. #29573 and #29580 have merged; the rest are still queued. The repo merges only through the queue, so `sweep.py --merge --apply` now enqueues there. All seven are off Your decisions. Found while checking #29585, separate from it: `/tmp/from_t1.json` is written on the sonic-mgmt host and shared by concurrent runs on different testbeds (6 test files use it). That race is older than #29585 and could be a separate issue._
 
 _2026-12-13 (third deep-review batch complete): the 12-13 dry run (626 open PRs) found **62 PRs** ready for deep review: 53 never reviewed, mostly PRs that went green after our `/azp run`s, and 9 re-reviews after new pushes (#25349, #25739, #27040, #27207, #28405, #28675, #28779, #29111, #29828). **All 62 are reviewed and posted** (35 Request changes, 27 Comment); see the [2026-12-13 batch](#2026-12-13-batch-62). The 27 Comments are internal Approves and are now in [Your decisions](#your-decisions), with two Get-another-opinion verdicts (#28779, #29856). Five of the new Approves are chassis PRs, review only, never merge: #28867, #28882, #28885, #28887, #28888. #29349 also has the `chassis` label, but the reviewers read it as not chassis work; clearing that is your call. Holds: #29644 must merge before #27040, #27207, #28405 and #28675; #28956 waits on buildimage#31405; #29119 waits on buildimage#30607. The planned mechanical posts are **still held** and nothing in them was sent. The CI-fail list grew from 35 to 65, and **#26530 is back on it, so the sweep.py bug (note a) is not fixed**._
 
@@ -37,7 +37,6 @@ The 18 open rows carried from 12-10, plus 20 new rows from the 12-11 first pass 
 | [#29772](#pr-29772) | [gcu] Enable Monit refresh for BGP listener tests | zypgithub / NVIDIA / High | Yes | **Approve**: 2-line opt-in marker with precedent | No change |
 | [#29831](#pr-29831) | [dns] Run dns_resolv_conf and migrate_dns tests on multi-ASIC DUTs | YatishSVC / Microsoft / High | Yes (incl. multi-ASIC) | **Approve**: skip removal plus per-ASIC backup fix | **12-13 sweep: CI now fails on current code (12-12)**; on the held [CI-fail list](#ci-fail-notices-65) |
 | [#29786](#pr-29786) | [crm] Move test_crm_nexthop_group routes off neighbor IPs | isiddeeq-cisco / Cisco / High | Partial (+ HW) | **Approve**: cisco-8000 before/after posted | No change |
-| [#29605](#pr-29605) | [fdb]: Send test_fdb_mac_move ARPs to the VLAN MAC and pin mux on dualtor | yyynini / Microsoft / Expert | Partial (+ HW) | **Approve**: no findings; active-standby HW run | No change |
 | [#29512](#pr-29512) | [link_flap] Ignore FRR Buffer data in cont link flap memory check | nferber1 / NVIDIA / Unproven | Partial (+ HW) | **Approve**: unbounded subtraction is a non-blocking Minor | No change |
 | [#27181](#pr-27181) | [qos] Skip DPC backplane ports in traditional buffer test | prabhataravind / Microsoft / Expert | No (+ author rerun) | **Approve**: matches product DPC design; has `automerge` | No new activity; now also labelled `Qualified-approval`, so it may merge on its own |
 | [#29648](#pr-29648) | [HFT] Test several object types in one profile | weiguo-nvidia / NVIDIA / Expert | No (vendor HW) | **Approve**: HW result now updated by author | Author replied 12-11: PR description updated with a pass on SN5640 at the current revision (68 counter series). Answers our pre-merge Minor; TAM mode not stated |
@@ -603,20 +602,6 @@ _Same order as [Your decisions](#your-decisions) (the 43 rows that have briefs),
 - **Reviews:** none. **Matches description:** Yes. **Conflicts / dups:** none. **Linked issues:** none.
 - **CI runs the test?** Partial. KVM covers the templates; the cisco-8000 collision is covered by the author's before/after (2 failed + 5 errors → 5 passed).
 - **Posted (nit):** `Signed-off-by` carries the GitHub handle, not a full name.
-
-[↑ back to your decisions](#your-decisions)
-
-<a id="pr-29605"></a>
-
-### [PR #29605](https://github.com/sonic-net/sonic-mgmt/pull/29605) — [fdb]: Send test_fdb_mac_move ARPs to the VLAN MAC and pin mux on dualtor
-- **Author / affiliation / trust:** yyynini / Microsoft / Expert
-- **➡ Recommendation:** **Approve.** Every claim verified against source; HW evidence covers the path CI can't reach.
-- **Type / complexity:** Bug fix (test only) / Low, 1 file, +11/-5.
-- **Summary:** Sends the ARP flood to the VLAN MAC (on dualtor that's the RIF MAC, not `router_mac`), uses the same enumerated DUT throughout, and pins the mux on active-standby.
-- **Reviews:** Copilot bot only; its two inline asks for active-standby results are answered by the 12-03 body edit. **Matches description:** Yes. **Conflicts / dups:** none. **Linked issues:** none.
-- **CI runs the test?** Partial. t0 and dualtor-aa-vpp in CI; active-standby toggle covered by the author's Cisco 8101 run (fanout FDB 87,576 → 12,096).
-- **Posted:** no findings; optional follow-up for the same pattern in `fdb/test_fdb.py:275`.
-- **Before merging:** strip `Co-authored-by` / `Copilot-Session` trailers. 202605 backport is for release managers.
 
 [↑ back to your decisions](#your-decisions)
 
