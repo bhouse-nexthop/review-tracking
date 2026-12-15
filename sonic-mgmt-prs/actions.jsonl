@@ -1394,3 +1394,4 @@
 {"pr": 28865, "action": "chassis_handoff", "date": "2026-12-15", "detail": "approved; merge left to the chassis team", "ts": "2026-12-15T14:15:46Z"}
 {"pr": 29797, "action": "participant_ask", "date": "2026-12-15", "sha": "dcd761e001f5d5d955ffc78994e27c56c1dfed60", "detail": "aharonmalkin,rawal01 @ dcd761e001f5: https://github.com/sonic-net/sonic-mgmt/pull/29797#issuecomment-7737945277", "ts": "2026-12-15T14:16:27Z"}
 {"pr": 29801, "action": "merge", "date": "2026-12-15", "sha": "582b3cc51c32cbe51e733e357690ca42fc3e37c1", "detail": "merge queue (queued): [route]: Check staticroutebfd with a blackhole-only static route", "ts": "2026-12-15T14:16:54Z"}
+{"pr": 27413, "action": "merge", "date": "2026-12-15", "sha": "88f7869865be937adcdc04d1126e6994f82679e8", "detail": "auto-merge enabled, not queued (mergeStateStatus=BLOCKED): fix(dualtor): reset mux start limit before recovery", "ts": "2026-12-15T14:18:22Z"}
