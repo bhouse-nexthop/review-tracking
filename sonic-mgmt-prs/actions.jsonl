@@ -1564,3 +1564,5 @@
 {"pr": 28600, "action": "participant_ask", "date": "2026-12-15", "sha": "ebc0fa5f028db2d1acb98a4718a44348bdc6cc7b", "detail": "bingwang-ms: https://github.com/sonic-net/sonic-mgmt/pull/28600#issuecomment-7742864030", "ts": "2026-12-15T16:57:55Z"}
 {"pr": 25514, "action": "participant_ask", "date": "2026-12-15", "sha": "f35d6a06b7338641bd73d8016aa001cf49b03a6c", "detail": "yxieca: https://github.com/sonic-net/sonic-mgmt/pull/25514#issuecomment-7742864741", "ts": "2026-12-15T16:57:56Z"}
 {"pr": 29269, "action": "participant_ask", "date": "2026-12-15", "sha": "8ea4f98d47cd70fd6965ae25b9f86aefe3081e1c", "detail": "nhe-nv,wrideout-arista: https://github.com/sonic-net/sonic-mgmt/pull/29269#issuecomment-7742865443", "ts": "2026-12-15T16:57:58Z"}
+{"pr": 29330, "action": "participant_cleared", "date": "2026-12-15", "detail": "wenjwang-nv: late comment reviewed by human", "ts": "2026-12-15T17:27:49Z"}
+{"pr": 29330, "action": "merge", "date": "2026-12-15", "sha": "d4318ccb61bd3c96fb8a8aed8dd0365a4c32e375", "detail": "merge queue (queued): bgp: scope converged EOS cleanup in IPv6 NLRI test", "ts": "2026-12-15T17:28:08Z"}

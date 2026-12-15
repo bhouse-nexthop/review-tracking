@@ -1026,6 +1026,10 @@ def unapproved_participants(pr, d, ledger=()):
         if not w or w in (author, REVIEWER.lower()) or w in bots or is_bot(w):
             continue
         if latest.get(w) != "APPROVED":
+            # A human can clear a participant whose comments aren't review
+            # concerns (e.g. only a backport request); a later comment blocks again.
+            if last_said[w] and last_said[w] <= cleared.get(w, ""):
+                continue
             out.append((w, "not approved"))
         elif last_said[w] > approved_at.get(w, "") and last_said[w] > cleared.get(w, ""):
             out.append((w, f"commented after approving ({last_said[w][:16]}) — human must clear"))

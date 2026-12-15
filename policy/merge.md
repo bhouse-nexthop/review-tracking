@@ -66,6 +66,10 @@ only nudge authors and surface state, they never render a positive verdict.)
      `sweep.py --merge <PR> --participant-ok <login>` (logged as
      `participant_cleared`; a later comment blocks again). The agent never
      clears it on its own judgment.
+     **The same human clear covers a participant who never approved** when
+     their comments aren't review concerns, e.g. only a backport request
+     (Brad, 2026-12-15, #29330). The agent surfaces the case; only a human
+     clears it.
   7. **Not a chassis PR** (Rule 11) — those are never merged by us.
   8. **Ansible/topology changes carry their extra evidence** (Rule 10).
   9. **Required checks pass on the head.** master's merge queue also waits on
