@@ -4,7 +4,11 @@ Part of the review-tracking policy — see [POLICY.md](../POLICY.md) for scope, 
 
 ### Rule 4 — Fresh PR → deep review
 - **Trigger:** `MERGEABLE`, CI = PASS, fresh (within 2 weeks), and no
-  `deep_review` for the current head SHA.
+  `deep_review` for the current head SHA. **Also re-review** when a human
+  responded after our hand-off on the same head (a reply, a review, an answer
+  to our ask). That's our job, not a row for Brad (Brad, 2026-12-15): the
+  sweep marks it `deep_review` with reason "RE-REVIEW", and it goes through the
+  normal pipeline without asking.
 - **Action:** produce a **review brief** (one per PR) and record `deep_review`.
   Present briefs to the human; do not approve.
 - **Start from the scaffold.** `helpers/sweep.py --scaffold-review <PR>` (or

@@ -770,7 +770,16 @@ def classify_and_plan(detail, ledger):
                 sha = d.get("headRefOid", "")
                 reviewed = any(e["pr"] == pr and e["action"] == "deep_review"
                                and e.get("sha", "") in ("", sha) for e in ledger)
-                if reviewed:
+                la = latest_action(pr, ledger)
+                resp = (human_response_since(d, entry_ts(la))
+                        if reviewed and la and la["action"] in HANDOFF else None)
+                if resp:
+                    # Someone answered our hand-off without pushing: re-review it.
+                    # It's our job, not a row for Brad (Brad, 2026-12-15).
+                    row["action"] = "deep_review"
+                    row["reason"] = (f"Rule 4: RE-REVIEW — {resp[0]} {resp[1]} @ {resp[2][:16]} "
+                                     f"after our {la['action']}")
+                elif reviewed:
                     row["action"] = "none"; row["reason"] = "Rule 4: already deep-reviewed (current SHA)"
                 else:
                     row["action"] = "deep_review"; row["reason"] = "Rule 4: ELIGIBLE for deep review"

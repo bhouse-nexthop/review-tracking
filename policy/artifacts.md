@@ -32,7 +32,9 @@ Part of the review-tracking policy — see [POLICY.md](../POLICY.md) for scope, 
   **Only items Brad acts on (Brad, 2026-12-15).** Every entry must need a decision
   or action from Brad. Autonomous sweep actions never appear: CI-fail notices,
   conflict pings, `/azp run`s, infra holds, CLA asks, participant asks. The sweep
-  posts those itself and the ledger records them. Escalations stay, in an
+  posts those itself and the ledger records them. "People responded" keeps only
+  rows Brad must act on (close, reply, a judgment call); a response that needs a
+  re-review is re-reviewed (Rule 4) and comes back as a decision, never as a row. Escalations stay, in an
   `## Escalations` section, because they're handed to him.
 
   **Statistics table (Brad, 2026-12-15).** The page opens with a `## Statistics`
