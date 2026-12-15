@@ -1063,10 +1063,6 @@ def stats_table():
         if not pi.get("hasNextPage"):
             break
         after = pi.get("endCursor")
-    tot = gh_json(["api", "graphql", "-f",
-                   'query={repository(owner:"%s",name:"%s"){pullRequests(states:OPEN){totalCount}}}'
-                   % (owner, name)]) or {}
-    total = (((tot.get("data") or {}).get("repository") or {}).get("pullRequests") or {}).get("totalCount", len(prs))
     def ours(n):
         lab = {x["name"] for x in (n.get("labels") or {}).get("nodes", [])}
         req = {((x.get("requestedReviewer") or {}).get("login") or "").lower()
@@ -1078,36 +1074,55 @@ def stats_table():
     def mystate(n):
         r = (n.get("reviews") or {}).get("nodes") or []
         return r[0]["state"] if r else None
-    q_prs = [n for n in prs if ours(n)]
     open_nums = {n["number"] for n in prs}
+    # Universe: our queue plus any open PR we've reviewed.
+    uni = [n for n in prs if ours(n) or mystate(n)]
+    def state(n):
+        """The single most relevant state, first match wins."""
+        mine, ci = mystate(n), rollup(n)
+        if n.get("isInMergeQueue"):
+            return "In the merge queue"
+        if mine == "APPROVED":
+            return "Approved by us, merge held"
+        if mine == "CHANGES_REQUESTED":
+            return "Changes requested by us"
+        if mine == "COMMENTED":
+            return "Reviewed by us, awaiting your decision"
+        if n.get("isDraft"):
+            return "Draft, not reviewed"
+        if n.get("mergeable") == "CONFLICTING":
+            return "Merge conflict, not reviewed"
+        if ci in ("FAILURE", "ERROR"):
+            return "CI failing, not reviewed"
+        if ci in ("PENDING", "EXPECTED"):
+            return "CI running, not reviewed"
+        if ci == "NONE":
+            return "No CI run, not reviewed"
+        return "Ready for review"
+    order = ["In the merge queue", "Approved by us, merge held",
+             "Reviewed by us, awaiting your decision", "Changes requested by us",
+             "Ready for review", "CI running, not reviewed", "CI failing, not reviewed",
+             "No CI run, not reviewed", "Merge conflict, not reviewed", "Draft, not reviewed"]
+    from collections import Counter
+    cnt = Counter(state(n) for n in uni)
     led = load_ledger()
     def led_count(action, open_only=True):
         return len({e["pr"] for e in led if e.get("action") == action
                     and (not open_only or e.get("pr") in open_nums)})
-    rows = [
-        ("Open PRs in sonic-mgmt", total, ""),
-        ("In our queue", len(q_prs), "review requested from us or `%s` label (the sweep's set)" % TRIAGE_LABEL),
-        ("Draft", sum(n["isDraft"] for n in q_prs), "in our queue"),
-        ("Approved by us, open", sum(mystate(n) == "APPROVED" for n in prs), "our latest review"),
-        ("Changes requested by us, open", sum(mystate(n) == "CHANGES_REQUESTED" for n in prs), "our latest review"),
-        ("Commented by us, open", sum(mystate(n) == "COMMENTED" for n in prs), "includes approve suggestions awaiting your call"),
-        ("Not reviewed by us yet", sum(mystate(n) is None for n in q_prs), "in our queue"),
-        ("In the merge queue", sum(bool(n.get("isInMergeQueue")) for n in prs), ""),
-        ("CI failing", sum(rollup(n) in ("FAILURE", "ERROR") for n in q_prs), "in our queue"),
-        ("CI pending", sum(rollup(n) in ("PENDING", "EXPECTED") for n in q_prs), "in our queue"),
-        ("No CI run", sum(rollup(n) == "NONE" for n in q_prs), "in our queue"),
-        ("Merge conflicts", sum(n.get("mergeable") == "CONFLICTING" for n in q_prs),
-         "in our queue; GitHub computes this lazily, so it can undercount"),
-        ("`/azp run` posted, open", led_count("azp_run"), "PRs with at least one"),
-        ("CI-fail notices, open", led_count("ci_fail_notify"), "PRs"),
-        ("Conflict pings, open", led_count("conflict_ping"), "PRs"),
-        ("CI infra holds, open", led_count("ci_infra_hold"), "PRs"),
-        ("CLA-sign asks, open", led_count("cla_fail_notify"), "PRs"),
-        ("Deep-reviewed, open", led_count("deep_review"), "PRs"),
-        ("Merged by us", led_count("merge", open_only=False), "all time, from the ledger"),
-    ]
-    out = ["| Metric | Count | Scope |", "|---|---:|---|"]
-    out += [f"| {a} | {b} | {c} |" for a, b, c in rows]
+    out = [f"Our queue: open PRs with a review requested from us, the `{TRIAGE_LABEL}` "
+           "label, or a review by us. Each PR counts once, in its first matching state, "
+           "so the rows add up to the queue.", "",
+           "| State | PRs |", "|---|---:|"]
+    out += [f"| {k} | {cnt.get(k, 0)} |" for k in order]
+    out += [f"| **In our queue** | **{len(uni)}** |", "",
+            "Our actions on open PRs (a PR can have several):", "",
+            "| Action | Open PRs |", "|---|---:|"]
+    acts = [("Deep-reviewed", "deep_review"), ("`/azp run` posted", "azp_run"),
+            ("CI-fail notice", "ci_fail_notify"), ("Conflict ping", "conflict_ping"),
+            ("CI infra hold", "ci_infra_hold"), ("CLA-sign ask", "cla_fail_notify"),
+            ("Participant ask", "participant_ask")]
+    out += [f"| {a} | {led_count(k)} |" for a, k in acts]
+    out += ["", f"Merged by us, all time: **{led_count('merge', open_only=False)}**."]
     return "\n".join(out)
 
 

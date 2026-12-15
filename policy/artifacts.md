@@ -31,9 +31,10 @@ Part of the review-tracking policy — see [POLICY.md](../POLICY.md) for scope, 
   lives in `actions.jsonl` and git.
   **Statistics table (Brad, 2026-12-15).** The page opens with a `## Statistics`
   section, right after the intro and tally: the output of `sweep.py --stats`,
-  pasted as is. It counts open PRs, our queue, our latest review state, the
-  merge queue, CI and conflict state, and the open PRs each mechanical action
-  has touched. Regenerate it on every page refresh; never edit the numbers by hand.
+  pasted as is. Each PR in our queue (review requested, `triage-Nexthop` label,
+  or reviewed by us) counts once, in its most relevant state, so the state rows
+  add up to the queue. No repo-wide total. A second table counts the open PRs
+  each of our actions has touched. Regenerate it on every page refresh; never edit the numbers by hand.
 - **`actions.jsonl`** — the **machine system of record** (append-only ledger, §3).
   Holds every action + timestamp, the awaiting-other state, and (on re-sweep) when
   the author responds — which is what brings a PR *back* into `review-findings.md`.
