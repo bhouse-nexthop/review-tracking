@@ -91,6 +91,18 @@ Part of the review-tracking policy — see [POLICY.md](../POLICY.md) for scope, 
     - **Request changes / evidence request / other-opinion ask** →
       `event=REQUEST_CHANGES` with the itemized body (above). "Hold until the
       product lands" cases say so plainly and name the PRs being waited on.
+    - **Only a finding that blocks the merge earns Request changes (Brad,
+      2026-12-16).** That means a Blocker, a Major, or a gate (missing test
+      evidence, a hardware run, an SME call). A finding that is only "pre-merge"
+      (a Minor or Nit the author should fix before merge) goes out as a COMMENT
+      review, never Request changes.
+    - **A re-review with nothing blocking dismisses our standing Request changes
+      (Brad, 2026-12-16).** When a round posts as COMMENT (no further findings,
+      or only non-blocking ones), every earlier brb Request changes review on the
+      PR that is still in effect is dismissed in the same step, with the message
+      "Resolved in brb round <N>; see the latest review." Log `review_dismissed`.
+      A stale block left behind after we've said there's nothing more to fix is
+      a mistake.
     - **Everything else** (non-blocking findings, or none at all) →
       `event=COMMENT`, with the findings, or, when there are none, a short
       "No findings" note saying what brb checked (e.g. product facts against

@@ -21,7 +21,8 @@ Action types: `conflict_ping`, `azp_run`, `easycla_run` (`/easycla` re-trigger),
 notice; nudges.md), `review_comment` (a posted non-blocking brb review;
 not a hand-off), `correction` (a posted note retracting an earlier bot
 comment that was wrong, e.g. a `ci_fail_notify` on an infra failure; not a
-hand-off). (Approval is recorded
+hand-off), `review_dismissed` (our own earlier Request changes review, dismissed
+when a later brb round posts as COMMENT; not a hand-off). (Approval is recorded
 on GitHub, not the ledger.) The "handed-off" subset — `changes_requested`,
 `evidence_request`, `opinion_request`, `conflict_ping`, `azp_run`, `ci_fail_notify`,
 `escalate`, `merge`, `participant_ask` — removes a PR from `review-findings.md` until the author
