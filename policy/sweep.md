@@ -19,8 +19,8 @@ Part of the review-tracking policy — see [POLICY.md](../POLICY.md) for scope, 
    post the one-time policy notice to any with weak/missing-signoff messages, so
    the author can fix it before the PR is merge-ready. Not gated on CI/merge
    state; idempotent via `commit_msg_notice`.
-4d. **Required-check hygiene:** run `sweep.py --cla-notify --apply` (all open
-   PRs). Not gated on CI/merge state. For each required check (`REQUIRED_CHECKS`)
+4d. **Required-check hygiene:** run `sweep.py --cla-notify --apply` (every PR
+   in our queue, §1; never a PR outside it). Not gated on CI/merge state. For each required check (`REQUIRED_CHECKS`)
    with no SUCCESS on the head:
    - EasyCLA fails: ask the author once per PR to sign the CLA and comment
      `/easycla` (`cla_fail_notify`).

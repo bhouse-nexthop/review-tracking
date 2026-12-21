@@ -531,15 +531,20 @@ def last_fail_ts(checks):
     return last
 
 
-def fetch_prs():
-    # Scope (POLICY §1): requested-reviewer PRs UNION PRs labelled triage-Nexthop.
+def scope_numbers():
+    """Scope (POLICY §1): open non-draft PRs where REVIEWER is a requested reviewer,
+    UNION those labelled triage-Nexthop. Nothing outside this set is ours to touch."""
     prs = gh_json(["pr", "list", "--repo", REPO, "--search",
                    f"review-requested:{REVIEWER} draft:false", "--state", "open",
                    "--json", "number", "--limit", "5000"]) or []
     # Drafts are out of scope entirely (POLICY §1): no nudges, reviews or reminders.
     prs += gh_json(["pr", "list", "--repo", REPO, "--label", TRIAGE_LABEL, "--search", "draft:false",
                     "--state", "open", "--json", "number", "--limit", "5000"]) or []   # uncapped (user decision 2026-12-10)
-    nums = sorted({p["number"] for p in prs})
+    return sorted({p["number"] for p in prs})
+
+
+def fetch_prs():
+    nums = scope_numbers()
     # trigger mergeable computation (lazy), then fetch full detail
     for n in nums:
         subprocess.run(["gh", "pr", "view", str(n), "--repo", REPO,
@@ -649,14 +654,17 @@ def rebase_for_check(pr, d, check, ledger, apply):
 
 
 def cla_sweep(prs, apply):
-    """Required-check hygiene for the given PRs (all open PRs if none): ask the author
-    to sign when EasyCLA fails, post /easycla when it never ran on the head, and ask
-    for a rebase when another required check never ran on the head."""
+    """Required-check hygiene for the given PRs (the POLICY §1 queue if none): ask the
+    author to sign when EasyCLA fails, post /easycla when it never ran on the head, and
+    ask for a rebase when another required check never ran on the head. Named PRs
+    outside the queue are skipped."""
     ledger = load_ledger()
+    scope = set(scope_numbers())
     if not prs:
-        prs = [int(x) for x in (gh_json(["pr", "list", "--repo", REPO, "--state", "open",
-                                         "--limit", "2000", "--json", "number",
-                                         "--jq", "[.[].number]"]) or [])]
+        prs = sorted(scope)
+    for pr in [p for p in prs if p not in scope]:
+        print(f"#{pr}: not in our queue (no review request, no {TRIAGE_LABEL} label) — skipped")
+    prs = [p for p in prs if p in scope]
     for pr in prs:
         d = gh_json(["pr", "view", str(pr), "--repo", REPO, "--json",
                      "author,headRefOid,statusCheckRollup,isDraft,mergeable"]) or {}
@@ -1942,7 +1950,7 @@ def main():
     ap.add_argument("--issues", action="store_true",
                     help="report issue linkage + manual-close-on-merge candidates (uses API)")
     ap.add_argument("--cla-notify", type=int, nargs="*", metavar="PR",
-                    help="required-check hygiene (given PRs, or all open): CLA-sign ask, /easycla, "
+                    help="required-check hygiene (given PRs, or the whole review queue; never outside it): CLA-sign ask, /easycla, "
                          "rebase ask for a required check that never ran")
     ap.add_argument("--close-issues", type=int, metavar="PR",
                     help="after MERGE: close the manual-close issue candidates for PR + log issue_close")
