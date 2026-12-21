@@ -82,6 +82,13 @@ Part of the review-tracking policy — see [POLICY.md](../POLICY.md) for scope, 
     until the asks are met. Wherever these rules say "Request changes", read
     "a blocking COMMENT review". The bullets below describe the rule this
     overrides.
+    - **A standing Request changes from us is dismissed once the author acts
+      (Brad, 2026-12-21).** "Acted" means the PR's own diff (its added and
+      removed lines against the merge base, as Rule 8.6 compares them) differs
+      from the commit we reviewed. A merge from master, a rebase with no change,
+      or no push at all is no action: the block stays. Message: "The PR has
+      changed since this review, so it no longer blocks. brb will look at the new
+      head." Log `review_dismissed`, then re-review the head as usual.
   - **Post requests as a formal, blocking "Request changes" review — not a plain
     comment.** A change request, hardware-evidence request, or other-opinion ask
     is submitted as a GitHub **Request changes** review so it is **blocking** and
