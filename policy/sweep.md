@@ -19,11 +19,16 @@ Part of the review-tracking policy — see [POLICY.md](../POLICY.md) for scope, 
    post the one-time policy notice to any with weak/missing-signoff messages, so
    the author can fix it before the PR is merge-ready. Not gated on CI/merge
    state; idempotent via `commit_msg_notice`.
-4d. **CLA hygiene:** run `sweep.py --cla-notify --apply` (all open PRs). Where
-   EasyCLA fails, it asks the author once per PR to sign the CLA and comment
-   `/easycla` (`cla_fail_notify`). Not gated on CI/merge state. A *missing*
-   EasyCLA result is different: that's ours to fix with `/easycla` at merge time
-   (see "Merge queue: check, fix, merge" in [merge.md](merge.md)).
+4d. **Required-check hygiene:** run `sweep.py --cla-notify --apply` (all open
+   PRs). Not gated on CI/merge state. For each required check (`REQUIRED_CHECKS`)
+   with no SUCCESS on the head:
+   - EasyCLA fails: ask the author once per PR to sign the CLA and comment
+     `/easycla` (`cla_fail_notify`).
+   - EasyCLA missing: post `/easycla` once per head (`easycla_run`) (Brad, 2026-12-21).
+   - Semgrep or another required check missing: ask the author once per head to
+     rebase onto master and push (`rebase_ask`), since no comment re-runs it.
+     Skips drafts and conflicting PRs (Brad, 2026-12-21).
+   See "Merge queue: check, fix, merge" in [merge.md](merge.md).
 5. **Commit & push — always, every cycle.** Any change this repo makes to its own
    tracked files — `actions.jsonl` (the ledger), `review-findings.md`, the
    `helpers/` tool, `data/` snapshots, or these docs — **must be committed and

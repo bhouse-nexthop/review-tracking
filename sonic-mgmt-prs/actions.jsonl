@@ -2484,3 +2484,4 @@
 {"pr": 30109, "action": "review_comment", "date": "2026-12-21", "sha": "dd3d8ee8c3a46222ae9172299a9e3599900dfc8b", "detail": "https://github.com/sonic-net/sonic-mgmt/pull/30109#pullrequestreview-6448063347", "ts": "2026-12-21T20:25:53Z"}
 {"pr": 30066, "action": "deep_review", "date": "2026-12-21", "sha": "e30af42d4ce87026c38c3b366a809769fb7d9d98", "detail": "/home/bhouse/.cache/review-tracking/b263d925-634d-4c6a-943d-26e1c231c847/30066/synthesis.md", "ts": "2026-12-21T20:27:35Z"}
 {"pr": 30066, "action": "changes_requested", "date": "2026-12-21", "sha": "e30af42d4ce87026c38c3b366a809769fb7d9d98", "detail": "https://github.com/sonic-net/sonic-mgmt/pull/30066#pullrequestreview-6448092240", "ts": "2026-12-21T20:27:35Z"}
+{"pr": 21115, "action": "rebase_ask", "date": "2026-12-21", "sha": "2a49327a305ea0f3b57bf762e34fda1791ed3e88", "detail": "Semgrep missing: https://github.com/sonic-net/sonic-mgmt/pull/21115#issuecomment-7927201112", "ts": "2026-12-21T21:29:33Z"}

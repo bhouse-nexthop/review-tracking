@@ -67,6 +67,10 @@ CLA_FAIL_TMPL = ("Hi @{author}, the EasyCLA check is failing on this PR, which m
                  "comment or check details, then comment `/easycla` to re-run the check. "
                  "If the commit email isn't the one tied to your CLA, amend the commits "
                  "to use it. Thanks!")
+REBASE_FOR_CHECK_TMPL = ("Hi @{author}, the required {check} check has no result on this "
+                         "PR's latest commit, and it can't be re-run from a comment. The PR "
+                         "can't merge until it runs. Could you rebase onto master and push? "
+                         "That starts {check} and the rest of CI on the new commit. Thanks!")
 # Required status checks on master that are NOT in the PR-gate CI rollup's normal
 # pass/fail: they were made required after many PRs' heads were pushed, so an old
 # head simply has no result and GitHub keeps the PR BLOCKED (auto-merge turns on,
@@ -613,8 +617,41 @@ def cla_fail_notify(pr, d, ledger, apply):
     return bool(url)
 
 
+def easycla_run(pr, sha, ledger, apply):
+    """Post /easycla once per head. Returns True if it is on record."""
+    if any(e["pr"] == pr and e["action"] == "easycla_run" and e.get("sha") == sha
+           for e in ledger):
+        return True
+    if not apply:
+        return False
+    url = post_comment(pr, EASYCLA_BODY)
+    if url:
+        append_ledger({"pr": pr, "action": "easycla_run", "date": today(),
+                       "sha": sha, "detail": url})
+    return bool(url)
+
+
+def rebase_for_check(pr, d, check, ledger, apply):
+    """Ask the author to rebase when a required Actions check never ran on the head.
+    Nothing re-runs it from a comment; only a new head does. Once per head."""
+    sha = d.get("headRefOid", "")
+    if any(e["pr"] == pr and e["action"] == "rebase_ask" and e.get("sha") == sha
+           for e in ledger):
+        return True
+    author = (d.get("author") or {}).get("login", "")
+    if not apply or not author:
+        return False
+    url = post_comment(pr, REBASE_FOR_CHECK_TMPL.format(author=author, check=check))
+    if url:
+        append_ledger({"pr": pr, "action": "rebase_ask", "date": today(), "sha": sha,
+                       "detail": f"{check} missing: {url}"})
+    return bool(url)
+
+
 def cla_sweep(prs, apply):
-    """Ask authors of the given PRs (all open PRs if none) to sign when EasyCLA fails."""
+    """Required-check hygiene for the given PRs (all open PRs if none): ask the author
+    to sign when EasyCLA fails, post /easycla when it never ran on the head, and ask
+    for a rebase when another required check never ran on the head."""
     ledger = load_ledger()
     if not prs:
         prs = [int(x) for x in (gh_json(["pr", "list", "--repo", REPO, "--state", "open",
@@ -622,13 +659,25 @@ def cla_sweep(prs, apply):
                                          "--jq", "[.[].number]"]) or [])]
     for pr in prs:
         d = gh_json(["pr", "view", str(pr), "--repo", REPO, "--json",
-                     "author,headRefOid,statusCheckRollup"]) or {}
-        st = required_check_gaps(d.get("statusCheckRollup")).get("EasyCLA")
-        if st not in ("FAILURE", "ERROR", "ACTION_REQUIRED"):
-            continue
-        done = cla_fail_notify(pr, d, ledger, apply)
-        print(f"#{pr} @{(d.get('author') or {}).get('login')}: EasyCLA {st} — "
-              + ("asked" if done else "would ask (dry-run)" if apply is False else "skipped"))
+                     "author,headRefOid,statusCheckRollup,isDraft,mergeable"]) or {}
+        who = f"#{pr} @{(d.get('author') or {}).get('login')}"
+        for name, st in required_check_gaps(d.get("statusCheckRollup")).items():
+            if name == "EasyCLA" and st in ("FAILURE", "ERROR", "ACTION_REQUIRED"):
+                done = cla_fail_notify(pr, d, ledger, apply)
+                print(f"{who}: EasyCLA {st} — "
+                      + ("asked" if done else "would ask (dry-run)" if not apply else "skipped"))
+            elif name == "EasyCLA" and st == "MISSING":
+                done = easycla_run(pr, d.get("headRefOid", ""), ledger, apply)
+                print(f"{who}: EasyCLA missing — "
+                      + ("/easycla posted" if done else "would post /easycla (dry-run)"))
+            elif st == "MISSING":
+                # A draft isn't ready to merge, and Rule 1's conflict ping already asks
+                # a conflicting PR to rebase.
+                if d.get("isDraft") or d.get("mergeable") == "CONFLICTING":
+                    continue
+                done = rebase_for_check(pr, d, name, ledger, apply)
+                print(f"{who}: {name} missing — "
+                      + ("rebase asked" if done else "would ask for a rebase (dry-run)"))
 
 
 def fix_required_checks(pr, d, ledger, apply):
@@ -638,14 +687,7 @@ def fix_required_checks(pr, d, ledger, apply):
     sha = d.get("headRefOid", "")
     for name, st in required_check_gaps(d.get("statusCheckRollup")).items():
         if name == "EasyCLA" and st == "MISSING":
-            done = any(e["pr"] == pr and e["action"] == "easycla_run" and e.get("sha") == sha
-                       for e in ledger)
-            if apply and not done:
-                url = post_comment(pr, EASYCLA_BODY)
-                if url:
-                    append_ledger({"pr": pr, "action": "easycla_run", "date": today(),
-                                   "sha": sha, "detail": url})
-                    done = True
+            done = easycla_run(pr, sha, ledger, apply)
             miss.append("EasyCLA never ran on this head — " +
                         ("/easycla posted; re-run --merge once it reports SUCCESS"
                          if done else "post /easycla (pass --apply)"))
@@ -655,9 +697,10 @@ def fix_required_checks(pr, d, ledger, apply):
                         ("author asked to sign (cla_fail_notify)" if sent
                          else "ask them to sign (pass --apply)"))
         elif st == "MISSING":
-            miss.append(f"{name} never ran on this head (head predates the requirement) — "
-                        "needs the branch updated from master. Human decision: the push "
-                        "dismisses approvals, so re-approve once CI passes")
+            sent = rebase_for_check(pr, d, name, ledger, apply)
+            miss.append(f"{name} never ran on this head and can't be re-run from a comment — "
+                        + ("author asked to rebase (rebase_ask)" if sent
+                           else "ask the author to rebase (pass --apply)"))
         elif st in ("PENDING", "QUEUED", "IN_PROGRESS", "EXPECTED"):
             miss.append(f"{name} still running ({st})")
         else:
@@ -1899,7 +1942,8 @@ def main():
     ap.add_argument("--issues", action="store_true",
                     help="report issue linkage + manual-close-on-merge candidates (uses API)")
     ap.add_argument("--cla-notify", type=int, nargs="*", metavar="PR",
-                    help="ask authors to sign the CLA where EasyCLA fails (given PRs, or all open)")
+                    help="required-check hygiene (given PRs, or all open): CLA-sign ask, /easycla, "
+                         "rebase ask for a required check that never ran")
     ap.add_argument("--close-issues", type=int, metavar="PR",
                     help="after MERGE: close the manual-close issue candidates for PR + log issue_close")
     ap.add_argument("--merge", type=int, metavar="PR",

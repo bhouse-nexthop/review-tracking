@@ -100,9 +100,9 @@ only nudge authors and surface state, they never render a positive verdict.)
 
      | Cause | Fix | Who |
      |---|---|---|
-     | `EasyCLA` missing on the head | Comment `/easycla`; the check reports in about a minute. Ledger `easycla_run`. `--merge --apply` posts it once per head. | Agent, autonomous |
+     | `EasyCLA` missing on the head | Comment `/easycla`; the check reports in about a minute. Ledger `easycla_run`, once per head. Every sweep posts it on all open PRs (`sweep.py --cla-notify --apply`), and `--merge --apply` does too. | Agent, autonomous (every sweep: Brad, 2026-12-21) |
      | `EasyCLA` FAILURE | The author hasn't signed the CLA. Ask them once per PR to sign and comment `/easycla` (ledger `cla_fail_notify`; `sweep.py --cla-notify [PR ...] --apply`, all open PRs when none given; skips automation accounts). They fix it. | Agent asks, autonomous; author signs |
-     | `Semgrep` (or another required check) missing on the head | Update the branch from master so CI runs on a new head. The push dismisses approvals. | Brad decides; then re-approve once CI passes |
+     | `Semgrep` (or another required check) missing on the head | No comment re-runs it, and the old run can't be re-run once GitHub has expired it; only a new head starts it. Ask the author once per head to rebase onto master and push (ledger `rebase_ask`; `sweep.py --cla-notify`, run every sweep). Skip drafts, and conflicting PRs, which Rule 1 already asks to rebase. Brad may instead update the branch himself; either push dismisses approvals. | Agent asks, autonomous (Brad, 2026-12-21); re-approve once CI passes |
      | Required check still missing after a new head, and the PR is from a fork | GitHub holds Actions workflows (Semgrep, CodeQL) on fork PRs at `action_required` until a maintainer approves the run. Check `gh api "repos/sonic-net/sonic-mgmt/actions/runs?head_sha=<sha>"`. Confirm the diff touches nothing under `.github/`, then approve each held run (`POST .../actions/runs/<id>/approve`). Ledger `workflow_approve`. | Brad approves each time; auto mode blocks the agent |
      | Head moved, approvals dismissed | Re-review the new head; re-approve only on Brad's instruction. | Brad |
      | Other Rule 8 gate | As that gate says. | As that gate says |
