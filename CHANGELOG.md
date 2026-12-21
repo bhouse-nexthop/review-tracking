@@ -251,3 +251,4 @@ Part of the review-tracking policy — see [POLICY.md](POLICY.md) for scope, def
 - **2026-12-16** — Rule 4 posting: when a re-review posts as COMMENT, our earlier Request changes reviews still in effect are dismissed in the same step (`review_dismissed`).
 - **2026-12-21** — Rule 4 posting, temporary: every brb review posts as a COMMENT, never Request changes. A blocking round is still logged as a hand-off, and approval is still withheld until its asks are met.
 - **2026-12-21** — Rule 4 posting, temporary: a standing Request changes from us is dismissed once the PR's own diff changes since the reviewed commit. Merges from master and no push at all leave it standing. Applied to 77 reviews.
+- **2026-12-21** — Rule 4 posting: a re-check where the author hasn't acted is recorded, not re-posted; no brb post on a head Brad already approved.

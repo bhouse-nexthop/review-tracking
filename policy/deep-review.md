@@ -89,6 +89,11 @@ Part of the review-tracking policy — see [POLICY.md](../POLICY.md) for scope, 
       or no push at all is no action: the block stays. Message: "The PR has
       changed since this review, so it no longer blocks. brb will look at the new
       head." Log `review_dismissed`, then re-review the head as usual.
+    - **No repeat post when the author hasn't acted (2026-12-21).** A re-check
+      whose result is "the author hasn't answered and nothing changed" is
+      recorded (`--record-review`), not posted: a second copy of the same asks is
+      noise. The existing block stays. Likewise, no brb post on a head Brad has
+      already approved.
   - **Post requests as a formal, blocking "Request changes" review — not a plain
     comment.** A change request, hardware-evidence request, or other-opinion ask
     is submitted as a GitHub **Request changes** review so it is **blocking** and

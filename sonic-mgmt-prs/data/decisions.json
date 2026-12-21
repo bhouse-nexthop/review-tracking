@@ -135,6 +135,18 @@
   "title": "[dualtor] Prevent neighbor relearning during standby removal",
   "ts": "2026-12-15T22:58:09Z"
  },
+ "28779": {
+  "author_trust": "vchennepalli / VIAVI Solutions / Low",
+  "brief": "- **Author / affiliation / trust:** vchennepalli / VIAVI Solutions / Low\n- \u27a1 **Recommendation:** Approve \u2014 correct 2-line fix, a no-op on the default DSCP map; the reviewer who asked for hardware evidence has approved.\n- **Type / complexity:** Bug fix / Trivial (1 file, +2/-8)\n- **Summary:** m2o fluctuating-lossless test flows now send a DSCP that maps to the lossless TC (`prio_dscp_map[...]`) instead of the raw TC number, matching the background flows and sibling helpers.\n- **Reviews:** YatishSVC APPROVED on `8fa13cc`; amitpawar12 asked to review by sdszhang, silent. **Matches description:** Yes (body's \"code inspection only\" lines are stale). **Linked issues:** none.\n- **CI runs the test?** No. The 11-04 hardware run's queue counters show the fix working; the run itself failed on the platform's PFC, unrelated to this change.\n- **Posted (Comment):** round 3 \u2014 hardware-evidence item resolved; optional body nit.\n- **Before merging:** dismiss brb's round-2 Request changes (exit condition met).",
+  "ci_runs_test": "No (snappi hardware)",
+  "kind": "review",
+  "pr": 28779,
+  "recommendation": "Approve",
+  "sha": "8fa13cc296311acf3229ea32c52daf9d163f71df",
+  "state": "YatishSVC approved the current head after accepting the 11-04 queue-counter evidence; brb's round-3 COMMENT has nothing blocking. Our round-2 Request changes should be dismissed with this round.",
+  "title": "pfc: use actual DSCP values for test flows in m2o fluctuating lossle\u2026",
+  "ts": "2026-12-21T18:46:33Z"
+ },
  "28988": {
   "author_trust": "saiarcot895",
   "ci_runs_test": "\u2014",
@@ -144,6 +156,41 @@
   "state": "saiarcot895 (author): no matching physical or multi-server testbed; the rest comes in a follow-up PR",
   "title": "Add PTF as NTP server always",
   "ts": "2026-12-15T23:00:00Z"
+ },
+ "29144": {
+  "author_trust": "fzjalfred / Nvidia / High",
+  "ci_runs_test": "No (xfail never matches VS CI)",
+  "kind": "reply",
+  "pr": 29144,
+  "recommendation": "Request changes (skip-to-green; fix instead)",
+  "sha": "d6ecb147673ae4c1dd2c5310203a5ffed64448dd",
+  "state": "The author declined our fix-instead ask with \"Xfail is for tracking not for fix\" and gave no evidence. Buildimage master still appends the community on every allow-list path, so the product bug #26845 claims is unproven; your 2026-12-09 comment on #26845 calling it a bgpcfgd template bug may need correcting.",
+  "title": "Xfail test_bgp_allow_list for community stripping on t1-d96u4 GH#26845",
+  "ts": "2026-12-21T18:46:46Z"
+ },
+ "29304": {
+  "author_trust": "fzjalfred / Nvidia / High",
+  "brief": "- **Author / affiliation / trust:** fzjalfred / Nvidia / High\n- \u27a1 **Recommendation:** Approve\n- **Type / complexity:** Bug fix (flaky test) / Low, one line\n- **Summary:** After `config reload`, eth0 only comes back in `show lldp table` on the management switch's next LLDP frame (30s by default). The test now waits up to 60s instead of 10s, and still exits as soon as eth0 shows up.\n- **Reviews:** nhe-NV APPROVED (same company). **Matches description:** Yes. **Linked issues:** Fixes #29302 (auto-close is right).\n- **CI runs the test?** No for the changed line (physical testbeds only). The author's run in the description shows the case passing.\n- **Posted (Comment):** round 2, no further findings; FYI on the #25657 conflict.\n- **Before merging:** a qualified `tests/lldp` approver; maintainers pick between this and #25657; dismiss brb's round-1 change request.",
+  "ci_runs_test": "No (physical-only branch); author run attached",
+  "kind": "review",
+  "pr": 29304,
+  "recommendation": "Approve",
+  "sha": "f96db5602181c28313bbfc8673797e758b55e5c9",
+  "state": "The author added a physical run to the description showing test_lldp_interfaces_config_reload passed, which meets brb's only ask. The only approval is nhe-NV (same company, not a qualified approver), and #25657 takes the opposite approach to the same wait.",
+  "title": "Increase eth0 LLDP table wait timeout to cover tx-interval",
+  "ts": "2026-12-21T18:46:48Z"
+ },
+ "29424": {
+  "author_trust": "xixuej / NVIDIA / High",
+  "brief": "- **Author / affiliation / trust:** xixuej / NVIDIA / High\n- \u27a1 **Recommendation:** Approve\n- **Type / complexity:** Bug fix (shared pfcwd test helper) / Low\n- **Summary:** pfcwd tests stop picking ports with no PFC configured, such as the SN6810 service ports, where PFC watchdog can't run.\n- **Reviews:** nhe-NV and JibinBao APPROVED (both NVIDIA). **Matches description:** Yes. **Linked issues:** Fixes #29422 (auto-close is right).\n- **CI runs the test?** Partial: KVM gives every port PFC, so only the keep-everything path runs there. The author's SN6810_LD run covers the drop path.\n- **Posted (Comment):** round 2: evidence accepted; one non-blocking ask to make the skip message mention PFC.\n- **Before merging:** a cross-company approval; confirm CI green; dismiss brb's round-1 change request.",
+  "ci_runs_test": "Partial (KVM keep-all path only); SN6810_LD run posted",
+  "kind": "review",
+  "pr": 29424,
+  "recommendation": "Approve",
+  "sha": "4ad8b27a291eb93e4e1b461faa29bd71b6fba61c",
+  "state": "The author posted an SN6810_LD run showing the service ports dropped from the pfcwd test ports, which meets brb's evidence ask. One non-blocking skip-message nit is open, and both approvals are from NVIDIA, the author's company.",
+  "title": "[pfcwd] Skip ports without PFC when building test ports",
+  "ts": "2026-12-21T18:46:52Z"
  },
  "29430": {
   "author_trust": "YatishSVC / Microsoft / High",
@@ -224,5 +271,29 @@
   "state": "nhe-NV approved at head and CI is green. Your round-1 CHANGES_REQUESTED stands until you approve.",
   "title": "[stress] Wait for CRM route counts to stabilize before capturing announced baseline",
   "ts": "2026-12-15T22:58:10Z"
+ },
+ "29704": {
+  "author_trust": "fzjalfred / Nvidia / High",
+  "brief": "- **Author / affiliation / trust:** fzjalfred / Nvidia / High\n- \u27a1 **Recommendation:** Approve. Every round-1 ask is answered and the subset concern holds up against buildimage (multipath-relax).\n- **Type / complexity:** Bug fix (test flake) / Low, 2 files +39/-2\n- **Summary:** GR helper test waits for the pre-GR PT0 default-route next hops before picking a peer, so it stops picking a T1 peer mid-convergence on t0-isolated-d32u32s2. Fail-soft: logs a warning on timeout.\n- **Reviews:** brb round 1 changes requested, all answered. nhe-NV comment only (answered). **Matches description:** Yes. **Linked issues:** Fixes #29703.\n- **CI runs the test?** Partial: CI has no PT0 peers, so only the no-op path runs. Author reports a PT0 run on this head (no log pasted).\n- **Posted (Comment):** round 2, no further findings.\n- **Before merging:** dismiss our round-1 change request; no approvals yet.",
+  "ci_runs_test": "Partial (no PT0 peers in CI)",
+  "kind": "review",
+  "pr": 29704,
+  "recommendation": "Approve",
+  "sha": "7885ac6237fbd0daa792e39c8142633e6d7aec49",
+  "state": "Author answered all brb round-1 asks on the unchanged head, including a reported t0-isolated-d32u32s2 pass. brb round 2 posts no further findings; our round-1 change request should be dismissed.",
+  "title": "[bgp] Wait for default-route nexthops in GR helper test",
+  "ts": "2026-12-21T18:45:57Z"
+ },
+ "29810": {
+  "author_trust": "harjotsinghpawra / Cisco / High",
+  "brief": "- **Author / affiliation / trust:** harjotsinghpawra / Cisco / High\n- \u27a1 **Recommendation:** Approve. Land it together with #30036.\n- **Type / complexity:** Test fix, trivial. One marker changes from `t0` to `tgen`.\n- **Summary:** The snappi ICMP hardware-offload test now runs only on traffic-generator testbeds.\n- **Reviews:** brb round 1 requested changes. The author answered all three asks: a master run for one, and #30036 for the other two. There are no other reviewers.\n- **Matches description:** Yes.\n- **Linked issues:** none.\n- **CI runs the test?** No. The master hardware run in the body (SONiC.azure_cisco_master.50483, 3 passed) covers it.\n- **Posted (Comment):** round 2 says the asks are covered and asks to land it with #30036.\n- **Before merging:** land #30036 with this PR or right after it, so tgen nightlies get the capability skip. Both PRs touch the same `pytestmark` block, so one needs a rebase. Dismiss our round-1 Request changes.",
+  "ci_runs_test": "No (tgen not in PR checker); master hardware run posted",
+  "kind": "review",
+  "pr": 29810,
+  "recommendation": "Approve; land with #30036",
+  "sha": "a5261d2ddc7bb9d5eee2f34b7154de286752681d",
+  "state": "Our round-1 asks are settled: the author posted a master tgen run (3/3 pass), and the capability skip and mock cleanup are in follow-up #30036. Our round-1 Request changes review is still in effect on the unchanged head.",
+  "title": "[Dualtor] Mark icmp_offload snappi test for tgen topo only",
+  "ts": "2026-12-21T18:44:50Z"
  }
 }
