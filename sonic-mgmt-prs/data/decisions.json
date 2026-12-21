@@ -720,6 +720,18 @@
   "title": "[platform_tests] Skip FEC histogram test on Spectrum-1",
   "ts": "2026-12-21T20:06:43Z"
  },
+ "29942": {
+  "author_trust": "vitor-arista / Arista / High",
+  "brief": "- **Author / affiliation / trust:** vitor-arista / Arista / High\n- **\u27a1 Recommendation:** Approve. Narrow, VPP-gated ignore for a benign upstream VPP warning; regex verified against VPP source at the buildimage pin.\n- **Type / complexity:** Bug fix (test framework) / Low, 1 file +18\n- **Summary:** Adds autouse fixture `ignore_errors_on_vpp` in `tests/common/plugins/loganalyzer/__init__.py` that ignores the `l2fib_scan` \"Global learn count not updated\" ERR line on `asic_type == \"vpp\"` DUTs.\n- **Reviews:** aaronber0614 asked for `\\d+`; fixed in `d7a0f1d`; they approved the head. No open asks.\n- **Matches description:** Yes\n- **Linked issues:** none\n- **CI runs the test?** No. VPP PR jobs pass `--disable_loganalyzer`, so the fixture is a no-op in CI. Author reports a vpp-t0 run; brb matched the regex to VPP source and rsyslog config.\n- **Posted (Comment):** no findings, with a note that CI doesn't exercise the ignore.\n- **Before merging:** your approval; confirm CI green.",
+  "ci_runs_test": "No (VPP jobs disable loganalyzer)",
+  "kind": "review",
+  "pr": 29942,
+  "recommendation": "Approve",
+  "sha": "d7a0f1d5befe33fcb2c9ebfea9fc7fe5a21cb16e",
+  "state": "aaronber0614 approved the head after their regex fix landed. brb posted a no-findings comment; CI is green-mergeable but does not exercise the ignore.",
+  "title": "Create a loganalyzer ignore list for VPP",
+  "ts": "2026-12-21T20:07:50Z"
+ },
  "29959": {
   "author_trust": "vchennepalli / VIAVI Solutions / Low",
   "brief": "- **Author / affiliation / trust:** vchennepalli / VIAVI Solutions / Low\n- \u27a1 **Recommendation:** Approve. The effect is fully readable and the per-flow call is shown working on hardware.\n- **Type / complexity:** Test improvement / Low (1 file, +2/-2)\n- **Summary:** Passes `flow_names=[i]` to `is_traffic_converged()` in the reboot loop and names the flow in the assert message. Pass/fail is unchanged.\n- **Reviews:** none. **Matches description:** Yes. **Linked issues:** none.\n- **CI runs the test?** No; snappi needs a hardware testbed. The author's cold-reboot run used a variant with the same per-flow call plus a retry.\n- **Posted (Comment):** a nit asking what the tested variant changed.\n- **Before merging:** no approvals yet; author trust Low.",
@@ -744,6 +756,90 @@
   "title": "platform_tests/api/test_chassis.py::test_thermals: Only subtract thermal_skip_list entries that are present",
   "ts": "2026-12-21T18:54:32Z"
  },
+ "30004": {
+  "author_trust": "lolyu / Microsoft / Expert",
+  "brief": "- **Author / affiliation / trust:** lolyu / Microsoft / Expert\n- **\u27a1 Recommendation:** Approve. Three-line CI list change; the dualtor-aa-vpp checker ran the new scripts green with real asserts.\n- **Type / complexity:** CI coverage change / Low (1 file, +3/-0)\n- **Summary:** Adds `arp/test_arp_update.py`, `arp/test_stress_arp.py` and `arp/test_unknown_mac.py` to the `dualtor-aa-vpp` list in `pr_test_scripts.yaml`. One slice of draft #29834, split with #30005-#30008.\n- **Reviews:** yue-fred-gao approved the head; Copilot had no issues; no inline threads.\n- **Matches description:** Yes, except a wording nit on the mux state for `test_stress_arp.py`.\n- **Linked issues:** none.\n- **CI runs the test?** Yes. 2 passed / 3 skipped (existing dualtor marks) for test_arp_update; the other two run every case, traffic asserts included.\n- **Posted (Comment):** No blocking findings; one description nit and a merge-order note.\n- **Before merging:** drop the `Co-authored-by: Copilot` trailer from the squash message. #30005 or #30008 (whichever is second) and #29834 will need a rebase after this lands.",
+  "ci_runs_test": "Yes (dualtor-aa-vpp checker green on head)",
+  "kind": "review",
+  "pr": 30004,
+  "recommendation": "Approve",
+  "sha": "e5a5c5c6bfdfb452518ce639e890d9dd21b3eefc",
+  "state": "CI green on head including EasyCLA and Semgrep, mergeable. yue-fred-gao approved the head; no open asks.",
+  "title": "[vpp][ci] Run the ARP scripts on dualtor-aa-vpp",
+  "ts": "2026-12-21T20:11:17Z"
+ },
+ "30005": {
+  "author_trust": "lolyu / Microsoft / Expert",
+  "brief": "- **Author / affiliation / trust:** lolyu / Microsoft / Expert\n- \u27a1 **Recommendation:** Approve. One list line, 8 green runs on the exact target, skips are existing applicability marks.\n- **Type / complexity:** Testbed and framework / Low (1 file, +1/-0)\n- **Summary:** adds `dhcp_relay/test_dhcp_relay.py` to the `dualtor-aa-vpp` list in `pr_test_scripts.yaml`; full run grows about 370 to 426 min.\n- **Reviews:** yue-fred-gao approved head. **Matches description:** Yes. **Linked issues:** none (refs are PRs, split of #29834).\n- **CI runs the test?** Yes: dualtor-aa-vpp job passed on head, 12/6/0.\n- **Posted (Comment):** no findings; listed what brb checked, flagged rebase with #30004/#30008.\n- **Before merging:** drop the Copilot `Co-authored-by` trailer from the squash. The job is required, so a future flake here fails other PRs.",
+  "ci_runs_test": "Yes (the change is CI coverage)",
+  "kind": "review",
+  "pr": 30005,
+  "recommendation": "Approve",
+  "sha": "e3c71e238b87479017a61d1abc875d736b16dc33",
+  "state": "One-line addition of the DHCP relay script to the dualtor-aa-vpp checker; the job passed on head. yue-fred-gao approved the head; no open threads.",
+  "title": "[vpp][ci] Run the DHCP relay script on dualtor-aa-vpp",
+  "ts": "2026-12-21T20:12:35Z"
+ },
+ "30006": {
+  "author_trust": "lolyu / Microsoft / Expert",
+  "brief": "- **Author / affiliation / trust:** lolyu / Microsoft / Expert\n- **\u27a1 Recommendation:** Approve. Small, well-evidenced CI coverage add on a required checker; passes at head.\n- **Type / complexity:** CI coverage expansion / Low (1 file, +2/-0)\n- **Summary:** Adds `fib/test_fib.py` and `route/test_static_route.py` to the `dualtor-aa-vpp` PR-checker list. t0-vpp already runs both. Split out of #29834.\n- **Reviews:** yue-fred-gao APPROVED at head. Copilot asked to deselect `test_ecmp_group_member_flap`; author declined with timing data, addressed.\n- **Matches description:** Yes\n- **Linked issues:** None (all references are PRs)\n- **CI runs the test?** Yes. dualtor-aa-vpp check passed (test_fib 16/0/0, static_route 9/8/0); traffic checks run on VPP.\n- **Posted (Comment):** No blocking findings; nit on the Co-authored-by: Copilot trailer.\n- **Before merging:** drop the Co-authored-by trailer from the squash message; test_fib runs 82-114 min against a 150-min timeout, so watch for timeouts; #29834 duplicates the two lines and needs a rebase or close.",
+  "ci_runs_test": "Yes (dualtor-aa-vpp check passed at head)",
+  "kind": "review",
+  "pr": 30006,
+  "recommendation": "Approve",
+  "sha": "254603decdd5f5bc6963d39cc4d885c29ea954e2",
+  "state": "Two-line CI list change, dualtor-aa-vpp check green at head, yue-fred-gao approved at head, only thread (Copilot) addressed. Squash message should drop the Co-authored-by: Copilot trailer.",
+  "title": "[vpp][ci] Run the FIB and static route scripts on dualtor-aa-vpp",
+  "ts": "2026-12-21T20:12:52Z"
+ },
+ "30007": {
+  "author_trust": "lolyu / Microsoft / Expert",
+  "brief": "- **Author / affiliation / trust:** lolyu / Microsoft / Expert\n- **\u27a1 Recommendation:** Approve. The script already runs on t0-vpp and passed on dualtor-aa-vpp at the head.\n- **Type / complexity:** CI test-list change / Low (1 file, +1)\n- **Summary:** adds `acl/test_acl.py` to the `dualtor-aa-vpp` list in `pr_test_scripts.yaml`; about +51 min per full run, still 5 testbeds.\n- **Reviews:** yue-fred-gao approved at head; copilot no issues; no threads. **Matches description:** Yes. **Linked issues:** none (all references are PRs).\n- **CI runs the test?** Yes: 400 passed / 623 skipped / 0 failed; traffic and counters checked on VPP.\n- **Posted (Comment):** No findings, with what brb checked.\n- **Before merging:** squash and drop the `Co-authored-by: Copilot` line.",
+  "ci_runs_test": "Yes (own checker ran it, 0 failed)",
+  "kind": "review",
+  "pr": 30007,
+  "recommendation": "Approve",
+  "sha": "04f9b840fe3d8237d45f775b36806fe6cfaf7dac",
+  "state": "One-line CI list addition; the PR's dualtor-aa-vpp checker ran acl/test_acl.py with 0 failures. yue-fred-gao approved at head; no open asks.",
+  "title": "[vpp][ci] Run the ACL script on dualtor-aa-vpp",
+  "ts": "2026-12-21T20:13:54Z"
+ },
+ "30008": {
+  "author_trust": "lolyu / Microsoft / Expert",
+  "brief": "- **Author / affiliation / trust:** lolyu / Microsoft / Expert\n- **\u27a1 Recommendation:** **Approve.** Adds an existing test that already handles active-active to the dualtor-aa-vpp checker; the PR's own gate ran and passed it.\n- **Type / complexity:** CI coverage / Low (1 file, +1/-0).\n- **Summary:** Adds `decap/test_decap.py` to the `dualtor-aa-vpp` list in `.azure-pipelines/pr_test_scripts.yaml`. t0-vpp already runs it. About +9 min per full run, still 5 testbeds.\n- **Reviews:** yue-fred-gao approved the current head; no open asks. **Matches description:** Yes. **Linked issues:** none (#29834, #30004-#30007 are sibling PRs from the same split).\n- **CI runs the test?** Yes. `impacted-area-kvmtest-dualtor-aa-vpp` passed at head; no mark skips it on VPP.\n- **Posted (Comment):** no findings, plus a heads-up that #30004 / #30005 touch the same lines.\n- **Before merging:** drop the `Co-authored-by: Copilot` trailer from the squash message and keep the author's Signed-off-by. Whichever of #30004 / #30005 lands second needs a trivial rebase.",
+  "ci_runs_test": "Yes (dualtor-aa-vpp gate passed)",
+  "kind": "review",
+  "pr": 30008,
+  "recommendation": "Approve",
+  "sha": "8a05cd8a03ba0ee2b24da59b7e759a42f79597d4",
+  "state": "One-line CI list addition. yue-fred-gao approved the current head; the dualtor-aa-vpp checker passed and brb posted no findings.",
+  "title": "[vpp][ci] Run the decap script on dualtor-aa-vpp",
+  "ts": "2026-12-21T20:14:35Z"
+ },
+ "30016": {
+  "author_trust": "mdhoff-ms / Microsoft / Medium",
+  "brief": "- **Author / affiliation / trust:** mdhoff-ms / Microsoft / Medium\n- **\u27a1 Recommendation: Approve.** The lock closes the console-worker/main-thread `localhost` dispatcher race inside one `reboot()`. Three lenses traced every worker dispatch. Remaining items don't block.\n- **Type / complexity:** Bug fix (regression since #24288) / Low. One file, +23/-6.\n- **Summary:** Adds a `threading.Lock` held by the console worker across its cancel check and `get_graph_facts`, and taken by `reboot()` to set `reboot_started_event`. Console wait 10s to 20s.\n- **Reviews:** Copilot's grace-period thread is addressed by the lock. No human review; wangxin, lolyu, StormLiangMS, yutongzhang-microsoft requested.\n- **Matches description:** Yes.\n- **Linked issues:** #24288 is a merged PR, track only. Nothing to close.\n- **CI runs the test?** Partial. KVM t0 runs `platform_tests/test_reboot.py` through the new path; CI can't reproduce the race. Author attached Elastictest runs on SN4600C, 720DT, 8102.\n- **Posted (Comment):** unit test for lock ordering; lock is per call, so parallel `reboot()` calls sharing `localhost` (T2 linecard tests) can still collide; unbounded lock wait; stale 10s comments.\n- **Before merging:** open an Elastictest link to confirm a pass on f42203e7 (needs auth). Merge waits on a required review.",
+  "ci_runs_test": "Partial (lock path runs in KVM; race not reproducible)",
+  "kind": "review",
+  "pr": 30016,
+  "recommendation": "Approve",
+  "sha": "f42203e7c891d5c1458a3a2b14964f71e6dbb797",
+  "state": "brb posted non-blocking notes (unit test, per-call lock scope, stale 10s comments). No human review yet; 33/33 checks green; mergeable_state blocked on required review.",
+  "title": "[reboot] Add Extra Synchronisation for Console Worker",
+  "ts": "2026-12-21T20:16:57Z"
+ },
+ "30019": {
+  "author_trust": "fzjalfred / Nvidia / High",
+  "brief": "- **Author / affiliation / trust:** fzjalfred / Nvidia / High\n- \u27a1 **Recommendation:** Approve. bgpcfgd advertises static routes unless `advertise` is `\"false\"`, so the fixture's test prefixes leaked to the neighbor; this sets the flag.\n- **Type / complexity:** Bug fix (test fixture) / Trivial (1 file, +9/-9)\n- **Summary:** `setup_uN` in `tests/srv6/conftest.py` sets `advertise false` on `fcbb:bbbb:2::/48` and `fcbb:bbbb::/32`; install order now via `random.shuffle`.\n- **Reviews:** congh-nvidia approved. **Matches description:** Yes. **Linked issues:** #30018 (auto-closes on merge).\n- **CI runs the test?** Partial: t0-vpp and t1-lag-vpp run `test_srv6_dataplane.py` through the fixture and passed; Mellanox warmboot run by the author.\n- **Posted (Comment):** no findings; listed what brb checked.\n- **Before merging:** nothing open. #26623 edits the hunk above and will need a rebase after this lands.",
+  "ci_runs_test": "Partial (VPP dataplane; Mellanox warmboot run by author)",
+  "kind": "review",
+  "pr": 30019,
+  "recommendation": "Approve",
+  "sha": "597cbe42d4235347c8fa5dc175a1c72340766c5e",
+  "state": "Adds advertise false to the two setup_uN static routes so bgpcfgd stops redistributing them into BGP. congh-nvidia approved; no open threads; CI is green.",
+  "title": "[srv6] Keep uN test static routes local",
+  "ts": "2026-12-21T20:16:48Z"
+ },
  "30031": {
   "author_trust": "kmiyaji91 / HPE / Low",
   "brief": "- **Author / affiliation / trust:** kmiyaji91 / HPE / Low\n- \u27a1 **Recommendation:** Approve. The product facts match buildimage master's pins. The two open items are small, and the author already has the fix; better if it's pushed here first.\n- **Type / complexity:** Test plan (doc) / Low risk, one 823-line .md\n- **Summary:** Test plan for the CONFIG_DB `LOGGER` table: `swssloglevel`, live level changes, invalid input, YANG/GCU, persistence across reload and reboot, `db_migrator`, multi-ASIC. 30 cases, 14 pre-validated on a 202511 DUT.\n- **Reviews:** az-pz APPROVED at head after two rounds. Round-1 items all fixed. Round-2 Minor (TC-8.7 `config reload` without `-f`) and Nit (xcvrd tag has `[pid]`) acknowledged, fix deferred to a follow-up. Requested reviewers wangxin, r12f, StormLiangMS, mihirpat1 have not reviewed. **Matches description:** Yes. **Linked issues:** none.\n- **CI runs the test?** N-A (doc); CI green.\n- **Posted (Comment):** reinforced az-pz's two items and asked for the ready fix to be pushed here.\n- **Before merging:** author's fix for the two items; the Qualified-approval label isn't added automatically any more, so the merge is by hand (the author asked Brad).",
@@ -755,6 +851,18 @@
   "state": "az-pz approved the head. One Minor and one Nit from az-pz are still in the text; the author has the fix ready but plans a follow-up PR. The author asked Brad by name to merge by hand.",
   "title": "[testplan] Add persistent log level (CONFIG_DB LOGGER table) test plan",
   "ts": "2026-12-21T18:54:34Z"
+ },
+ "30036": {
+  "author_trust": "harjotsinghpawra / Cisco / High",
+  "brief": "- **Author / affiliation / trust:** harjotsinghpawra / Cisco / High (wrote the original module)\n- **\u27a1 Recommendation:** Approve. Small, correct test fix; product facts verified at the master swss pin; hardware run posted.\n- **Type / complexity:** Bug fix (test) / Low, 2 files +16/-22\n- **Summary:** Skips the ICMP HW offload module unless STATE_DB `ICMP_OFFLOAD_CAPABLE` is `true` (same gate IcmpOrch uses), removes dual-ToR mocks IcmpOrch never needed, and registers `is_pfc_enabled` in snappi conftest.\n- **Reviews:** none. **Matches description:** yes, except the body wrongly says the mocks were no-ops on the module's marker (it is `t0`; removal still correct). **Linked issues:** none.\n- **CI runs the test?** No (snappi). Cisco tgen run: 3 passed on a `-dirty` master image; skip path not run.\n- **Posted (Comment):** Minor: empty capability field skips instead of failing. Nit: conftest `is_pfc_enabled` import is redundant after #29321. Nit: description wording and title typo.\n- **Before merging:** none of the posted items blocks; optionally wait for the author on the empty-field Minor.",
+  "ci_runs_test": "No (snappi); Cisco tgen run posted",
+  "kind": "review",
+  "pr": 30036,
+  "recommendation": "Approve",
+  "sha": "d2a40cd081373e12d5a1e2e0043de49b3dc8e13d",
+  "state": "CI green, merges clean. No reviews yet; four requested reviewers outstanding. brb posted one Minor and two Nits as a COMMENT.",
+  "title": "[Snappi] Skip ICMP HW offload tests based offload capablity and dualtor fixture cleanup",
+  "ts": "2026-12-21T20:17:54Z"
  },
  "30041": {
   "author_trust": "pnakka28 / Microsoft / Medium",
@@ -924,6 +1032,30 @@
   "title": "[everflow] Relax Mellanox policer tolerance to 12%",
   "ts": "2026-12-21T18:53:42Z"
  },
+ "30103": {
+  "author_trust": "wsycqyz / Microsoft / Expert",
+  "brief": "- **Author / affiliation / trust:** wsycqyz / Microsoft / Expert\n- \u27a1 **Recommendation:** Approve. #19519 is a shell-hang issue unrelated to these failures; the edit only touches 8101/8102 and the author ran both.\n- **Type / complexity:** Bug fix (test mark) / Low (1 file, +2/-2)\n- **Summary:** `tests_mark_conditions.yaml:339-340` excludes `x86_64-8101_32fh_o-r0` and `x86_64-8102_64h_o-r0` from the `test_bfd_basic` xfail.\n- **Reviews:** Copilot only, no issues. **Matches description:** Yes. **Linked issues:** #30102 auto-closes (verify); #19519 stays open, still referenced.\n- **CI runs the test?** No: skipped on vs. Author ran 8101 t1-56-lag and 8102 t1-64-lag, 8 passed each (no logs).\n- **Posted (Comment):** one Minor: name the SAI/image with the Cisco ARP-to-CPU fix, or link a product issue, since #30102 closes on merge.\n- **Before merging:** strip `Co-authored-by: Copilot` from the squash message. On images without the Cisco fix, 8101/8102 IPv4 cases now FAIL instead of XFAIL.",
+  "ci_runs_test": "No (vs skipped; author ran 8101/8102 T1)",
+  "kind": "review",
+  "pr": 30103,
+  "recommendation": "Approve",
+  "sha": "fb222e95dc92940238c69cd83b41a1deebf2537e",
+  "state": "Mark-only change drops the stale #19519 xfail of test_bfd_basic on Cisco 8101/8102, with author T1 runs on both. No human reviews or open threads.",
+  "title": "[bfd]: Remove the stale xfail of test_bfd_basic on Cisco 8101 and 8102",
+  "ts": "2026-12-21T20:24:07Z"
+ },
+ "30109": {
+  "author_trust": "wsycqyz / Microsoft / Expert",
+  "brief": "- **Author / affiliation / trust:** wsycqyz / Microsoft / Expert\n- **\u27a1 Recommendation:** **Approve.** The cisco-8000 read-after-unblock and second clear match swss polling and the Cisco qos_sai precedent; final code passed on 8102 T1.\n- **Type / complexity:** Bug fix / Low-Med (3 files, +42/-10, suite conftest)\n- **Summary:** Splits the queue watermark test so cisco-8000 reads after restoring schedulers, adds a cisco-only second clear for the poll-after-clear race, and re-enables `test_queue_watermark.py` on 8101/8102 T1 while keeping `test_pg_watermark.py` skipped.\n- **Reviews:** copilot bot only; no human reviews or threads. **Matches description:** Yes. **Linked issues:** #30108 auto-closes on merge; verify.\n- **CI runs the test?** No; `watermark` is skipped on vs. Author ran it on 8101/8102 T1 (202611 images, same test files).\n- **Posted (Comment):** Minor, same YAML key as open #30020, second to merge combines them; Nit, second clear scope differs from backport #30133.\n- **Before merging:** drop the `Co-authored-by: Copilot` trailer from the squash message; coordinate the #30020 YAML merge.",
+  "ci_runs_test": "No (folder skipped on vs); hardware runs on 8101/8102 T1",
+  "kind": "review",
+  "pr": 30109,
+  "recommendation": "Approve",
+  "sha": "dd3d8ee8c3a46222ae9172299a9e3599900dfc8b",
+  "state": "No human reviews or open threads; brb posted a comment with a Minor YAML-overlap note on #30020 and a Nit. CI pending review; mergeable.",
+  "title": "[watermark]: Read queue watermarks after unblocking the queues on cisco-8000",
+  "ts": "2026-12-21T20:25:53Z"
+ },
  "30122": {
   "author_trust": "lolyu / Microsoft / Expert",
   "brief": "- **Author / affiliation / trust:** lolyu / Microsoft / Expert\n- \u27a1 **Recommendation:** Approve. Correct teardown that restores and asserts the `lookup local` rule priority; no findings.\n- **Type / complexity:** Bug fix (test teardown); low, 1 file, +36/-0.\n- **Summary:** The mvrf reboot leaves the kernel `lookup local` rule at 32765, behind the forced mgmt route rules, which breaks `test_bgpmon_v6` on the VPP checkers. The PR snapshots the priorities before adding the mgmt VRF and restores them in teardown.\n- **Reviews:** copilot bot, no issues. brb round 1 point 1 was wrong (code already had `table local`); round 2 withdraws it.\n- **Matches description:** Yes.\n- **Linked issues:** #29774, #30118 referenced only; track.\n- **CI runs the test?** Yes on t0-vpp / t1-lag-vpp; TestReboot may be cut short by `test_ntp` (#30118), and the author's local A/B covers it.\n- **Posted (Comment):** retraction of round-1 point 1, link to sonic-swss#5335, no-findings summary.\n- **Before merging:** rewrite the squash message to drop `Co-authored-by: Copilot`; prefer merging before or with #30118.",
@@ -959,6 +1091,18 @@
   "state": "CI green; no human reviews yet. The PR body says the author's 202611 hardware rerun is still pending. brb posted a No findings comment.",
   "title": "[dualtor_io]: Ignore monit chrony process/service data alert during config_reload",
   "ts": "2026-12-21T18:53:47Z"
+ },
+ "30135": {
+  "author_trust": "lolyu / Microsoft / Expert",
+  "brief": "- **Author / affiliation / trust:** lolyu / Microsoft / Expert\n- \u27a1 **Recommendation:** Approve. One-line widening of the #17478 Mellanox reload ignore rule to the new `[sdk_log: ...]` tag, verified offline with negative controls.\n- **Type / complexity:** Bug fix / trivial (1 file under `ansible/`, +1/-1)\n- **Summary:** Mellanox SDK 4.10.2066 tags the benign syncd-shutdown `Connection reset by peer` line as `[sdk_log: SX_API_INTERNAL.ERR]`; the rule now matches both forms, same pattern #29966 used.\n- **Reviews:** Copilot only, no issues. No human threads. **Matches description:** yes. **Linked issues:** none (#17478, #29966 are merged PRs).\n- **CI runs the test?:** Partial. Impacted-area KVM jobs load and compile the file; KVM can't emit the Mellanox line, so the match is checked offline.\n- **Posted (Comment):** No findings, listing what brb checked.\n- **Before merging:** another participant's review (Xichen96 / StormLiangMS / nhegde-microsoft); `--topology-validated` for the `ansible/` path (evidence: CI load path + offline match); drop the `Co-authored-by: Copilot` trailer from the squash message; author still owes the 202611 backport fields mssonicbld asked for.",
+  "ci_runs_test": "Partial: KVM jobs load the file; match shown offline",
+  "kind": "review",
+  "pr": 30135,
+  "recommendation": "Approve",
+  "sha": "158292ddfea85ee9c5bdcccd5773d6924d9ed4ed",
+  "state": "brb posted a no-findings COMMENT. No other participant has reviewed yet; requested reviewers Xichen96, StormLiangMS and nhegde-microsoft are pending.",
+  "title": "[loganalyzer]: Match [sdk_log: SX_API_INTERNAL.ERR] in Mellanox reload ignore rule",
+  "ts": "2026-12-21T20:25:41Z"
  },
  "30137": {
   "author_trust": "codor07 / unknown / Low",
