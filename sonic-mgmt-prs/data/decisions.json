@@ -1,4 +1,15 @@
 {
+ "12244": {
+  "author_trust": "vperumal / Cisco / Expert",
+  "ci_runs_test": "N/A (YAML mark only)",
+  "kind": "reply",
+  "pr": 12244,
+  "recommendation": "Request changes; likely obsolete",
+  "sha": "2c1f85a989dc522a9e1b73ee1bb6fbc70d6af600",
+  "state": "The xfail keys on sonic-buildimage#13582, which is still open, but its root cause (#18417) was fixed by #19968 at buildimage master. The mark would mask passw_hardening on every multi-asic DUT indefinitely; brb asks for a current-master run.",
+  "title": "Skip passw_hardening script due to Issue #13582",
+  "ts": "2026-12-21T19:11:39Z"
+ },
  "12278": {
   "author_trust": "sammy3110 / Celestica / Unproven",
   "brief": "- **Author / affiliation / trust:** sammy3110 / Celestica / Unproven\n- **\u27a1 Recommendation:** **Reject.** The same one-line fix landed on master in `db60b238e5`; merging would be empty.\n- **Type / complexity:** Doc typo fix / Low.\n- **Summary:** Fixes `test_peporting` to `test_reporting` in `docs/README.md`.\n- **Reviews:** none besides ours. **Matches description:** Yes. **Conflicts / dups:** duplicate of master's `db60b238e5`. **Linked issues:** none.\n- **CI runs the test?** N-A (doc).\n- **Posted (Comment):** the PR is superseded; closing is the clean path.\n- **Before merging:** nothing to merge. Closing is your call.",
@@ -46,6 +57,18 @@
   "state": "One-line 7215 memory threshold bump (60 to 65%) with a failing log and an author hardware run. No reviews or open threads; merges cleanly and CI is green.",
   "title": "[7215] Extend memory usage threshold to 65%",
   "ts": "2026-12-21T18:48:12Z"
+ },
+ "16793": {
+  "author_trust": "liamkearney-msft / Microsoft / High",
+  "brief": "- **Author / affiliation / trust:** liamkearney-msft / Microsoft / High\n- **\u27a1 Recommendation:** Approve \u2014 drop-in `strtobool` replacement with identical accepted inputs; consumers only test truthiness.\n- **Type / complexity:** Bug fix (CI infra) / Low, 1 file +12/-4\n- **Summary:** Removes deprecated `from setuptools import distutils` from `.azure-pipelines/upgrade_image.py` and adds a local `strtobool` for `--always-power-cycle`, `--power-cycle-unreachable`, `--enable-fips`.\n- **Reviews:** none. **Matches description:** yes. **Linked issues:** none.\n- **CI runs the test?** N-A, no test changed; static analysis and KVM jobs green.\n- **Posted (Comment):** round 1, no findings, listing what brb checked.\n- **Before merging:** needs a maintainer approval (mergeable_state blocked on review).",
+  "ci_runs_test": "N-A (no test changed); CI green",
+  "kind": "review",
+  "pr": 16793,
+  "recommendation": "Approve",
+  "sha": "713b34577f907df6aa68b1964c4af939601cdf12",
+  "state": "Five-lens review found nothing; no reviews or open threads. Merges cleanly onto current master.",
+  "title": "[azure-pipelines/upgrade_image]: remove deprecated distutils",
+  "ts": "2026-12-21T19:12:15Z"
  },
  "18899": {
   "author_trust": "vkjammala-arista / Arista / High",
@@ -116,6 +139,17 @@
   "state": "wenyiz2021 (author) points at `lldp/test_lldp_syncd.py`, which reads LLDP entries from APPL_DB, as another way to do it",
   "title": "[bgp] Get LLDP neighbor by nbrhosts membership",
   "ts": "2026-12-15T23:00:00Z"
+ },
+ "27581": {
+  "author_trust": "dlanov / unknown / Low",
+  "ci_runs_test": "No (guard after fanout lookup; unit tests in no CI job)",
+  "kind": "reply",
+  "pr": 27581,
+  "recommendation": "Request changes; hardware gate open",
+  "sha": "fdfd7e8e5ed651cea1a7deb4e574a63158bae924",
+  "state": "The author added the lane-count check and offline unit tests but has no CMIS testbed and asked for help with hardware validation. The gate clears only if Brad accepts the unit tests in lieu or a NH/MSFT testbed runs the test.",
+  "title": "iface_namingmode: Validate CMIS support before speed change",
+  "ts": "2026-12-21T19:01:32Z"
  },
  "27748": {
   "author_trust": "patiladarsh99 / Marvell / Medium",
@@ -451,6 +485,18 @@
   "title": "[Dualtor] Mark icmp_offload snappi test for tgen topo only",
   "ts": "2026-12-21T18:44:50Z"
  },
+ "29883": {
+  "author_trust": "lipxu / Microsoft / Expert",
+  "brief": "- **Author / affiliation / trust:** lipxu / Microsoft / Expert\n- **\u27a1 Recommendation:** Approve. The fix is correct, previously working configs get the same value, and the author ran the fixed path on TH hardware.\n- **Type / complexity:** Bug fix (test regression from #25800) / Low-Med, 5 files, mostly unit tests\n- **Summary:** Forwards `cell_size` to PTF without needing `packet_size`, and reads it only on the GR2-adjust and non-64B paths.\n- **Reviews:** bots only (Copilot: no actionable issues on this head). **Matches description:** Partial. Claims a `find_cell_size()` fallback that isn't there. **Linked issues:** none; supersedes open PRs #26556 and #26798.\n- **CI runs the test?** Partial. KVM reaches only the non-64B path, and no CI job runs the new unit tests. Author's Elastictest runs on TH are the evidence for the 64B path.\n- **Posted (Comment):** round 1: fix the description (drop `find_cell_size()`, say it supersedes #26556/#26798); nit on `Co-authored-by: Copilot` trailers.\n- **Before merging:** strip the Copilot trailers from the squash message and keep lipxu's Signed-off-by. #26556 and #26798 become redundant.",
+  "ci_runs_test": "Partial: KVM hits only the non-64B path; author ran TH hardware",
+  "kind": "review",
+  "pr": 29883,
+  "recommendation": "Approve",
+  "sha": "3964d307460738ba398f78c72fbaca74211c5dd7",
+  "state": "Fixes the KeyError: 'cell_size' that 64B Broadcom profiles hit in testQosSaiLossyQueue. brb posted a round-1 COMMENT with one description fix and a Copilot-trailer nit; no human reviews yet.",
+  "title": "[qos] Resolve and conditionally validate LossyQueueTest cell_size",
+  "ts": "2026-12-21T19:04:43Z"
+ },
  "29959": {
   "author_trust": "vchennepalli / VIAVI Solutions / Low",
   "brief": "- **Author / affiliation / trust:** vchennepalli / VIAVI Solutions / Low\n- \u27a1 **Recommendation:** Approve. The effect is fully readable and the per-flow call is shown working on hardware.\n- **Type / complexity:** Test improvement / Low (1 file, +2/-2)\n- **Summary:** Passes `flow_names=[i]` to `is_traffic_converged()` in the reboot loop and names the flow in the assert message. Pass/fail is unchanged.\n- **Reviews:** none. **Matches description:** Yes. **Linked issues:** none.\n- **CI runs the test?** No; snappi needs a hardware testbed. The author's cold-reboot run used a variant with the same per-flow call plus a retry.\n- **Posted (Comment):** a nit asking what the tested variant changed.\n- **Before merging:** no approvals yet; author trust Low.",
@@ -486,6 +532,18 @@
   "state": "az-pz approved the head. One Minor and one Nit from az-pz are still in the text; the author has the fix ready but plans a follow-up PR. The author asked Brad by name to merge by hand.",
   "title": "[testplan] Add persistent log level (CONFIG_DB LOGGER table) test plan",
   "ts": "2026-12-21T18:54:34Z"
+ },
+ "30041": {
+  "author_trust": "pnakka28 / Microsoft / Medium",
+  "brief": "- **Author / affiliation / trust:** pnakka28 / Microsoft / Medium\n- \u27a1 **Recommendation:** Approve once the pre-merge Minors are addressed or answered. Product expectations hold and hardware evidence is attached.\n- **Type / complexity:** New test case / Low (3 files, +75/-4)\n- **Summary:** adds `test_vdm_low_power_mode` (VDM plan S2) and shared `scenario_ops.verify_low_power_state()`; LPM is always exited in `finally`, then the S1 recovery flow runs.\n- **Reviews:** Copilot COMMENTED, 3 open threads (two match brb's). **Matches description:** Partial; \"every configured field present\" passes on stale statistic values. **Linked issues:** none (ADO only).\n- **CI runs the test?** No: needs CMIS/VDM hardware. Author ran it on master, 1 passed (loganalyzer disabled).\n- **Posted (Comment):** two Minors (stale-value availability check; single status read should poll) and one Nit (admin_status up not asserted).\n- **Before merging:** author answers the Minors and Copilot threads.",
+  "ci_runs_test": "No (hardware only; author ran it)",
+  "kind": "review",
+  "pr": 30041,
+  "recommendation": "Approve after pre-merge Minors",
+  "sha": "878592eee69822bdd910dad94b84e884332ddc1a",
+  "state": "New VDM S2 low-power test with an attached master hardware pass. Copilot's three inline threads and brb's two pre-merge Minors are open; no human reviews.",
+  "title": "[transceiver/vdm] Add test for low-power mode scenario",
+  "ts": "2026-12-21T19:07:03Z"
  },
  "30053": {
   "author_trust": "Xichen96 / Microsoft / Expert",
@@ -595,6 +653,18 @@
   "title": "[testplan] Static route BFD: the APPL_DB route table is STATIC_ROUTE",
   "ts": "2026-12-21T18:54:39Z"
  },
+ "30090": {
+  "author_trust": "lolyu / Microsoft / Expert",
+  "brief": "- **Author / affiliation / trust:** lolyu / Microsoft / Expert\n- \u27a1 **Recommendation:** Approve\n- **Type / complexity:** Bug fix (test-code race) / Low, 1 file +123/-19\n- **Summary:** After `config reload`, the DSCP mapping tests now wait for each test route in FRR, in `ASIC_DB` on every frontend ASIC, and in hardware via a one-packet forwarding probe. Also fixes an off-by-one that skipped the last route.\n- **Reviews:** Copilot's `ASIC_DB`-vs-hardware ask is addressed by the probe; no open threads. **Matches description:** Yes. **Linked issues:** none.\n- **CI runs the test?** No, the module is skipped on VS. Two Elastictest plans on Arista-7260CX3-D108C8 dualtor-120 (202611 image) passed; the file is identical on 202611 and master.\n- **Posted (Comment):** No findings, with the list of what brb checked and a note that the multi-ASIC path is unexercised.\n- **Before merging:** Nothing from the review. The multi-ASIC path has no run; a miss would time out, not pass falsely.",
+  "ci_runs_test": "No (module skipped on VS); hardware evidence attached",
+  "kind": "review",
+  "pr": 30090,
+  "recommendation": "Approve",
+  "sha": "b4882f09c7297db462518a7790ffccbcb50193ec",
+  "state": "brb found nothing to fix. Hardware runs on Arista-7260CX3-D108C8 dualtor-120 (202611) passed, and Copilot's one ask is addressed.",
+  "title": "[qos/test_qos_dscp_mapping]: Wait for ASIC_DB route programming after config reload",
+  "ts": "2026-12-21T19:06:43Z"
+ },
  "30092": {
   "author_trust": "echuawu / Nvidia / Expert",
   "brief": "- **Author / affiliation / trust:** echuawu / Nvidia / Expert\n- **\u27a1 Recommendation:** Approve. Three ignore-list entries for a buffermgrd line verified at the master pin; the case only runs on dynamic-buffer (Mellanox) platforms, so the vendor-own-hardware exception covers the missing CI run.\n- **Type / complexity:** Test fix / Low (+3/-3)\n- **Summary:** `test_exceeding_headroom` now ignores `Failed to process table update` in the three sections that expect a headroom rejection, as two other sections already do. Expected patterns unchanged.\n- **Reviews:** jianyuewu APPROVED at head. **Matches description:** Yes (test-result text contradicts itself). **Linked issues:** #30093, auto-close correct.\n- **CI runs the test?** No; `skip_traditional_model` skips it on KVM.\n- **Posted (Comment):** product line verified; Minor on the contradictory test-result text.\n- **Before merging:** nothing blocking; optionally wait for the description fix.",
@@ -630,6 +700,18 @@
   "state": "CI green, mergeable clean; jianyuewu approved the head. brb posted a No findings comment.",
   "title": "[everflow] Relax Mellanox policer tolerance to 12%",
   "ts": "2026-12-21T18:53:42Z"
+ },
+ "30122": {
+  "author_trust": "lolyu / Microsoft / Expert",
+  "brief": "- **Author / affiliation / trust:** lolyu / Microsoft / Expert\n- \u27a1 **Recommendation:** Approve. Correct teardown that restores and asserts the `lookup local` rule priority; no findings.\n- **Type / complexity:** Bug fix (test teardown); low, 1 file, +36/-0.\n- **Summary:** The mvrf reboot leaves the kernel `lookup local` rule at 32765, behind the forced mgmt route rules, which breaks `test_bgpmon_v6` on the VPP checkers. The PR snapshots the priorities before adding the mgmt VRF and restores them in teardown.\n- **Reviews:** copilot bot, no issues. brb round 1 point 1 was wrong (code already had `table local`); round 2 withdraws it.\n- **Matches description:** Yes.\n- **Linked issues:** #29774, #30118 referenced only; track.\n- **CI runs the test?** Yes on t0-vpp / t1-lag-vpp; TestReboot may be cut short by `test_ntp` (#30118), and the author's local A/B covers it.\n- **Posted (Comment):** retraction of round-1 point 1, link to sonic-swss#5335, no-findings summary.\n- **Before merging:** rewrite the squash message to drop `Co-authored-by: Copilot`; prefer merging before or with #30118.",
+  "ci_runs_test": "Yes (t0-vpp, t1-lag-vpp); reboot path via author's local A/B",
+  "kind": "review",
+  "pr": 30122,
+  "recommendation": "Approve",
+  "sha": "68fbddcaac8e71159c142f6744b87a55225e5ded",
+  "state": "brb round 2 posts as COMMENT with no findings and withdraws round 1's wrong 'table local' ask. The product fix sonic-net/sonic-swss#5335 is open and not required first.",
+  "title": "[mvrf] Restore the kernel 'lookup local' rule priority after the mgmt VRF reboot test",
+  "ts": "2026-12-21T19:08:25Z"
  },
  "30131": {
   "author_trust": "weiguo-nvidia / Nvidia / Expert",
