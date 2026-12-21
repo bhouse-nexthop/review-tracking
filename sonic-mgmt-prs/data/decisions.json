@@ -542,6 +542,18 @@
   "title": "[gnmi] Raise pygnmi receive limit for full COUNTERS_DB responses",
   "ts": "2026-12-15T23:00:00Z"
  },
+ "29618": {
+  "author_trust": "sarah-gershuni / NVIDIA / Low",
+  "brief": "- **Author / affiliation / trust:** sarah-gershuni / NVIDIA / Low\n- \u27a1 **Recommendation:** Approve. The master hardware log and new UT/IT cases answer both round-1 asks; only a description Nit remains.\n- **Type / complexity:** Bug fix (test harness) with tests / Low, 18 files, +237/-4\n- **Summary:** PTF's test-case timeout was swallowed by broad `except Exception` handlers in the qos probe framework and `exec_cmd_on_dut`, so probe tests could hang for hours. The PR re-raises it at all 9 sites and adds tests that fail if any re-raise is removed.\n- **Reviews:** congh-nvidia approved the old head 9b8c996 (same company); our round-1 review dismissed; no open threads. **Matches description:** yes, but the description omits the new tests. **Linked issues:** Fixes #29617 and #26624, both auto-close on merge.\n- **CI runs the test?** Yes: the Probe UT/IT stage runs the new timeout cases and is green. `exec_cmd_on_dut` has no UT; the master hardware log covers it.\n- **Posted (Comment):** round 2, both asks resolved, one Nit on the description.\n- **Before merging:** no approval from anyone else covers the current diff (congh-nvidia's is on 9b8c996). Not chassis. 202611 image version is a backport-side question.",
+  "ci_runs_test": "Yes (probe UT/IT); Partial for exec_cmd_on_dut (hardware log)",
+  "kind": "review",
+  "pr": 29618,
+  "recommendation": "Approve",
+  "sha": "74363f2200e2e89d03ce8760684a42df64df6146",
+  "state": "Both round-1 asks are resolved at 74363f2 and CI is green. congh-nvidia's approval is on the old head 9b8c996, so no one else has approved the current diff.",
+  "title": "[qos] Stop PTF probes from running past their timeout",
+  "ts": "2026-12-21T19:51:25Z"
+ },
  "29643": {
   "author_trust": "pnakka28 / Microsoft / High",
   "brief": "- **Author / affiliation / trust:** pnakka28 / Microsoft / High\n- **\u27a1 Recommendation:** **Approve.** The hardware ask is settled by a full VDM run (12 passed, 2 skipped) tied to post-fix code; only nits remain.\n- **Type / complexity:** New test suite / Med, 6 files, +525/-151.\n- **Summary:** Adds VDM Advanced TC1 (bulk admin down/up) and Scenario S1 (recovery after reboots, restarts, sfputil reset); moves Basic TC4 helpers into `vdm_helpers.py`.\n- **Reviews:** az-pz approved at head; Copilot 3 comments, all threads addressed. **Matches description:** Yes. **Linked issues:** none.\n- **CI runs the test?** No. `tests/transceiver/` is hardware-only; the author's hardware run is in the body.\n- **Posted (Comment):** Evidence settled. Optional nits: `recover_wait_sec` fixed sleep, stale S1 step 4 in the test plan, mention `recovery_time_sec` is mandatory, squash message.\n- **Before merging:** The qualified-approval bot may still want a code-owner approval for `/tests/transceiver/vdm/`; your CHANGES_REQUESTED stands.",
@@ -578,6 +590,52 @@
   "title": "[bgp] Wait for default-route nexthops in GR helper test",
   "ts": "2026-12-21T18:45:57Z"
  },
+ "29765": {
+  "author_trust": "xwjiang-ms / Microsoft / Expert",
+  "brief": "- **Author / affiliation / trust:** xwjiang-ms / Microsoft / Expert\n- **\u27a1 Recommendation:** Approve. The change is a pure filter over FEATURE state that matches the product's own not-running set (featured, system-health). CI now runs every branch through the real method, which meets the shared-infra \"another validation path\" clause.\n- **Type / complexity:** Bug fix (test framework) + unit test / Low, 3 files +69/-2\n- **Summary:** Readiness tracking after safe reload drops host `lldp` when it is `disabled`/`always_disabled` (non-modular, non-DPU). The per-ASIC filter also skips `always_disabled`. A new unit test runs in the `impacted_area_unit_tests` CI job.\n- **Reviews:** Copilot (bot) commented three times asking for a hardware run; that thread at `multi_asic.py:128` is open. brb rounds 1-2 are dismissed. No human reviews. **Matches description:** Yes, except the body omits the pipeline step. **Linked issues:** none.\n- **CI runs the test?** Yes for the logic (unit test green at head). Partial for runtime, since KVM keeps LLDP enabled.\n- **Posted (Comment):** round 3 asks for a one-line trigger explanation (how LLDP was disabled in the reloaded config) and a body sentence for the `azure-pipelines.yml` step.\n- **Before merging:** the author answers the two pre-merge asks. Drop the `Co-authored-by: Copilot` / `Copilot-Session:` trailers at squash. If you want a hardware run anyway, say so; Copilot keeps asking for one.",
+  "ci_runs_test": "Yes (unit test in CI); runtime Partial",
+  "kind": "review",
+  "pr": 29765,
+  "recommendation": "Approve",
+  "sha": "4b9895e7d6c655fe23381b7fbfd70fce4ada426f",
+  "state": "The author added a unit test, run in CI, that covers every branch of the LLDP and always_disabled filter, and updated the body. The trigger explanation and a body line for the new pipeline step are still open as pre-merge asks; no one has approved.",
+  "title": "Honor disabled LLDP in standalone DUT readiness checks",
+  "ts": "2026-12-21T19:57:16Z"
+ },
+ "29773": {
+  "author_trust": "kcyganik-cisco / Cisco / Unproven",
+  "ci_runs_test": "No; KVM never takes the SmartSwitch branch",
+  "kind": "reply",
+  "pr": 29773,
+  "recommendation": "Request changes; pick #28355 or this; approve only, never merge",
+  "sha": "9bbf9e14eed7009fd9d579841e5d2d3bedfc26df",
+  "state": "This PR fixes the SmartSwitch Dpc block; open #28355 (nnelluri-cisco, three approvals, mergeable) deletes it, and both fix the port_name crash. The image ignores <role> in the minigraph and SN4280 hwsku.json already sets Dpc, which favors #28355; Cisco's hwsku.json couldn't be checked.",
+  "title": "[minigraph] Fix undefined 'port_name' in minigraph_device.j2 for smartswitch",
+  "ts": "2026-12-21T19:58:35Z"
+ },
+ "29777": {
+  "author_trust": "jchanArista / Arista / Low",
+  "ci_runs_test": "No (no deploy of the topo; unit_tests not in CI)",
+  "kind": "reply",
+  "pr": 29777,
+  "recommendation": "Request changes; deploy gate open",
+  "sha": "b7104e167cd8520f2ca0496a79dd10258bd097fe",
+  "state": "bingwang-ms asked the author to remove the two unit-test files that brb's round 1 asked for; the thread is unanswered and brb's post stays neutral. Brad's call: reply on that thread that brb asked for them, or drop the test half of our ask.",
+  "title": "[common] Declare inter-ASIC forwarding as a topology capability",
+  "ts": "2026-12-21T20:00:06Z"
+ },
+ "29798": {
+  "author_trust": "xwjiang-ms / Microsoft / Expert",
+  "brief": "- **Author / affiliation / trust:** xwjiang-ms / Microsoft / Expert (commits AI-assisted: Copilot trailers)\n- \u27a1 **Recommendation:** Approve. The ignore rule is anchored to INFO-severity Ansible invocation lines, so real ERR records still report.\n- **Type / complexity:** Bug fix (loganalyzer false positive), 2 files, +44/-0\n- **Summary:** Random `mktemp` names like `/tmp/tmp.ERRabc` in Ansible \"Invoked with\" INFO logs trip the common `\\.ERR` crash match. Adds one ignore rule plus a five-case offline unit test.\n- **Reviews:** Copilot bot only, no asks. **Matches description:** yes. **Linked issues:** none.\n- **CI runs the test?** Partial. 14 KVM impacted-area jobs load the changed ignore file (green). No CI job runs `tests/common/unit_tests`; brb reproduced the five outcomes directly.\n- **Posted (Comment):** Minor: other mktemp templates (`/host/generic-hash.XXXXXX`) not covered; Nit: test docstring; Nit: Copilot trailers.\n- **Before merging:** strip `Co-authored-by: Copilot` and `Copilot-Session:` from the squash message; keep the author's Signed-off-by.",
+  "ci_runs_test": "Partial: KVM jobs load the rule; unit test not run in CI",
+  "kind": "review",
+  "pr": 29798,
+  "recommendation": "Approve",
+  "sha": "8dc4dd496a28c5e29ec9e006e9f201c41c59e81e",
+  "state": "All 34 checks green at 8dc4dd4. No open threads or maintainer asks; brb round 1 posted as a non-blocking comment.",
+  "title": "[loganalyzer] Ignore routine Ansible module invocation INFO logs matching .ERR in temporary filenames",
+  "ts": "2026-12-21T20:02:28Z"
+ },
  "29808": {
   "author_trust": "YatishSVC / Microsoft / High",
   "brief": "- **Author / affiliation / trust:** YatishSVC / Microsoft / High\n- **\u27a1 Recommendation:** Approve after the title/body and results table are updated\n- **Type / complexity:** Bug fix (applicability gate) / Low, 1 file +13/-8\n- **Summary:** `test_multiasic_linkcrc` skips the PortChannel case only when asic0 has no `PORTCHANNEL|*` in CONFIG_DB; otherwise asserts an Up PortChannel with a selected member\n- **Reviews:** Copilot bot thread at `:111` (asks to revert the assert; stale-description driven); our round 1 dismissed; no other humans. **Matches description:** no, still describes the round-1 skip. **Linked issues:** none\n- **CI runs the test?** Yes for the LAG path (multi-ASIC KVM, green); skip path only on routed-uplink hardware\n- **Posted (Comment):** round 2, update title/body, re-run the table at the head, answer the Copilot thread\n- **Before merging:** description and table refreshed; Copilot thread answered",
@@ -602,6 +660,42 @@
   "title": "[Dualtor] Mark icmp_offload snappi test for tgen topo only",
   "ts": "2026-12-21T18:44:50Z"
  },
+ "29821": {
+  "author_trust": "Pterosaur / Microsoft / Expert",
+  "brief": "- **Author / affiliation / trust:** Pterosaur / Microsoft / Expert\n- \u27a1 **Recommendation:** Approve. Narrow, product-backed ignore entry; CI loads it on every topology; no findings.\n- **Type / complexity:** Bug fix (framework ignore list); trivial, 1 file +1/-0\n- **Summary:** Ignores `ERR monit[<pid>]: 'rsyslog' process with pid <pid> is a zombie`, seen when monit samples rsyslog mid-restart during config reload. Scoped to rsyslog only.\n- **Reviews:** saiarcot895 approved at head; copilot no issues; no threads. **Matches description:** yes (body cites sonic-utilities #4751, the 202605 cherry-pick; master is #4710, cosmetic). **Linked issues:** none.\n- **CI runs the test?** N/A; every KVM PR-gate job passed at head and loads this file.\n- **Posted (Comment):** No findings, with what brb checked.\n- **Before merging:** coverage bot reports 0 of 1 files with a qualified approval; needs a qualified approver or yours.",
+  "ci_runs_test": "N/A; all KVM gate jobs load the file and passed",
+  "kind": "review",
+  "pr": 29821,
+  "recommendation": "Approve",
+  "sha": "37f16cc56ba6e8e84d9aa35f25bde8a1753216f9",
+  "state": "One-line loganalyzer ignore for the transient monit rsyslog zombie alert. saiarcot895 approved at head; the coverage bot shows no qualified approval for the folder yet.",
+  "title": "[loganalyzer] Ignore transient monit rsyslog zombie process error",
+  "ts": "2026-12-21T20:00:17Z"
+ },
+ "29843": {
+  "author_trust": "aaronber0614 / Microsoft / High",
+  "brief": "- **Author / affiliation / trust:** aaronber0614 / Microsoft / High\n- **\u27a1 Recommendation:** Approve. Narrows topology markers on three suites to drop only lanes that always skipped; decisive unit tests; CI green.\n- **Type / complexity:** Bug fix (test selection metadata) / Low, 4 files +94/-8\n- **Summary:** subnet decap drops t1; configurable drop counters `any` \u2192 t0/dualtor/mgmttor; fdb_churn `t0, any` \u2192 t0/dualtor/m0/mx. New selector unit tests drive the real `check_topology`.\n- **Reviews:** yue-fred-gao approved this head after the fdb_churn list was limited to validated topologies. Copilot: no open issues.\n- **Matches description:** yes, both directions.\n- **Linked issues:** sonic-buildimage#31587, related only; never close on merge.\n- **CI runs the test?** Partial. KVM t0 and dualtor cover it; m0/mx/mgmttor are hardware-only. No test logic changed, and the author cited m0/mx hardware passes for fdb_churn.\n- **Posted (Comment):** round 1, one nit on Copilot `Co-authored-by` trailers plus what brb checked.\n- **Before merging:** strip the `Co-authored-by: Copilot` trailers from the squash message (Copilot-assisted commits); keep the author's Signed-off-by.",
+  "ci_runs_test": "Partial (KVM t0/dualtor; m0/mx/mgmttor hardware-only)",
+  "kind": "review",
+  "pr": 29843,
+  "recommendation": "Approve",
+  "sha": "b2bb0b6d9dbd65e617e1b0886d2b6dd624ec2017",
+  "state": "brb round 1 posted as a COMMENT with one nit (Copilot Co-authored-by trailers). yue-fred-gao approved this head and all CI is green.",
+  "title": "[tests]: Correct topology markers for VLAN-dependent suites",
+  "ts": "2026-12-21T20:03:02Z"
+ },
+ "29844": {
+  "author_trust": "aaronber0614 / Microsoft / High",
+  "brief": "- **Author / affiliation / trust:** aaronber0614 / Microsoft / High\n- **\u27a1 Recommendation:** Approve. The skip rule is unchanged for every non-VPP platform, CI ran the module on VPP at this head, and the only maintainer ask is addressed.\n- **Type / complexity:** Test enablement / Low (4 files, +48/-1)\n- **Summary:** Enrolls the seven ERSPAN config/capability cases in the T1-LAG-VPP PR checker through a conditional-mark carve-out for `vpp` + `t1-lag`, plus selector and conditional-mark regression tests. Packet tests stay Mellanox-only.\n- **Reviews:** yue-fred-gao approved at the head after their single-mechanism ask was met. Copilot threads are stale or fixed.\n- **Matches description:** Yes.\n- **Linked issues:** sonic-buildimage#31587 (related, track only); #29843 and #29852 are sibling PRs.\n- **CI runs the test?** Yes. `impacted-area-kvmtest-t1-lag-vpp` ran the span module on this head (one case passed on retry; which one is unknown). The conditional_mark unit-test file isn't in any CI job (pre-existing).\n- **Posted (Comment):** Minor: VPP reports sampled mirror and truncation as capable by blanket SAI default and runs sFlow instead, so the tests cover SONiC config plumbing only. Asked for a line in the description.\n- **Before merging:** Rewrite the squash message: PR title plus an accurate body, keep `Signed-off-by: Aaron Bernardino <aaronber@microsoft.com>`, drop the Copilot Co-authored-by trailers and the reverted-commit subjects. The conditional-mark owners (StormLiangMS, wangxin, yxieca) were pinged by the bot and haven't weighed in.",
+  "ci_runs_test": "Yes (t1-lag-vpp ran the module)",
+  "kind": "review",
+  "pr": 29844,
+  "recommendation": "Approve",
+  "sha": "2b4e4206047d5fee3ae01b59f992d37e6f99004c",
+  "state": "yue-fred-gao approved at the head after the ASIC-marker edits were removed; all checks pass. brb posted one Minor description note as a COMMENT.",
+  "title": "Enable ERSPAN configuration coverage on T1-LAG-VPP",
+  "ts": "2026-12-21T20:04:18Z"
+ },
  "29883": {
   "author_trust": "lipxu / Microsoft / Expert",
   "brief": "- **Author / affiliation / trust:** lipxu / Microsoft / Expert\n- **\u27a1 Recommendation:** Approve. The fix is correct, previously working configs get the same value, and the author ran the fixed path on TH hardware.\n- **Type / complexity:** Bug fix (test regression from #25800) / Low-Med, 5 files, mostly unit tests\n- **Summary:** Forwards `cell_size` to PTF without needing `packet_size`, and reads it only on the GR2-adjust and non-64B paths.\n- **Reviews:** bots only (Copilot: no actionable issues on this head). **Matches description:** Partial. Claims a `find_cell_size()` fallback that isn't there. **Linked issues:** none; supersedes open PRs #26556 and #26798.\n- **CI runs the test?** Partial. KVM reaches only the non-64B path, and no CI job runs the new unit tests. Author's Elastictest runs on TH are the evidence for the 64B path.\n- **Posted (Comment):** round 1: fix the description (drop `find_cell_size()`, say it supersedes #26556/#26798); nit on `Co-authored-by: Copilot` trailers.\n- **Before merging:** strip the Copilot trailers from the squash message and keep lipxu's Signed-off-by. #26556 and #26798 become redundant.",
@@ -613,6 +707,18 @@
   "state": "Fixes the KeyError: 'cell_size' that 64B Broadcom profiles hit in testQosSaiLossyQueue. brb posted a round-1 COMMENT with one description fix and a Copilot-trailer nit; no human reviews yet.",
   "title": "[qos] Resolve and conditionally validate LossyQueueTest cell_size",
   "ts": "2026-12-21T19:04:43Z"
+ },
+ "29920": {
+  "author_trust": "xixuej / nvidia-sonic / High",
+  "brief": "- **Author / affiliation / trust:** xixuej / nvidia-sonic / High\n- **\u27a1 Recommendation:** Approve. NVIDIA skipping a test on its own Spectrum-1 ASIC, which lacks the FEC histogram stats.\n- **Type / complexity:** Platform skip / trivial (+6, one mark entry)\n- **Summary:** Skips `test_verify_fec_histogram` when `asic_gen == 'spc1'`.\n- **Reviews:** StormLiangMS and nhe-NV approved current head. **Matches description:** yes. **Linked issues:** none needed.\n- **CI runs the test?:** No; vendor-own-hardware exception applies.\n- **Posted (Comment):** optional note that four SPC1 hwskus are missing from `mellanox_spc1_hwskus`, so the skip misses them (pre-existing gap).\n- **Before merging:** nothing outstanding.",
+  "ci_runs_test": "No (no SPC1 in PR CI)",
+  "kind": "review",
+  "pr": 29920,
+  "recommendation": "Approve",
+  "sha": "d77a0cd43020b5eb13109033bf652a52eed7d3b9",
+  "state": "Two approvals (StormLiangMS, nhe-NV) on the current head. No open threads or maintainer asks.",
+  "title": "[platform_tests] Skip FEC histogram test on Spectrum-1",
+  "ts": "2026-12-21T20:06:43Z"
  },
  "29959": {
   "author_trust": "vchennepalli / VIAVI Solutions / Low",
