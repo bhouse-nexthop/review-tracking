@@ -82,6 +82,30 @@
   "title": "[sonic-mgmt] Fix test_posttest.py::test_collect_ptf_logs failure",
   "ts": "2026-12-21T18:48:14Z"
  },
+ "20504": {
+  "author_trust": "kewei-arista / Arista / Medium",
+  "brief": "- **Author / affiliation / trust:** kewei-arista / Arista / Medium\n- **\u27a1 Recommendation:** Approve. The product fix is in master's pin, the xfail is already inert, and the diff can't reduce coverage.\n- **Type / complexity:** Bug fix (stale xfail removal) / Low, 1 file, -6 lines\n- **Summary:** Drops the `test_transceiver_info` xfail tied to sonic-buildimage#22213 (`is_replaceable` missing from TRANSCEIVER_INFO). Fix is sonic-platform-daemons#604, in both master and 202505 pins.\n- **Reviews:** none; no inline threads. **Matches description:** yes, exactly the #19910 lines. **Linked issues:** sonic-buildimage#22213, already closed; nothing to close on merge.\n- **CI runs the test?** No, the module is skipped on vs. Not a gap here: the plugin already evaluates the closed issue as false, so the test runs unmasked on hardware today.\n- **Posted (Comment):** one Minor (missing Signed-off-by trailer) plus what brb checked.\n- **Before merging:** put a `Signed-off-by` trailer in the squash message if the author doesn't amend.",
+  "ci_runs_test": "No (vs skip); entry already inert",
+  "kind": "review",
+  "pr": 20504,
+  "recommendation": "Approve",
+  "sha": "5768680be73416650fcd2fcc9a8fa619bf3bcad1",
+  "state": "Removes a dead xfail for sonic-buildimage#22213, which is closed with its fix in buildimage master's pin. Only gap is a missing Signed-off-by trailer, fixable at squash.",
+  "title": "Revert PR19910 as the original issue was fixed",
+  "ts": "2026-12-21T19:18:19Z"
+ },
+ "21115": {
+  "author_trust": "aronovic / Cisco Systems / High",
+  "brief": "- **Author / affiliation / trust:** aronovic / Cisco Systems / High\n- **\u27a1 Recommendation:** Approve; approve only, never merge (SmartSwitch HA path). The one live line is a correct import fix.\n- **Type / complexity:** Bug fix (import path) / trivial, +4/-4. Net one line after merging master.\n- **Summary:** Switches `common.plugins.ptfadapter` to `tests.common.plugins.ptfadapter` in `tests/common/ha/smartswitch_ha_helper.py`. The conftest hunk already landed via #22390.\n- **Reviews:** zjswhhh approved the current head. **Matches description:** partly, since the title and body still describe the conftest imports now on master. **Linked issues:** none, none needed.\n- **CI runs the test?:** No. `ha/` skips on vs. Static checks confirm the path matches the registered plugin, and the author reports a Cisco whitebox run.\n- **Posted (Comment):** one Minor (merge master, retitle to the one-line change) and two Nits (title typo and type checkbox, missing Signed-off-by).\n- **Before merging:** SmartSwitch maintainers merge. Ideally the author merges master and fixes the title first.",
+  "ci_runs_test": "No (ha/ skipped on vs; static checks suffice)",
+  "kind": "review",
+  "pr": 21115,
+  "recommendation": "Approve; approve only, never merge",
+  "sha": "2a49327a305ea0f3b57bf762e34fda1791ed3e88",
+  "state": "zjswhhh approved the current head and no asks are open. Half the diff is already on master, so the net change is one import line in smartswitch_ha_helper.py.",
+  "title": "fix the import statments for common.ha in ha files",
+  "ts": "2026-12-21T19:19:46Z"
+ },
  "21388": {
   "author_trust": "okaravasi / Nokia / High",
   "brief": "- **Author / affiliation / trust:** okaravasi / Nokia / High\n- **\u27a1 Recommendation:** **Approve.** It describes the test already on master (#21882) accurately; the rest is doc cleanup.\n- **Type / complexity:** Test plan (doc) / Low.\n- **Summary:** Adds case 4 (GCU port speed upgrade and downgrade on multi-ASIC T2) to the add-cluster-with-GCU test plan, with example JSON patches.\n- **Reviews:** yxieca's review (\"no issues found\") is dismissed; he noted his agent doesn't approve doc-only PRs. **Matches description:** Yes by title; the body is the empty template. **Conflicts / dups:** master edited the same file (#27366) but it merges clean. **Linked issues:** none.\n- **CI runs the test?** N-A (doc).\n- **Posted (Comment):** Minor, setup duplicated at lines 199-206 and 208-215; Minor, the table list at lines 176-184 doesn't match the example patches; Nit, \"random\" speed where the test picks the nearest; Nit, no link to #21882.\n- **Before merging:** participant gate, since yxieca's review is dismissed, not approved (Rule 8.6).",
@@ -106,6 +130,18 @@
   "title": "fix: ignore BGP error syslog for Nokia 7250 and Arista 7808",
   "ts": "2026-12-21T18:53:37Z"
  },
+ "22433": {
+  "author_trust": "prajjwal-arista / Arista / Medium",
+  "brief": "- **Author / affiliation / trust:** prajjwal-arista / Arista / Medium\n- \u27a1 **Recommendation:** Approve. Every brb round-1 item is resolved and the lenses found nothing above Nit.\n- **Type / complexity:** New test suite / Medium (3 files, +649: test file, 3 shared helpers in `counterpoll_helper.py`, a TH5 conditional mark)\n- **Summary:** Four TH5-only tests for the Phase-2 `PORT_PHY_SERDES_ATTR` flex group (`rx_vga`, `tx_fir_taps_list`) via `counterpoll phy`: enable, interval, persistence across reload, persistence across reboot.\n- **Reviews:** az-pz approved this head after their four asks were fixed. StormLiangMS's 09-06 change request is still standing; all of its asks are fixed in code, and they haven't replied since 11-27. prgeor's ask was answered but never acknowledged. The bot asks StormLiangMS / wangxin / yxieca to review the yaml change.\n- **Matches description:** Yes. The body doesn't mention the shared helpers or the mark (Nit).\n- **Linked issues:** \"#843\" is a bare mention; nothing closes on merge.\n- **CI runs the test?** No, it's hardware-only. The attached 12-17 TH5 log (Arista 7060X6, 202605 build) runs head code: 4/4 pass and the teardown is clean.\n- **Posted (Comment):** round 2 says every round-1 item is resolved. Two Nits: a yaml conflict with #21601, and description gaps.\n- **Before merging:** StormLiangMS's standing change request must be cleared, and the yaml change needs a reviewer. Overlap with #21601: whichever merges second needs a one-line rebase.",
+  "ci_runs_test": "No (TH5 hardware only); TH5 pass at head attached",
+  "kind": "review",
+  "pr": 22433,
+  "recommendation": "Approve",
+  "sha": "905dddc1bac44a81aae830843daedb476a58720c",
+  "state": "All round-1 findings are fixed and a TH5 run at head passes 4/4 with a clean teardown. StormLiangMS's 09-06 change request still stands, unanswered since 11-27; az-pz has approved this head.",
+  "title": "Port Serdes Attribute Flex Counter Phase 2",
+  "ts": "2026-12-21T19:24:28Z"
+ },
  "25058": {
   "author_trust": "AkeelAli / unknown / Medium",
   "brief": "- **Author / affiliation / trust:** AkeelAli / unknown / Medium\n- **\u27a1 Recommendation:** **Approve.** Minimal race fix, verified against hamgrd and sonic-db-cli at master pins; hardware evidence attached. SmartSwitch: approve only, never merge.\n- **Type / complexity:** Bug fix (test helper race) / Low, 1 file, +23/-15.\n- **Summary:** `get_pending_operation_id()` read ids and types with two HGETs, so under load an id could pair with the wrong type. The PR reads both with one HMGET.\n- **Reviews:** zjswhhh and bhouse-nexthop approved at head. **Matches description:** Yes. **Linked issues:** none.\n- **CI runs the test?** No. `tests/ha/` is skipped on KVM. Hardware: 10-iteration stress plus full HA suite, 55 pass / 2 skip / 0 fail.\n- **Posted (Comment):** No findings. Minor follow-up: `tests/ha/test_ha_npu_process_crash.py:338-347` still does two HGETs and zips them.\n- **Before merging:** SmartSwitch PR, never merge (Rule 11b). Nothing beyond your approval, already given.",
@@ -117,6 +153,30 @@
   "state": "You already approved at head; zjswhhh also approved. Nothing open; merge is left to SmartSwitch maintainers.",
   "title": "[HA][smartswitch] Make get_pending_operation_id() atomic",
   "ts": "2026-12-15T22:58:09Z"
+ },
+ "25678": {
+  "author_trust": "sridhartalari / Cisco / Low",
+  "brief": "- **Author / affiliation / trust:** sridhartalari / Cisco / Low\n- **\u27a1 Recommendation:** Approve. Round-1 blockers fixed; the remaining Minors sit in cisco-8000-only setup, which the vendor-own-hardware exception covers.\n- **Type / complexity:** New test plus cisco-8000 enablement of the SRv6 dataplane module / Medium (3 files, +367/-22)\n- **Summary:** Adds a uA dataplane test across `config reload`, scoped to cisco-8000 t0. Turns on the uN dataplane tests for cisco-8000 with SRH cases and counter checks skipped.\n- **Reviews:** cscarpitta and ahsalam LGTM (2026-07-08, stale: 11 commits since). brb round 1 dismissed.\n- **Matches description:** Mostly. Two claims are false: the SRH collection skip and multi-ASIC handling.\n- **Linked issues:** none. Supersedes open PR #21818; overlaps #21096.\n- **CI runs the test?:** No for the new test (VPP and KVM excluded). Partial for the module. All checks green.\n- **Posted (Comment):** round 2 with six Minors: the `[True]` mark key never matches; multi-ASIC `config` commands lack `-n`; VPP t0 stays skipped; no Cisco-8122 log; body fixes; conflict with #28870's mark rewrite.\n- **Before merging:** no CI run or hardware log covers the new test. Coordinate with #28870. Close #21818 and reconcile #21096. Squash with the current PR body as the message.",
+  "ci_runs_test": "No (new test skipped on VPP/KVM); Partial for module",
+  "kind": "review",
+  "pr": 25678,
+  "recommendation": "Approve",
+  "sha": "7c43cc1a9f44ce4990ced43a858dab89e64265fb",
+  "state": "Round-1 blockers are fixed at 7c43cc1; brb round 2 posted six non-blocking Minors as a comment. The two existing approvals are stale LGTMs from July, and no CI run or hardware log covers the new test.",
+  "title": "Add tests for SRv6 uA",
+  "ts": "2026-12-21T19:29:05Z"
+ },
+ "25788": {
+  "author_trust": "vitor-arista / Arista / High",
+  "brief": "- **Author / affiliation / trust:** vitor-arista / Arista / High\n- **\u27a1 Recommendation:** **Approve.** One-line fix to shared gnmi cert helpers, verified on a mgmt-IPv6-only Arista m0 run in the description; IPv4 behavior unchanged.\n- **Type / complexity:** Bug fix (test framework) / Low, 1 file, +3/-3.\n- **Summary:** On mgmt-IPv6-only DUTs the revoked test cert carried the PTF IPv4 CRL URL, so the revoked-cert test failed on CRL download. The PR makes `duthost` required in `create_revoked_cert_and_crl` so the URL uses the PTF IPv6 address.\n- **Reviews:** hdwhdw approved at head; our round-1 block already dismissed. **Matches description:** Yes. **Linked issues:** none.\n- **CI runs the test?** Partial. KVM runs `gnmi/test_gnmi.py` on IPv4 mgmt only; the IPv6 path is covered by the author's hardware run.\n- **Posted (Comment):** All round-1 items resolved. Minor backport note: 202511/202605 still have 2-arg callers, so the cherry-pick needs #27825's call-site changes.\n- **Before merging:** Nothing on master. Backports are the release managers' call.",
+  "ci_runs_test": "Partial (IPv4 mgmt only; IPv6 run in body)",
+  "kind": "review",
+  "pr": 25788,
+  "recommendation": "Approve",
+  "sha": "06a020681035a54b4e80ca9fccfe65a33c1d883c",
+  "state": "hdwhdw approved at head; CI green; hardware run on mgmt-IPv6-only attached. Only a backport note for 202511/202605 remains.",
+  "title": "[gnmi] Fix CRL server URL in mgmtIpv6Only setups",
+  "ts": "2026-12-21T19:27:02Z"
  },
  "27254": {
   "author_trust": "xwjiang-ms / Microsoft / Expert",
@@ -162,6 +222,18 @@
   "state": "The author pushed all three round-1 cleanups, and CI is green on the head. No other reviewers have taken part.",
   "title": "Fix SNMP queue test failures when queue indexes in CONFIG_DB are represented as ranges.",
   "ts": "2026-12-21T18:49:42Z"
+ },
+ "27766": {
+  "author_trust": "xwjiang-ms / Microsoft / Expert",
+  "brief": "- **Author / affiliation / trust:** xwjiang-ms / Microsoft / Expert (commits Copilot-assisted)\n- \u27a1 **Recommendation:** Approve. Low-risk move of the testbed-verified #26956 recovery into a shared helper.\n- **Type / complexity:** Test framework refactor / Low (3 files, +57/-20)\n- **Summary:** New `recover_mux_service_from_start_limit` helper (on start-limit error: `reset-failed`, retry once). Used in `shutdown_tor_heartbeat` teardown and `validate_active_active_dualtor_setup`.\n- **Reviews:** copilot bot only; no human threads. **Matches description:** mostly; the active-active site is already covered by merged #27413, and the helper matches two extra error strings. **Linked issues:** #26956 (merged PR, track only); ADO 39415268.\n- **CI runs the test?** Yes for the happy path (`test_heartbeat_failure` in PR gate; dualtor-aa-vpp callers). The start-limit branch isn't exercised, but it's the #26956 code unchanged.\n- **Posted (Comment):** redundant active-active hunk after #27413; description wording on extra signatures.\n- **Before merging:** rewrite the squash message to drop the `Co-authored-by: Copilot` / `Copilot-Session:` trailers and keep the author's Signed-off-by.",
+  "ci_runs_test": "Yes (happy path); error branch not in CI",
+  "kind": "review",
+  "pr": 27766,
+  "recommendation": "Approve",
+  "sha": "1eda02aa173225ccc8c4c5263f434f2d880b069a",
+  "state": "brb round 1 posted as a COMMENT with two non-blocking Minors. No human reviews; CI dualtor and dualtor-aa-vpp jobs passed at head.",
+  "title": "[dualtor] Generalize mux.service start-limit recovery across shared fixtures",
+  "ts": "2026-12-21T19:32:35Z"
  },
  "27858": {
   "author_trust": "ytzur1 / NVIDIA / High",
