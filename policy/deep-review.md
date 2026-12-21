@@ -72,6 +72,16 @@ Part of the review-tracking policy — see [POLICY.md](../POLICY.md) for scope, 
     function/line specifics, the exact fixes), so there's no gap between the doc
     and what the author receives. The index "Why" stays terse; the brief carries
     the full request.
+  - **Temporary override: every brb review posts as `event=COMMENT` (Brad,
+    2026-12-21, until he lifts it).** A formal Request changes ruffles feathers.
+    Synthesis still decides whether the round blocks the merge (Blocker, Major or
+    gate) and writes `post.event` as before; `REQUEST_CHANGES` there now means
+    "blocking", and `post.sh` sends it to GitHub as a COMMENT. A blocking round
+    still logs `changes_requested` / `evidence_request` / `opinion_request` (a
+    hand-off, so the PR waits on the author), and we still withhold approval
+    until the asks are met. Wherever these rules say "Request changes", read
+    "a blocking COMMENT review". The bullets below describe the rule this
+    overrides.
   - **Post requests as a formal, blocking "Request changes" review — not a plain
     comment.** A change request, hardware-evidence request, or other-opinion ask
     is submitted as a GitHub **Request changes** review so it is **blocking** and
