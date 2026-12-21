@@ -35,6 +35,30 @@
   "title": "Stress latency test plan",
   "ts": "2026-12-15T23:00:00Z"
  },
+ "16526": {
+  "author_trust": "lizhijianrd / Microsoft / Expert",
+  "brief": "- **Author / affiliation / trust:** lizhijianrd / Microsoft / Expert\n- \u27a1 **Recommendation:** Approve. One memory poll at 60.3% fails the 60% check; 65% still bounds a 3 GB box.\n- **Type / complexity:** Test case improvement / Low (1 file, +1/-1)\n- **Summary:** adds `armhf-nokia_ixs7215_52x-r0` to the 65% memory-threshold line in `test_cpu_memory_usage.py`.\n- **Reviews:** none. **Matches description:** Yes. **Linked issues:** none.\n- **CI runs the test?** Partial: KVM runs the file, not the 7215 branch; author ran it on a 7215 Mx testbed.\n- **Posted (Comment):** no findings; listed what brb checked.\n- **Before merging:** nothing open. The data is from Jan 2025; current-image 7215 memory not re-measured.",
+  "ci_runs_test": "Partial (KVM only; 7215 run by author)",
+  "kind": "review",
+  "pr": 16526,
+  "recommendation": "Approve",
+  "sha": "d20b75c00f7e9315e9676e2938c079e5970071ab",
+  "state": "One-line 7215 memory threshold bump (60 to 65%) with a failing log and an author hardware run. No reviews or open threads; merges cleanly and CI is green.",
+  "title": "[7215] Extend memory usage threshold to 65%",
+  "ts": "2026-12-21T18:48:12Z"
+ },
+ "18899": {
+  "author_trust": "vkjammala-arista / Arista / High",
+  "brief": "- **Author / affiliation / trust:** vkjammala-arista / Arista / High\n- \u27a1 **Recommendation:** Approve. `ptfhost.shell` raises on the empty glob's rc 2; `|| true` returns an empty list and changes nothing when logs exist.\n- **Type / complexity:** Bug fix / Low (1 file, +1/-1)\n- **Summary:** `tests/test_posttest.py` `test_collect_ptf_logs` runs `ls /tmp/*.log || true`.\n- **Reviews:** none. **Matches description:** Yes. **Linked issues:** none.\n- **CI runs the test?** Partial: posttest runs on KVM, but KVM PTF has logs, so the empty case isn't hit. Author verified on snappi.\n- **Posted (Comment):** no findings; listed what brb checked.\n- **Before merging:** nothing open.",
+  "ci_runs_test": "Partial (posttest runs; no-log case not hit on KVM)",
+  "kind": "review",
+  "pr": 18899,
+  "recommendation": "Approve",
+  "sha": "cf3e25478e9930c496db0fab9973aea78f71cbbd",
+  "state": "One-line fix so posttest PTF log collection doesn't fail when /tmp has no .log files (snappi testbeds). No reviews; the author's Jun 2025 merge ping went unanswered. Merges cleanly and CI is green.",
+  "title": "[sonic-mgmt] Fix test_posttest.py::test_collect_ptf_logs failure",
+  "ts": "2026-12-21T18:48:14Z"
+ },
  "21388": {
   "author_trust": "okaravasi / Nokia / High",
   "brief": "- **Author / affiliation / trust:** okaravasi / Nokia / High\n- **\u27a1 Recommendation:** **Approve.** It describes the test already on master (#21882) accurately; the rest is doc cleanup.\n- **Type / complexity:** Test plan (doc) / Low.\n- **Summary:** Adds case 4 (GCU port speed upgrade and downgrade on multi-ASIC T2) to the add-cluster-with-GCU test plan, with example JSON patches.\n- **Reviews:** yxieca's review (\"no issues found\") is dismissed; he noted his agent doesn't approve doc-only PRs. **Matches description:** Yes by title; the body is the empty template. **Conflicts / dups:** master edited the same file (#27366) but it merges clean. **Linked issues:** none.\n- **CI runs the test?** N-A (doc).\n- **Posted (Comment):** Minor, setup duplicated at lines 199-206 and 208-215; Minor, the table list at lines 176-184 doesn't match the example patches; Nit, \"random\" speed where the test picks the nearest; Nit, no link to #21882.\n- **Before merging:** participant gate, since yxieca's review is dismissed, not approved (Rule 8.6).",
@@ -46,6 +70,18 @@
   "state": "yxieca's review is dismissed, not approved, so the participant gate is open. Our comment lists four doc items; no reply. PR body is the empty template",
   "title": "Add port speed change test plan",
   "ts": "2026-12-15T23:00:00Z"
+ },
+ "21651": {
+  "author_trust": "LinJin23 / Microsoft / Medium",
+  "brief": "- **Author / affiliation / trust:** LinJin23 / Microsoft / Medium\n- **\u27a1 Recommendation:** Approve after the title and description drop Arista 7808\n- **Type / complexity:** Test case improvement / Low (1 file, +4/-1)\n- **Summary:** Adds `Nokia-IXR7250E-36x100G` and `-36x400G` to the hwsku set that ignores bgpcfgd's `Default action community value is not found` ERR in `test_bgp_prefix.py`. The log is benign: bgpcfgd logs it, then adds the missing default route-map entry (`managers_allow_list.py:527`, bi master).\n- **Reviews:** arlakshm COMMENTED; both inline asks (Arista SKU is the SUP, add Nokia 400G) addressed in code, no replies. **Matches description:** Partial \u2014 title/body still say Arista. **Linked issues:** none.\n- **CI runs the test?** Partial \u2014 runs on KVM, but the SKU entries only matter on Nokia hardware; same form as the merged Cisco entries, SKUs and log string verified in buildimage.\n- **Posted (Comment):** one Minor asking to fix the title and description.\n- **Before merging:** title/description updated; arlakshm has not confirmed the new SKU list.",
+  "ci_runs_test": "Partial (SKU branch hardware-only)",
+  "kind": "review",
+  "pr": 21651,
+  "recommendation": "Approve after title/description fix",
+  "sha": "4ac0cbd1d02f3c86d7c2f5be30ba5ee0cc8c13fc",
+  "state": "Head adds two Nokia 7250 linecard SKUs to a benign bgpcfgd log ignore; arlakshm's two asks are met in code. Title and description still name Arista 7808.",
+  "title": "fix: ignore BGP error syslog for Nokia 7250 and Arista 7808",
+  "ts": "2026-12-21T18:53:37Z"
  },
  "25058": {
   "author_trust": "AkeelAli / unknown / Medium",
@@ -59,6 +95,18 @@
   "title": "[HA][smartswitch] Make get_pending_operation_id() atomic",
   "ts": "2026-12-15T22:58:09Z"
  },
+ "27254": {
+  "author_trust": "xwjiang-ms / Microsoft / Expert",
+  "brief": "- **Author / affiliation / trust:** xwjiang-ms / Microsoft / Expert\n- **\u27a1 Recommendation:** Approve. The ignore is targeted, matches the fdb precedent and is backed by product source, and the excerpt shows it covers the failure. routeorch's real-error line stays checked.\n- **Type / complexity:** Bug fix (test log noise) / Low, 1 file, +11\n- **Summary:** An autouse fixture in `tests/route/test_static_route.py` ignores sairedis's benign `meta_sai_validate_route_entry ... doesn't exist` ERR, which fails teardown on 202605 dualtor-aa.\n- **Reviews:** kmiyaji91 COMMENTED on the head (point 1 addressed; his excerpt question is answered in the description, not in his thread). Copilot found no issues. brb round 1 is dismissed.\n- **Matches description:** Yes\n- **Linked issues:** None (internal ADO)\n- **CI runs the test?** Partial: KVM t0 runs the tests and is green, but it isn't dualtor. The excerpt covers the dualtor path.\n- **Posted (Comment):** No findings. Round 1 is fixed; brb lists what it checked.\n- **Before merging:** Nobody has approved yet. The Microsoft author needs a non-Microsoft approver. The author lists a dualtor rerun as still pending.",
+  "ci_runs_test": "Partial",
+  "kind": "review",
+  "pr": 27254,
+  "recommendation": "Approve",
+  "sha": "04a145cf87718c95f50a6397d12c4853100c1255",
+  "state": "The author replaced the blanket loganalyzer disable with a single targeted ignore, as brb asked, and the description now includes the nightly excerpt showing that this regex covers every match. kmiyaji91 commented on the head; the excerpt answers his question, but nobody has replied in his thread.",
+  "title": "[route] Ignore benign SAI route-entry-not-found log in static route tests",
+  "ts": "2026-12-21T18:49:40Z"
+ },
  "27466": {
   "author_trust": "wenyiz2021",
   "ci_runs_test": "\u2014",
@@ -68,6 +116,18 @@
   "state": "wenyiz2021 (author) points at `lldp/test_lldp_syncd.py`, which reads LLDP entries from APPL_DB, as another way to do it",
   "title": "[bgp] Get LLDP neighbor by nbrhosts membership",
   "ts": "2026-12-15T23:00:00Z"
+ },
+ "27748": {
+  "author_trust": "patiladarsh99 / Marvell / Medium",
+  "brief": "- **Author / affiliation / trust:** patiladarsh99 / Marvell / Medium\n- **\u27a1 Recommendation:** Approve. The fix is correct for the documented range key shape and matches how swss parses it. The cleanups are done and CI is green.\n- **Type / complexity:** Bug fix (test) / Low, 1 file, +14/-6\n- **Summary:** `test_snmp_queues` crashed on QUEUE keys like `Ethernet0|0-2`. It now expands `X-Y` inclusively and checks each queue's SNMP OID.\n- **Reviews:** Only brb round 1, now dismissed. Every round-1 ask is verified at the head.\n- **Matches description:** Yes\n- **Linked issues:** #27747 closes on merge\n- **CI runs the test?** Partial: the single-index path runs on KVM and passes. The range path runs only on Marvell-ASIC configs (vendor-own-hardware exception).\n- **Posted (Comment):** No findings. Round 1 is fixed; brb lists what it re-checked.\n- **Before merging:** Nobody has approved yet. The range path relies on the author's 202605 hardware run, with no log attached.",
+  "ci_runs_test": "Partial",
+  "kind": "review",
+  "pr": 27748,
+  "recommendation": "Approve",
+  "sha": "fdf929c15eeeab80a57141832f5c54c88bd793e2",
+  "state": "The author pushed all three round-1 cleanups, and CI is green on the head. No other reviewers have taken part.",
+  "title": "Fix SNMP queue test failures when queue indexes in CONFIG_DB are represented as ranges.",
+  "ts": "2026-12-21T18:49:42Z"
  },
  "27858": {
   "author_trust": "ytzur1 / NVIDIA / High",
@@ -135,6 +195,42 @@
   "title": "[dualtor] Prevent neighbor relearning during standby removal",
   "ts": "2026-12-15T22:58:09Z"
  },
+ "28196": {
+  "author_trust": "jackson-micas / Micas / Unproven",
+  "brief": "- **Author / affiliation / trust:** jackson-micas / Micas / Unproven\n- \u27a1 **Recommendation:** Approve. A vendor entry for the author's own hardware, with no red flags.\n- **Type / complexity:** Test config, trivial. One file, +6.\n- **Summary:** Adds watchdog API test timeouts for the Micas M2-W5000-48CON2SFP platform.\n- **Reviews:** none besides our earlier CI nudge, now moot. **Matches description:** Yes. **Linked issues:** none.\n- **CI runs the test?** No, it runs on hardware only. The vendor-own-hardware exception covers it.\n- **Posted (Comment):** round 1, no findings. The platform and its watchdog driver exist at buildimage master.\n- **Before merging:** nothing beyond your approval. The PR body is the empty template.",
+  "ci_runs_test": "No (hardware only); vendor-own-hardware exception",
+  "kind": "review",
+  "pr": 28196,
+  "recommendation": "Approve",
+  "sha": "aba3cd4de7bee380219af6f54a673026c2e8c0a5",
+  "state": "One watchdog.yml entry for Micas's own W5000 platform, which exists at buildimage master. CI is green and no one else has reviewed.",
+  "title": "watchdog.yml add x86_64-micas_m2-w5000-48con2sfp-r0",
+  "ts": "2026-12-21T18:50:07Z"
+ },
+ "28747": {
+  "author_trust": "xhe-viavi / VIAVI Solutions / Unproven",
+  "brief": "- **Author / affiliation / trust:** xhe-viavi / VIAVI Solutions / Unproven\n- \u27a1 **Recommendation:** Approve. The fix is minimal and preserves behavior, and the author's A/B run backs it.\n- **Type / complexity:** Bug fix, trivial. 2 files, +4/-6.\n- **Summary:** Wraps `dict.keys()` in `list()`. `random.sample` crashes on Python 3.12 without it, and every BGP SP session check reported Established sessions as down.\n- **Reviews:** none. **Matches description:** Yes. The extra -2 is trailing blank lines. **Linked issues:** none.\n- **CI runs the test?** No, spytest needs its own rig. The author posted a live A/B run on a 4-DUT topology: unfixed fails, fixed passes.\n- **Posted (Comment):** round 1, no findings. Checked the `isinstance(list)` branch in `verify_bgp_summary` and the sibling sites.\n- **Before merging:** nothing beyond your approval.",
+  "ci_runs_test": "No (spytest rig); author A/B run posted",
+  "kind": "review",
+  "pr": 28747,
+  "recommendation": "Approve",
+  "sha": "63c3dbda524e84d6fe6d7e9b09b1e0e794d37fa0",
+  "state": "A four-line Python 3 fix in two spytest BGP helpers, with all sibling sites covered. CI is green and no one else has reviewed.",
+  "title": "[spytest]: Pass a list, not a dict_keys view, to Python 3-strict APIs in BGP tests",
+  "ts": "2026-12-21T18:50:09Z"
+ },
+ "28749": {
+  "author_trust": "xhe-viavi / VIAVI Solutions / Unproven",
+  "brief": "- **Author / affiliation / trust:** xhe-viavi / VIAVI Solutions / Unproven\n- \u27a1 **Recommendation:** Approve. A minimal fix for an ImportError on master.\n- **Type / complexity:** Bug fix, trivial. 1 file, +9.\n- **Summary:** Defines `get_random_space_string()` in `spytest/utilities/utils.py`. `ip.py`, `mac.py`, `vlan.py` and `pvst.py` import it and `basic.py` calls it.\n- **Reviews:** none. **Matches description:** Yes. It says `pvst.py` still needs `add_zero_or_more_spaces_to_intf`. **Linked issues:** none.\n- **CI runs the test?** No, spytest. The author ran import checks on master.\n- **Posted (Comment):** round 1, no findings. All five callers fit the helper's behavior.\n- **Before merging:** nothing beyond your approval.",
+  "ci_runs_test": "No (spytest); import checks posted",
+  "kind": "review",
+  "pr": 28749,
+  "recommendation": "Approve",
+  "sha": "ba2cfd3ceecd1f9d6f6237f0789943d07e10aee5",
+  "state": "Adds a helper that four spytest apis modules import but nothing defined, so those modules fail to import today. CI is green and no one else has reviewed.",
+  "title": "spytest/utilities: Add missing get_random_space_string",
+  "ts": "2026-12-21T18:50:12Z"
+ },
  "28779": {
   "author_trust": "vchennepalli / VIAVI Solutions / Low",
   "brief": "- **Author / affiliation / trust:** vchennepalli / VIAVI Solutions / Low\n- \u27a1 **Recommendation:** Approve \u2014 correct 2-line fix, a no-op on the default DSCP map; the reviewer who asked for hardware evidence has approved.\n- **Type / complexity:** Bug fix / Trivial (1 file, +2/-8)\n- **Summary:** m2o fluctuating-lossless test flows now send a DSCP that maps to the lossless TC (`prio_dscp_map[...]`) instead of the raw TC number, matching the background flows and sibling helpers.\n- **Reviews:** YatishSVC APPROVED on `8fa13cc`; amitpawar12 asked to review by sdszhang, silent. **Matches description:** Yes (body's \"code inspection only\" lines are stale). **Linked issues:** none.\n- **CI runs the test?** No. The 11-04 hardware run's queue counters show the fix working; the run itself failed on the platform's PFC, unrelated to this change.\n- **Posted (Comment):** round 3 \u2014 hardware-evidence item resolved; optional body nit.\n- **Before merging:** dismiss brb's round-2 Request changes (exit condition met).",
@@ -147,6 +243,18 @@
   "title": "pfc: use actual DSCP values for test flows in m2o fluctuating lossle\u2026",
   "ts": "2026-12-21T18:46:33Z"
  },
+ "28876": {
+  "author_trust": "bingwang-ms / Microsoft / Expert",
+  "brief": "- **Author / affiliation / trust:** bingwang-ms / Microsoft / Expert\n- \u27a1 **Recommendation:** Approve. The evidence ask is answered; what remains is optional.\n- **Type / complexity:** Bug fix (testbed framework) / Low code, Medium blast radius (34 of 173 topologies shift allocation)\n- **Summary:** The cEOS converger gave the 78th peer the PTF parent backplane address (`10.10.246.254` / `fc0a::ff`), so that BGP session never came up. The fix reserves those addresses and skips the pair.\n- **Reviews:** Copilot only. brb round 1 asked for evidence; the author confirmed a physical `test_nbr_health` pass. No other humans. **Matches description:** Yes, but the body's Test result is stale. **Linked issues:** none.\n- **CI runs the test?** Partial. No CI topology reaches 78 peers.\n- **Posted (Comment):** evidence settled; asks to update the body's Test result; optional follow-up on prime legacy IPs.\n- **Before merging:** Rule 10 `--topology-validated` (evidence = author comment 7785908244 + brb's offline output match). Rewrite the squash message: drop `Co-authored-by: Copilot`, keep Bing Wang's Signed-off-by. Dismiss brb's round-1 Request changes.",
+  "ci_runs_test": "Partial",
+  "kind": "review",
+  "pr": 28876,
+  "recommendation": "Approve",
+  "sha": "52b5507693a14686d77e9fb608ffbaa23ca6ddbb",
+  "state": "The author confirmed a physical test_nbr_health pass for this revision, and head's converger output matches the revision that ran on all 173 topologies. No human reviewer has engaged; Rule 10 needs Brad's --topology-validated.",
+  "title": "[ansible]: Avoid reserved backplane addresses in cEOS convergence",
+  "ts": "2026-12-21T18:48:35Z"
+ },
  "28988": {
   "author_trust": "saiarcot895",
   "ci_runs_test": "\u2014",
@@ -156,6 +264,29 @@
   "state": "saiarcot895 (author): no matching physical or multi-server testbed; the rest comes in a follow-up PR",
   "title": "Add PTF as NTP server always",
   "ts": "2026-12-15T23:00:00Z"
+ },
+ "29071": {
+  "author_trust": "roeebar-arista / Arista Networks / Medium",
+  "brief": "- **Author / affiliation / trust:** roeebar-arista / Arista Networks / Medium\n- \u27a1 **Recommendation:** Approve. All brb asks are met and the hardware evidence still applies.\n- **Type / complexity:** Test fix, low. 1 file, +11/-12.\n- **Summary:** The Broadcom detect-time bound adds one poll when detect <= poll. That follows sonic-swss#4881's two-sample storm rule, which is still at buildimage master's swss pin.\n- **Reviews:** pinky-nexthop APPROVED the previous head 55a0f32, so the diff has changed since. saravanan-nexthop's approval was dismissed. StormLiangMS commented only. **Matches description:** Yes. **Linked issues:** #29152 auto-closes.\n- **CI runs the test?** No. StormLiangMS's Broadcom 7260CX3 run passed at detect = poll = 800 ms, and the new head gives the same 2800 ms bound on that bed.\n- **Posted (Comment):** round 3, no further findings. Both round-2 items are fixed.\n- **Before merging:** ask pinky-nexthop to re-approve the new head. Clear or get approval from StormLiangMS. Add Ajinkya Joshi's sign-off to the squash message. Check #29152 closes.",
+  "ci_runs_test": "No (VS returns early); Broadcom hardware run posted",
+  "kind": "review",
+  "pr": 29071,
+  "recommendation": "Approve",
+  "sha": "b76fef7332c55c2dfcc88a1dc1122cc947dd47ab",
+  "state": "The author fixed both round-2 items in one new commit. pinky-nexthop's approval is on the previous head. Both brb reviews are already dismissed.",
+  "title": "[pfcwd] Account for additional detection confirmation poll in test_pfcwd_timer_accuracy.py",
+  "ts": "2026-12-21T18:50:14Z"
+ },
+ "29142": {
+  "author_trust": "fzjalfred / Nvidia / High",
+  "ci_runs_test": "No",
+  "kind": "reply",
+  "pr": 29142,
+  "recommendation": "Request changes; Brad to decide hold vs scoped stopgap",
+  "sha": "3a258fa81497af0a10aa7233a8c1f333249f6b5c",
+  "state": "The author rejects the skip-to-green rule (\"xfail is for tracking\", \"remake your review robot\") and changed nothing except the 202611 test result. Brad's comment on #26832 blames the classifier, but brb's code read shows BT2 is already counted as upstream, so it may need correcting.",
+  "title": "Xfail ACL tests for port classification issue on t1-d96u4 GH#26832",
+  "ts": "2026-12-21T18:48:40Z"
  },
  "29144": {
   "author_trust": "fzjalfred / Nvidia / High",
@@ -179,6 +310,18 @@
   "state": "The author added a physical run to the description showing test_lldp_interfaces_config_reload passed, which meets brb's only ask. The only approval is nhe-NV (same company, not a qualified approver), and #25657 takes the opposite approach to the same wait.",
   "title": "Increase eth0 LLDP table wait timeout to cover tx-interval",
   "ts": "2026-12-21T18:46:48Z"
+ },
+ "29325": {
+  "author_trust": "xwjiang-ms / Microsoft / Expert",
+  "brief": "- **Author / affiliation / trust:** xwjiang-ms / Microsoft / Expert\n- **\u27a1 Recommendation:** Approve after the title/description is updated\n- **Type / complexity:** Bug fix (test robustness) / Low, 1 file +9/-7\n- **Summary:** `verify_port_accessibility_fpmsyncd` now fails on a failed `supervisorctl restart fpmsyncd` and polls the fpmsyncd\u2013zebra socket on 2620 for 30 s instead of sleeping 5 s\n- **Reviews:** Copilot bot only; our round 1 dismissed; no other humans. **Matches description:** partly, the `-it` removal it names landed in #29793. **Linked issues:** none\n- **CI runs the test?** Yes, master KVM t0/t1-lag/vpp/multi-ASIC/t2 since #29793, all green\n- **Posted (Comment):** round 2, update title/description; drop Copilot trailers\n- **Before merging:** description updated; squash message without `Co-authored-by: Copilot`, keep Signed-off-by",
+  "ci_runs_test": "Yes (master KVM since #29793)",
+  "kind": "review",
+  "pr": 29325,
+  "recommendation": "Approve after description update",
+  "sha": "4694aa44233e02e131fe62035a227d281e125791",
+  "state": "Both round-1 asks are met: the sleep is a 30 s poll and master KVM CI now runs the module, green at head. Title and description still describe the -it fix that #29793 already merged.",
+  "title": "Fix non-interactive fpmsyncd restarts in BGP port tests",
+  "ts": "2026-12-21T18:51:31Z"
  },
  "29424": {
   "author_trust": "xixuej / NVIDIA / High",
@@ -284,6 +427,18 @@
   "title": "[bgp] Wait for default-route nexthops in GR helper test",
   "ts": "2026-12-21T18:45:57Z"
  },
+ "29808": {
+  "author_trust": "YatishSVC / Microsoft / High",
+  "brief": "- **Author / affiliation / trust:** YatishSVC / Microsoft / High\n- **\u27a1 Recommendation:** Approve after the title/body and results table are updated\n- **Type / complexity:** Bug fix (applicability gate) / Low, 1 file +13/-8\n- **Summary:** `test_multiasic_linkcrc` skips the PortChannel case only when asic0 has no `PORTCHANNEL|*` in CONFIG_DB; otherwise asserts an Up PortChannel with a selected member\n- **Reviews:** Copilot bot thread at `:111` (asks to revert the assert; stale-description driven); our round 1 dismissed; no other humans. **Matches description:** no, still describes the round-1 skip. **Linked issues:** none\n- **CI runs the test?** Yes for the LAG path (multi-ASIC KVM, green); skip path only on routed-uplink hardware\n- **Posted (Comment):** round 2, update title/body, re-run the table at the head, answer the Copilot thread\n- **Before merging:** description and table refreshed; Copilot thread answered",
+  "ci_runs_test": "Yes (LAG path on multi-ASIC KVM)",
+  "kind": "review",
+  "pr": 29808,
+  "recommendation": "Approve after description update",
+  "sha": "58f54bbfe8d746bc22da8ab630b0231e929c39a1",
+  "state": "Both round-1 asks are in: the skip keys on CONFIG_DB PortChannels and a down LAG now fails. Title, body and results table still describe the earlier skip, and a Copilot bot thread asks to revert the assert.",
+  "title": "[gcu] Skip multiasic_linkcrc PortChannel case when asic0 has no Up PortChannel",
+  "ts": "2026-12-21T18:51:33Z"
+ },
  "29810": {
   "author_trust": "harjotsinghpawra / Cisco / High",
   "brief": "- **Author / affiliation / trust:** harjotsinghpawra / Cisco / High\n- \u27a1 **Recommendation:** Approve. Land it together with #30036.\n- **Type / complexity:** Test fix, trivial. One marker changes from `t0` to `tgen`.\n- **Summary:** The snappi ICMP hardware-offload test now runs only on traffic-generator testbeds.\n- **Reviews:** brb round 1 requested changes. The author answered all three asks: a master run for one, and #30036 for the other two. There are no other reviewers.\n- **Matches description:** Yes.\n- **Linked issues:** none.\n- **CI runs the test?** No. The master hardware run in the body (SONiC.azure_cisco_master.50483, 3 passed) covers it.\n- **Posted (Comment):** round 2 says the asks are covered and asks to land it with #30036.\n- **Before merging:** land #30036 with this PR or right after it, so tgen nightlies get the capability skip. Both PRs touch the same `pytestmark` block, so one needs a rebase. Dismiss our round-1 Request changes.",
@@ -295,5 +450,101 @@
   "state": "Our round-1 asks are settled: the author posted a master tgen run (3/3 pass), and the capability skip and mock cleanup are in follow-up #30036. Our round-1 Request changes review is still in effect on the unchanged head.",
   "title": "[Dualtor] Mark icmp_offload snappi test for tgen topo only",
   "ts": "2026-12-21T18:44:50Z"
+ },
+ "30053": {
+  "author_trust": "Xichen96 / Microsoft / Expert",
+  "brief": "- **Author / affiliation / trust:** Xichen96 / Microsoft / Expert\n- **\u27a1 Recommendation:** Approve. The PTF test reads `other_client_port`; the plural key the stress callers passed was ignored.\n- **Type / complexity:** Test case improvement / Low (2 files, +2/-2)\n- **Summary:** Renames the `other_client_ports` PTF parameter to `other_client_port` in `test_dhcp_counter_stress.py` and `test_dhcp_relay_stress.py`.\n- **Reviews:** Copilot (bot) only, no issues. **Matches description:** Yes. **Linked issues:** none (ADO item).\n- **CI runs the test?** Partial: relay stress is xfail on t0-vpp and skipped on vs; counter stress is not in the PR list. The `DHCPStress*Test` classes these callers run never use the value, so the rename has no runtime effect beyond parsing it.\n- **Posted (Comment):** No findings.\n- **Before merging:** nothing outstanding.",
+  "ci_runs_test": "Partial (no-op for classes run)",
+  "kind": "review",
+  "pr": 30053,
+  "recommendation": "Approve",
+  "sha": "4339f4acf08409c6ff2d4550a998aec0c658d2fd",
+  "state": "Two-line PTF key rename in the DHCP stress callers; CI green; no human reviewers. brb posted a no-findings comment.",
+  "title": "[dhcp_relay] Use other_client_port PTF parameter in stress tests",
+  "ts": "2026-12-21T18:52:01Z"
+ },
+ "30055": {
+  "author_trust": "lolyu / Microsoft / Expert",
+  "brief": "- **Author / affiliation / trust:** lolyu / Microsoft / Expert\n- **\u27a1 Recommendation:** Approve. Aligns the post-reboot DB wait with the downstream sibling's 240 s; the wait polls and exits early.\n- **Type / complexity:** Bug fix (test timing) / Low (1 file, +1/-1)\n- **Summary:** Raises `verify_db_timeout` from 60 to 240 s for active-active in `test_active_tor_reboot_upstream`. Nightly showed the mux ports return to active about 213 s after pmon is up.\n- **Reviews:** Copilot (bot) only, no issues. **Matches description:** Yes. **Linked issues:** none.\n- **CI runs the test?** No (skipped on vs; needs a PDU). Author attached an Elastictest pass on a physical dualtor-aa testbed (202611 image).\n- **Posted (Comment):** No findings.\n- **Before merging:** nothing outstanding.",
+  "ci_runs_test": "No (HW run attached)",
+  "kind": "review",
+  "pr": 30055,
+  "recommendation": "Approve",
+  "sha": "91f035fbdb45c54c98208c6ea230cc78b74d7279",
+  "state": "One-line timeout change for the active-active upstream reboot test; CI green; hardware pass attached; no human reviewers. brb posted a no-findings comment.",
+  "title": "[dualtor_io]: Align active-active post-reboot DB timeout in test_active_tor_reboot_upstream",
+  "ts": "2026-12-21T18:52:04Z"
+ },
+ "30056": {
+  "author_trust": "xwjiang-ms / Microsoft / Expert",
+  "brief": "- **Author / affiliation / trust:** xwjiang-ms / Microsoft / Expert\n- **\u27a1 Recommendation:** Approve. The two bracketed ignore patterns never matched; the escaped ones match the SDK log shape.\n- **Type / complexity:** Bug fix (test) / Low (1 file, +2/-2)\n- **Summary:** Escapes `[BFD.ERR]` and `[CORE_API.ERR]` in `_ignore_route_sync_errlogs`, allows fields before the message, and matches `Ioctl`/`ioctl`.\n- **Reviews:** Copilot (bot) and the author's own AI review, no issues. **Matches description:** Yes. **Linked issues:** none.\n- **CI runs the test?** Partial: the test runs on VS, but these lines come only from the Mellanox SDK. brb checked the regexes offline against sample lines and the shape `tests/bfd/test_bfd.py` already ignores. The author ran no hardware; brb judged a run unnecessary for a tag-anchored ignore entry.\n- **Posted (Comment):** No findings.\n- **Before merging:** your call on whether to want a Mellanox run first.",
+  "ci_runs_test": "Partial (Mellanox-only log lines)",
+  "kind": "review",
+  "pr": 30056,
+  "recommendation": "Approve",
+  "sha": "330682045a2b666ed57d57c5a2fba11d87fb527d",
+  "state": "Two-line loganalyzer regex fix; CI green; no human reviewers; author ran no hardware. brb posted a no-findings comment.",
+  "title": "[vxlan] Fix BFD transient error ignore regexes in test_vxlan_ecmp.py",
+  "ts": "2026-12-21T18:52:06Z"
+ },
+ "30101": {
+  "author_trust": "echuawu / Nvidia / Expert",
+  "brief": "- **Author / affiliation / trust:** echuawu / Nvidia / Expert\n- **\u27a1 Recommendation:** Approve. Mellanox-only tolerance bump on the author's own hardware; the new 88\u2013112 pps bounds check out in the PTF test.\n- **Type / complexity:** Bug fix (test flake) / Low, 1 file, +1/-0\n- **Summary:** Mellanox runs of the everflow policer test rarely measured 110.43 pps against a 110 pps ceiling. The PR raises only the Mellanox tolerance from 10% to 12%.\n- **Reviews:** jianyuewu approved the head; no open threads. **Matches description:** yes. **Linked issues:** #30100, exactly this flake; closing it on merge is right.\n- **CI runs the test?** No: VS isn't Mellanox. The vendor-own-hardware exception applies, and the author reports PASS on master and 202611.\n- **Posted (Comment):** No findings, listing what brb checked.\n- **Before merging:** nothing outstanding.",
+  "ci_runs_test": "No (VS is not Mellanox); vendor-own exception",
+  "kind": "review",
+  "pr": 30101,
+  "recommendation": "Approve",
+  "sha": "e0f1f0bb373e5f57137727bc123713750045d9ce",
+  "state": "CI green, mergeable clean; jianyuewu approved the head. brb posted a No findings comment.",
+  "title": "[everflow] Relax Mellanox policer tolerance to 12%",
+  "ts": "2026-12-21T18:53:42Z"
+ },
+ "30131": {
+  "author_trust": "weiguo-nvidia / Nvidia / Expert",
+  "brief": "- **Author / affiliation / trust:** weiguo-nvidia / Nvidia / Expert\n- **\u27a1 Recommendation:** Approve. On a switch whose BMC runs SONiC, techsupport on today's master leaves the BMC folder empty on purpose. The test now expects that, and the OpenBMC check stays.\n- **Type / complexity:** Bug fix (test expectation) / Low, 1 file, +1/-1\n- **Summary:** On Mellanox switches with a SONiC BMC, test_techsupport failed because it required a BMC dump that only OpenBMC produces. It now skips that one check when `show platform bmc os` says `sonic`.\n- **Reviews:** none yet. **Matches description:** yes. **Linked issues:** #30130, exactly this failure; closing it on merge is right.\n- **CI runs the test?** No: KVM has no BMC. The vendor-own-hardware exception applies, and the author reports a pass on master, 202608 and 202611.\n- **Posted (Comment):** No findings, listing what brb checked.\n- **Before merging:** nothing outstanding.",
+  "ci_runs_test": "No (no BMC in KVM); vendor-own exception",
+  "kind": "review",
+  "pr": 30131,
+  "recommendation": "Approve",
+  "sha": "9f2e3a7bab368066f3a3312848d25c1fb390695d",
+  "state": "CI green; no reviews yet, so the PR is blocked on an approval. brb posted a No findings comment.",
+  "title": "Skip BMC dump validation in switch techsupport for SONiC BMC",
+  "ts": "2026-12-21T18:53:44Z"
+ },
+ "30134": {
+  "author_trust": "lolyu / Microsoft / Expert",
+  "brief": "- **Author / affiliation / trust:** lolyu / Microsoft / Expert\n- **\u27a1 Recommendation:** Approve. One log-ignore pattern, used only by two dual-ToR tests, for a transient chrony alert that master's monit config can raise.\n- **Type / complexity:** Bug fix (test flake) / Low, 1 file, +1/-0\n- **Summary:** During config reload, monit sometimes logs that it couldn't read chrony's process data while chrony restarts. That failed 2 of 8 teardowns on a Mellanox nightly. The PR ignores that line in those two tests only.\n- **Reviews:** only Copilot, no issues. **Matches description:** yes. **Linked issues:** none.\n- **CI runs the test?** No: KVM can't produce the line. brb checked the pattern against the quoted log lines instead. The author says a hardware rerun is pending.\n- **Posted (Comment):** No findings, listing what brb checked.\n- **Before merging:** drop the `Co-authored-by: Copilot` line from the squash message. Optionally wait for the author's hardware rerun.",
+  "ci_runs_test": "No (KVM can't produce the log line)",
+  "kind": "review",
+  "pr": 30134,
+  "recommendation": "Approve",
+  "sha": "246942fade6622f28619e7e711e1c02a7ba25d4e",
+  "state": "CI green; no human reviews yet. The PR body says the author's 202611 hardware rerun is still pending. brb posted a No findings comment.",
+  "title": "[dualtor_io]: Ignore monit chrony process/service data alert during config_reload",
+  "ts": "2026-12-21T18:53:47Z"
+ },
+ "30137": {
+  "author_trust": "codor07 / unknown / Low",
+  "brief": "- **Author / affiliation / trust:** codor07 / unknown / Low\n- **\u27a1 Recommendation:** Approve. Small fix, read fully and run by CI. It still fails if a swss restart loses an LLDP neighbor.\n- **Type / complexity:** Bug fix (test) / Low, 1 file, +6/-2\n- **Summary:** The LLDP test counts neighbors, restarts swss, then waited for exactly the same count. If one neighbor was briefly missing at the first count, the later count came out higher and the test failed every time. It now waits for at least the first count, the same check the config-reload test already uses.\n- **Reviews:** none yet. **Matches description:** yes. **Linked issues:** none.\n- **CI runs the test?** Yes: KVM PR tests run the only test that uses this fixture.\n- **Posted (Comment):** No findings, listing what brb checked.\n- **Before merging:** nothing outstanding.",
+  "ci_runs_test": "Yes",
+  "kind": "review",
+  "pr": 30137,
+  "recommendation": "Approve",
+  "sha": "433c0825535c9f55c734738b8492e54363c2d4d2",
+  "state": "CI green; no reviews yet. brb posted a No findings comment.",
+  "title": "Fix LLDP convergence check to use >= instead of == to handle transient neighbor absence in pre-restart snapshot",
+  "ts": "2026-12-21T18:53:49Z"
+ },
+ "9035": {
+  "author_trust": "CharudattaSChitale / Cisco / High",
+  "brief": "- **Author / affiliation / trust:** CharudattaSChitale / Cisco / High\n- \u27a1 **Recommendation:** Reject. The fix is already on master from #13764; close as superseded.\n- **Type / complexity:** Bug fix / Low (1 file, +2/-1)\n- **Summary:** Guards `os.mkdir` in configlet `init()` so a re-run doesn't hit FileExistsError.\n- **Reviews:** none. **Matches description:** yes. **Linked issues:** none.\n- **CI runs the test?** N-A; no net change on master.\n- **Posted (Comment):** notes the duplicate of #13764 and suggests closing.\n- **Before merging:** nothing to merge. Closing is your call.",
+  "ci_runs_test": "N-A (no-op on master)",
+  "kind": "review",
+  "pr": 9035,
+  "recommendation": "Reject; duplicate of merged #13764",
+  "sha": "11bc055526a7dd2a7bc7641ff8ca9449cae9212d",
+  "state": "The PR's one hunk is identical to #13764, merged July 2024, so master already has the fix. No reviews; brb posted a comment saying so.",
+  "title": "fix for file exists error on test_add_rack.py",
+  "ts": "2026-12-21T18:47:52Z"
  }
 }

@@ -85,8 +85,11 @@ Part of the review-tracking policy — see [POLICY.md](../POLICY.md) for scope, 
     - **A standing Request changes from us is dismissed once the author acts
       (Brad, 2026-12-21).** "Acted" means the PR's own diff (its added and
       removed lines against the merge base, as Rule 8.6 compares them) differs
-      from the commit we reviewed. A merge from master, a rebase with no change,
-      or no push at all is no action: the block stays. Message: "The PR has
+      from the commit we reviewed **and** the author pushed a commit of their
+      own (not only a merge from master). A merge that resolves conflicts can
+      shift the diff without any author action (#25998, 2026-12-21). A merge
+      from master, a rebase with no change, or no push at all is no action: the
+      block stays. Message: "The PR has
       changed since this review, so it no longer blocks. brb will look at the new
       head." Log `review_dismissed`, then re-review the head as usual.
     - **No repeat post when the author hasn't acted (2026-12-21).** A re-check
