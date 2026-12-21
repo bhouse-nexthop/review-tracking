@@ -337,6 +337,18 @@
   "title": "spytest/utilities: Add missing get_random_space_string",
   "ts": "2026-12-21T18:50:12Z"
  },
+ "28775": {
+  "author_trust": "vchennepalli / VIAVI Solutions / Low",
+  "brief": "- **Author / affiliation / trust:** vchennepalli / VIAVI Solutions / Low\n- \u27a1 **Recommendation:** Approve. A low-risk guard that leaves the MACsec path unchanged; the hardware run shows the non-MACsec failure and the fix.\n- **Type / complexity:** Bug fix (snappi test infra) / Low (1 file, +3/-1)\n- **Summary:** `run_traffic()` now clears DUT MACsec counters only on `--snappi_macsec` runs. Before, every snappi run called `sonic-clear macsec`, which fails on images built without the macsec docker.\n- **Reviews:** brb round 1 dismissed, all five items addressed. sdszhang pinged reviewers on 2026-12-01; nobody responded. **Matches description:** Yes. **Linked issues:** none.\n- **CI runs the test?** No. PR CI skips snappi. The author attached before/after logs from a Supermicro T8164 run.\n- **Posted (Comment):** round 2, no findings; lists the resolved round-1 items.\n- **Before merging:** #29776 / #29754 split `ptype` into `macsec` (any MACsec) and `ptype` (SW only). Whichever lands second should put this clear under `if macsec:`, or HW MACsec runs stop clearing counters.",
+  "ci_runs_test": "No (snappi skipped); hardware before/after in body",
+  "kind": "review",
+  "pr": 28775,
+  "recommendation": "Approve",
+  "sha": "a2b0caed6978f8706aae0bfc361a43dd2961a17b",
+  "state": "All round-1 items are fixed at a2b0cae, including a before/after hardware run. brb round 2 is a no-findings comment. CI is green, and no other reviewer has engaged.",
+  "title": "snappi: only clear macsec counters on MACsec test runs",
+  "ts": "2026-12-21T19:37:36Z"
+ },
  "28779": {
   "author_trust": "vchennepalli / VIAVI Solutions / Low",
   "brief": "- **Author / affiliation / trust:** vchennepalli / VIAVI Solutions / Low\n- \u27a1 **Recommendation:** Approve \u2014 correct 2-line fix, a no-op on the default DSCP map; the reviewer who asked for hardware evidence has approved.\n- **Type / complexity:** Bug fix / Trivial (1 file, +2/-8)\n- **Summary:** m2o fluctuating-lossless test flows now send a DSCP that maps to the lossless TC (`prio_dscp_map[...]`) instead of the raw TC number, matching the background flows and sibling helpers.\n- **Reviews:** YatishSVC APPROVED on `8fa13cc`; amitpawar12 asked to review by sdszhang, silent. **Matches description:** Yes (body's \"code inspection only\" lines are stale). **Linked issues:** none.\n- **CI runs the test?** No. The 11-04 hardware run's queue counters show the fix working; the run itself failed on the platform's PFC, unrelated to this change.\n- **Posted (Comment):** round 3 \u2014 hardware-evidence item resolved; optional body nit.\n- **Before merging:** dismiss brb's round-2 Request changes (exit condition met).",
@@ -394,6 +406,17 @@
   "title": "Xfail ACL tests for port classification issue on t1-d96u4 GH#26832",
   "ts": "2026-12-21T18:48:40Z"
  },
+ "29143": {
+  "author_trust": "fzjalfred / Nvidia / High",
+  "ci_runs_test": "No (t1-d96u4 Mellanox only)",
+  "kind": "reply",
+  "pr": 29143,
+  "recommendation": "Request changes; author disputes the skip-to-green block",
+  "sha": "8c577008fc90a896ea023aab18629061fbf8fc14",
+  "state": "The author fixed the dead key, reason text and 202611 result but rejects the block, saying xfail is for tracking until a fix lands. Every cause the marks name is a sonic-mgmt timeout or PTF fd leak, and the author's own open #27277 already fixes one such timeout.",
+  "title": "Xfail BGP tests for backend neighbor group issues on t1-d96u4 GH#26841",
+  "ts": "2026-12-21T19:46:39Z"
+ },
  "29144": {
   "author_trust": "fzjalfred / Nvidia / High",
   "ci_runs_test": "No (xfail never matches VS CI)",
@@ -404,6 +427,28 @@
   "state": "The author declined our fix-instead ask with \"Xfail is for tracking not for fix\" and gave no evidence. Buildimage master still appends the community on every allow-list path, so the product bug #26845 claims is unproven; your 2026-12-09 comment on #26845 calling it a bgpcfgd template bug may need correcting.",
   "title": "Xfail test_bgp_allow_list for community stripping on t1-d96u4 GH#26845",
   "ts": "2026-12-21T18:46:46Z"
+ },
+ "29146": {
+  "author_trust": "fzjalfred / Nvidia / High",
+  "ci_runs_test": "No (VS CI never matches t1-d96u4 + mellanox)",
+  "kind": "reply",
+  "pr": 29146,
+  "recommendation": "Request changes; author disputes skip-to-green blocker",
+  "sha": "f63259a6d6466ef61a41139420814b72f2e73049",
+  "state": "Author says the xfail is for tracking and posted no current-master log; master's helper already runs snmpget in the VRF namespace. Reason string fixed, Mellanox gate and stale title/body remain.",
+  "title": "Xfail test_snmp_loopback for loopback handling on t1-d96u4 GH#26879",
+  "ts": "2026-12-21T19:47:23Z"
+ },
+ "29147": {
+  "author_trust": "fzjalfred / Nvidia / High",
+  "ci_runs_test": "No (hardware-only t1-d96u4)",
+  "kind": "reply",
+  "pr": 29147,
+  "recommendation": "Hold, or accept a temporary tracking xfail pending #26731",
+  "sha": "8ef31240f44bfc55dc47f6f6e9735dffeac0d327",
+  "state": "The author disputes our skip-to-green block, saying the xfail only tracks the test bug until #26731 is fixed. The fix is assigned to prsunny, who hasn't replied, and no fix PR exists; the other round-1 asks are resolved.",
+  "title": "Xfail test_route_flap for mixed nexthop groups on t1-d96u4 GH#26731",
+  "ts": "2026-12-21T19:48:20Z"
  },
  "29304": {
   "author_trust": "fzjalfred / Nvidia / High",
