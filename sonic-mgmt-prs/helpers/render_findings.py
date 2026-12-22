@@ -99,6 +99,13 @@ def pr_state(pr):
     return S.gh_json(["api", f"repos/{S.REPO}/pulls/{pr}"]) or {}
 
 
+def waits_on_required_check(pr):
+    """A required check (EasyCLA, Semgrep) has no SUCCESS on the head. The sweep has
+    asked for /easycla, a CLA signature or a rebase, so an approval can't land yet."""
+    d = S.gh_json(["pr", "view", str(pr), "--repo", S.REPO, "--json", "statusCheckRollup"]) or {}
+    return bool(S.required_check_gaps(d.get("statusCheckRollup")))
+
+
 def our_latest_review(pr):
     revs = S.gh_json(["api", "--paginate", f"repos/{S.REPO}/pulls/{pr}/reviews"]) or []
     mine = [r for r in revs if (r.get("user") or {}).get("login") == S.REVIEWER
@@ -122,6 +129,9 @@ def current_decisions(ledger):
                 continue                               # head moved: the sweep re-reviews it
             if last and last["action"] in S.HANDOFF:
                 continue                               # handed to the author
+            if (rec.get("recommendation") or "").startswith("Approve") \
+                    and waits_on_required_check(pr):
+                continue                               # waits on EasyCLA/Semgrep (Brad, 2026-12-22)
         elif rec["kind"] == "reply":
             if last and S.entry_ts(last) > rec.get("ts", ""):
                 continue                               # we acted after the record

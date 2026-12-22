@@ -75,7 +75,12 @@ the "handed-off" types (`approve`*/`merge`, `changes_requested`, `evidence_reque
 `opinion_request`, `conflict_ping`, `azp_run`, `ci_fail_notify`, `escalate`,
 `participant_ask`). **Exception, merge-pending:** a PR we approved that is still open
 stays listed with its blocking gates (Rule 8) until it merges. The one exclusion is
-a chassis PR with `chassis_handoff` (Rule 11), which never comes back. Backport PRs
+a chassis PR with `chassis_handoff` (Rule 11), which never comes back.
+**Required-check wait (Brad, 2026-12-22):** an Approve recommendation is left off
+while a required check (`REQUIRED_CHECKS`: EasyCLA, Semgrep) has no SUCCESS on the
+head. The approval couldn't land, and the sweep has already asked for `/easycla`, a
+CLA signature or a rebase (§4 step 4d). It returns when the check passes on that
+head; after a rebase the head moves and the PR is re-reviewed instead. Backport PRs
 routed under Rule 12 never appear. When the author responds, it re-enters on the next
 regeneration. (*approval is detected from our GitHub review, not a ledger row.)
 
