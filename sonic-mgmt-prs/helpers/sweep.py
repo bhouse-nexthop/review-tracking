@@ -605,6 +605,12 @@ def required_check_gaps(checks):
     return {n: seen.get(n, "MISSING") for n in REQUIRED_CHECKS if seen.get(n) != "SUCCESS"}
 
 
+def needs_rebase(gaps):
+    """True when a required check other than EasyCLA never ran on the head. Only a
+    new head starts it, and that new head runs EasyCLA too (Brad, 2026-12-22)."""
+    return any(n != "EasyCLA" and st == "MISSING" for n, st in gaps.items())
+
+
 def cla_fail_notify(pr, d, ledger, apply):
     """Ask the author to sign the CLA, once per PR (signing isn't per head).
     Returns True if the ask is on record."""
@@ -669,11 +675,16 @@ def cla_sweep(prs, apply):
         d = gh_json(["pr", "view", str(pr), "--repo", REPO, "--json",
                      "author,headRefOid,statusCheckRollup,isDraft,mergeable"]) or {}
         who = f"#{pr} @{(d.get('author') or {}).get('login')}"
-        for name, st in required_check_gaps(d.get("statusCheckRollup")).items():
+        gaps = required_check_gaps(d.get("statusCheckRollup"))
+        for name, st in gaps.items():
             if name == "EasyCLA" and st in ("FAILURE", "ERROR", "ACTION_REQUIRED"):
                 done = cla_fail_notify(pr, d, ledger, apply)
                 print(f"{who}: EasyCLA {st} — "
                       + ("asked" if done else "would ask (dry-run)" if not apply else "skipped"))
+            elif name == "EasyCLA" and st == "MISSING" and needs_rebase(gaps):
+                # The rebase (asked below, or by Rule 1's conflict ping) runs EasyCLA on
+                # the new head, so /easycla now would be a second comment for nothing.
+                print(f"{who}: EasyCLA missing — no /easycla, it runs on the rebase")
             elif name == "EasyCLA" and st == "MISSING":
                 done = easycla_run(pr, d.get("headRefOid", ""), ledger, apply)
                 print(f"{who}: EasyCLA missing — "
@@ -693,8 +704,11 @@ def fix_required_checks(pr, d, ledger, apply):
     autonomous fix. Returns a list of blocker strings (empty = clear)."""
     miss = []
     sha = d.get("headRefOid", "")
-    for name, st in required_check_gaps(d.get("statusCheckRollup")).items():
-        if name == "EasyCLA" and st == "MISSING":
+    gaps = required_check_gaps(d.get("statusCheckRollup"))
+    for name, st in gaps.items():
+        if name == "EasyCLA" and st == "MISSING" and needs_rebase(gaps):
+            miss.append("EasyCLA never ran on this head — it runs on the rebase asked for below")
+        elif name == "EasyCLA" and st == "MISSING":
             done = easycla_run(pr, sha, ledger, apply)
             miss.append("EasyCLA never ran on this head — " +
                         ("/easycla posted; re-run --merge once it reports SUCCESS"

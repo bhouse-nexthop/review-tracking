@@ -25,6 +25,8 @@ Part of the review-tracking policy — see [POLICY.md](../POLICY.md) for scope, 
    - EasyCLA fails: ask the author once per PR to sign the CLA and comment
      `/easycla` (`cla_fail_notify`).
    - EasyCLA missing: post `/easycla` once per head (`easycla_run`) (Brad, 2026-12-21).
+     Not when another required check is also missing: the rebase runs EasyCLA
+     on the new head, so the rebase ask is the only comment (Brad, 2026-12-22).
    - Semgrep or another required check missing: ask the author once per head to
      rebase onto master and push (`rebase_ask`), since no comment re-runs it.
      Skips drafts and conflicting PRs (Brad, 2026-12-21).
