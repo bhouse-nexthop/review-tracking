@@ -99,6 +99,9 @@ def pr_state(pr):
     return S.gh_json(["api", f"repos/{S.REPO}/pulls/{pr}"]) or {}
 
 
+HYGIENE = {"easycla_run", "rebase_ask", "cla_fail_notify"}
+
+
 def waits_on_required_check(pr):
     """A required check (EasyCLA, Semgrep) has no SUCCESS on the head. The sweep has
     asked for /easycla, a CLA signature or a rebase, so an approval can't land yet."""
@@ -133,7 +136,10 @@ def current_decisions(ledger):
                     and waits_on_required_check(pr):
                 continue                               # waits on EasyCLA/Semgrep (Brad, 2026-12-22)
         elif rec["kind"] == "reply":
-            if last and S.entry_ts(last) > rec.get("ts", ""):
+            # Required-check hygiene comments are automatic; they don't answer the reply.
+            ours = [e for e in ledger if e["pr"] == pr and e["action"] not in HYGIENE]
+            mine = max(ours, key=S.entry_ts) if ours else None
+            if mine and S.entry_ts(mine) > rec.get("ts", ""):
                 continue                               # we acted after the record
         rec = dict(rec, title=rec.get("title") or p.get("title", ""),
                    author_trust=rec.get("author_trust") or (p.get("user") or {}).get("login", ""))

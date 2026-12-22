@@ -80,7 +80,9 @@ a chassis PR with `chassis_handoff` (Rule 11), which never comes back.
 while a required check (`REQUIRED_CHECKS`: EasyCLA, Semgrep) has no SUCCESS on the
 head. The approval couldn't land, and the sweep has already asked for `/easycla`, a
 CLA signature or a rebase (§4 step 4d). It returns when the check passes on that
-head; after a rebase the head moves and the PR is re-reviewed instead. Backport PRs
+head; after a rebase the head moves and the PR is re-reviewed instead.
+The hygiene comments (`easycla_run`, `rebase_ask`, `cla_fail_notify`) are never
+counted as our answer to a reply row; those rows stay until Brad acts. Backport PRs
 routed under Rule 12 never appear. When the author responds, it re-enters on the next
 regeneration. (*approval is detected from our GitHub review, not a ledger row.)
 
