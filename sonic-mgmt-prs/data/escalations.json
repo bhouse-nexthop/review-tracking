@@ -1,4 +1,232 @@
 {
+ "10235": {
+  "author": "jsanghra",
+  "pr": 10235,
+  "reason": "pinged 2026-12-15, still conflicting >14d -> escalate to human",
+  "title": "verify Tx_drop on down port"
+ },
+ "10358": {
+  "author": "developfast",
+  "pr": 10358,
+  "reason": "pinged 2026-12-15, still conflicting >14d -> escalate to human",
+  "title": "[Snappi] Multi chassis + multi speed infra support"
+ },
+ "10630": {
+  "author": "gregoryboudreau",
+  "pr": 10630,
+  "reason": "pinged 2026-12-15, still conflicting >14d -> escalate to human",
+  "title": "adding sensor configurations for mgmt tests for 8101_32fh platform"
+ },
+ "10768": {
+  "author": "SuvarnaMeenakshi",
+  "pr": 10768,
+  "reason": "pinged 2026-12-15, still conflicting >14d -> escalate to human",
+  "title": "[SNMP]: Skip test_snmp_link_local testcase"
+ },
+ "10934": {
+  "author": "anshuldubela",
+  "pr": 10934,
+  "reason": "pinged 2026-12-15, still conflicting >14d -> escalate to human",
+  "title": "test crm fdb entry ncleared"
+ },
+ "11038": {
+  "author": "harsgoll",
+  "pr": 11038,
+  "reason": "pinged 2026-12-15, still conflicting >14d -> escalate to human",
+  "title": "Update qos_sai_base.py"
+ },
+ "11116": {
+  "author": "vperumal",
+  "pr": 11116,
+  "reason": "pinged 2026-12-15, still conflicting >14d -> escalate to human",
+  "title": "[Chassis-packet]: Only check for external facing bgp sessions"
+ },
+ "11835": {
+  "author": "developfast",
+  "pr": 11835,
+  "reason": "pinged 2026-12-15, still conflicting >14d -> escalate to human",
+  "title": "[Snappi] Bugfix for WRED loganalyzer issue when enabling ECN"
+ },
+ "11930": {
+  "author": "smagarwal-arista",
+  "pr": 11930,
+  "reason": "pinged 2026-12-15, still conflicting >14d -> escalate to human",
+  "title": "Fix slow test_stress_routes with wait_until"
+ },
+ "12514": {
+  "author": "bofish-arista",
+  "pr": 12514,
+  "reason": "pinged 2026-12-15, still conflicting >14d -> escalate to human",
+  "title": "Fix sfp cable tech check in test_tx_disable_channel"
+ },
+ "12555": {
+  "author": "maunnikr-cisco",
+  "pr": 12555,
+  "reason": "pinged 2026-12-15, still conflicting >14d -> escalate to human",
+  "title": "GNMI container conditional selection"
+ },
+ "12666": {
+  "author": "keerodem",
+  "pr": 12666,
+  "reason": "pinged 2026-12-15, still conflicting >14d -> escalate to human",
+  "title": "Cisco: Adding the required conditional marking for Mtfuji platform"
+ },
+ "12777": {
+  "author": "w1nda",
+  "pr": 12777,
+  "reason": "pinged 2026-12-15, still conflicting >14d -> escalate to human",
+  "title": "fix function parse_service_status_and_critical_process didn't get critical process correctly"
+ },
+ "12989": {
+  "author": "tudupa",
+  "pr": 12989,
+  "reason": "pinged 2026-12-15, still conflicting >14d -> escalate to human",
+  "title": "Add asic sensors info to minigraph_device.j2 to support ASIC thermal \u2026"
+ },
+ "13110": {
+  "author": "saiarcot895",
+  "pr": 13110,
+  "reason": "pinged 2026-12-15, still conflicting >14d -> escalate to human",
+  "title": "Reuse already-installed images when doing an upgrade"
+ },
+ "13726": {
+  "author": "vesuresh537",
+  "pr": 13726,
+  "reason": "pinged 2026-12-15, still conflicting >14d -> escalate to human",
+  "title": "Update test_bgp_scalability.py with 256k_ipv4_v6 and 64k_ipv4_v6 test\u2026"
+ },
+ "14028": {
+  "author": "maunnikr-cisco",
+  "pr": 14028,
+  "reason": "pinged 2026-12-15, still conflicting >14d -> escalate to human",
+  "title": "Check for Mux State update"
+ },
+ "14277": {
+  "author": "maunnikr-cisco",
+  "pr": 14277,
+  "reason": "pinged 2026-12-15, still conflicting >14d -> escalate to human",
+  "title": "Adding SAI_SWITCH_ATTR, SAI_OBJECT_TYPE_SWITCH to loganalyzer ignore \u2026"
+ },
+ "14725": {
+  "author": "developfast",
+  "pr": 14725,
+  "reason": "pinged 2026-12-15, still conflicting >14d -> escalate to human",
+  "title": "[Snappi] Validate tx frame admission control on the ingress port for lossless traffic"
+ },
+ "14762": {
+  "author": "developfast",
+  "pr": 14762,
+  "reason": "pinged 2026-12-15, still conflicting >14d -> escalate to human",
+  "title": "[QoS] Testgap to assess TD2 pfc bkp issue"
+ },
+ "15041": {
+  "author": "Janetxxx",
+  "pr": 15041,
+  "reason": "pinged 2026-12-15, still conflicting >14d -> escalate to human",
+  "title": "Increase time interval to retrieve snmp facts"
+ },
+ "15353": {
+  "author": "byu343",
+  "pr": 15353,
+  "reason": "pinged 2026-12-15, still conflicting >14d -> escalate to human",
+  "title": "Examine the tx counters in WRRtest instead of counting what arrives"
+ },
+ "15685": {
+  "author": "augusdn",
+  "pr": 15685,
+  "reason": "pinged 2026-12-15, still conflicting >14d -> escalate to human",
+  "title": "Revert macsec commmit b5348ce"
+ },
+ "15846": {
+  "author": "LARLSN",
+  "pr": 15846,
+  "reason": "pinged 2026-12-15, still conflicting >14d -> escalate to human",
+  "title": "sonic-mgmt: add sr-te policy test case"
+ },
+ "15918": {
+  "author": "jhli-cisco",
+  "pr": 15918,
+  "reason": "pinged 2026-12-15, still conflicting >14d -> escalate to human",
+  "title": "sonic-mgmt test cases for express-reboot"
+ },
+ "16051": {
+  "author": "wenyiz2021",
+  "pr": 16051,
+  "reason": "pinged 2026-12-15, still conflicting >14d -> escalate to human",
+  "title": "[T2] [chassis] change default wait time for links to come up for T2"
+ },
+ "16552": {
+  "author": "sreejithsreekumaran",
+  "pr": 16552,
+  "reason": "pinged 2026-12-15, still conflicting >14d -> escalate to human",
+  "title": "snappi test: verify pfcwd not triggered in absence of traffic"
+ },
+ "16675": {
+  "author": "spilkey-cisco",
+  "pr": 16675,
+  "reason": "pinged 2026-12-15, still conflicting >14d -> escalate to human",
+  "title": "Platform API test cases for sensors implementing SensorBase"
+ },
+ "17177": {
+  "author": "lizhijianrd",
+  "pr": 17177,
+  "reason": "pinged 2026-12-15, still conflicting >14d -> escalate to human",
+  "title": "[Mx] Enable everflow testcases on Mx topo"
+ },
+ "17255": {
+  "author": "lolyu",
+  "pr": 17255,
+  "reason": "pinged 2026-12-10, still conflicting >14d -> escalate to human",
+  "title": "[test gap] Add testcase to cover subnet decap source ip update"
+ },
+ "17262": {
+  "author": "ryanzhu706",
+  "pr": 17262,
+  "reason": "pinged 2026-12-15, still conflicting >14d -> escalate to human",
+  "title": "[Test Gap][decap][t0] Add testcase to verify the decap rules are working before and after warm-reboot"
+ },
+ "17311": {
+  "author": "vikshaw-Nokia",
+  "pr": 17311,
+  "reason": "pinged 2026-12-15, still conflicting >14d -> escalate to human",
+  "title": "Introducing changes for minigraph generation and add topo to work for single node T2"
+ },
+ "17513": {
+  "author": "kperumalbfn",
+  "pr": 17513,
+  "reason": "pinged 2026-12-15, still conflicting >14d -> escalate to human",
+  "title": "Revert \"Skip vxlan bfd tsa testcase4/5/6 due to issue#15728\""
+ },
+ "17719": {
+  "author": "FengPan-Frank",
+  "pr": 17719,
+  "reason": "pinged 2026-12-15, still conflicting >14d -> escalate to human",
+  "title": "Add support for frr_bmp separate feature switch overwrite"
+ },
+ "17727": {
+  "author": "mdasari-brcm",
+  "pr": 17727,
+  "reason": "pinged 2026-12-15, still conflicting >14d -> escalate to human",
+  "title": "changing details captured during the internal scan"
+ },
+ "17832": {
+  "author": "FengPan-Frank",
+  "pr": 17832,
+  "reason": "pinged 2026-12-15, still conflicting >14d -> escalate to human",
+  "title": "not4review"
+ },
+ "17835": {
+  "author": "pmuthu-hcl",
+  "pr": 17835,
+  "reason": "pinged 2026-12-15, still conflicting >14d -> escalate to human",
+  "title": "[sdn_tests] pins_ondatra script execution changes"
+ },
+ "17865": {
+  "author": "Xichen96",
+  "pr": 17865,
+  "reason": "pinged 2026-12-15, still conflicting >14d -> escalate to human",
+  "title": "[mvrf] fix mvrf tests"
+ },
  "18108": {
   "author": "ansrajpu-git",
   "pr": 18108,
@@ -6,6 +234,30 @@
   "recommendation": "Close",
   "state": "Merge conflicts unresolved for over 14 days after our ping. Last author activity 2025-04-25",
   "title": "Minor correction in tsa/tsb command output verification in test_ro_disk.py"
+ },
+ "18110": {
+  "author": "Xichen96",
+  "pr": 18110,
+  "reason": "pinged 2026-12-15, still conflicting >14d -> escalate to human",
+  "title": "[fanout] add fanout deployment for cisco 8101 2024"
+ },
+ "18378": {
+  "author": "v-jessgeorge",
+  "pr": 18378,
+  "reason": "pinged 2026-12-10, still conflicting >14d -> escalate to human",
+  "title": "Pre-commit changes in tests/common file"
+ },
+ "18384": {
+  "author": "tjchadaga",
+  "pr": 18384,
+  "reason": "pinged 2026-12-10, still conflicting >14d -> escalate to human",
+  "title": "Skip modular chassis specific tests on disaggregated chassis"
+ },
+ "18482": {
+  "author": "zbud-msft",
+  "pr": 18482,
+  "reason": "pinged 2026-12-10, still conflicting >14d -> escalate to human",
+  "title": "Add eventd memory fragmentation stress test"
  },
  "18620": {
   "author": "v-jessgeorge",
@@ -15,6 +267,24 @@
   "state": "Merge conflicts unresolved for over 14 days after our ping. Last author activity 2025-06-27",
   "title": "Changes related noqa and pre-commit in tests/dhcp_relay"
  },
+ "18726": {
+  "author": "lizhijianrd",
+  "pr": 18726,
+  "reason": "pinged 2026-12-10, still conflicting >14d -> escalate to human",
+  "title": "[LLDP] Add critical process check after restart orchagent"
+ },
+ "18767": {
+  "author": "v-jessgeorge",
+  "pr": 18767,
+  "reason": "pinged 2026-12-10, still conflicting >14d -> escalate to human",
+  "title": "Pre-commit errors fixed and Replaced noqa with noqa: in tests/ecmp and tests/everflow"
+ },
+ "18820": {
+  "author": "tjchadaga",
+  "pr": 18820,
+  "reason": "pinged 2026-12-10, still conflicting >14d -> escalate to human",
+  "title": "Enable macsec only on ports connected to T3"
+ },
  "19067": {
   "author": "v-jessgeorge",
   "pr": 19067,
@@ -23,11 +293,53 @@
   "state": "Merge conflicts unresolved for over 14 days after our ping. Last author activity 2025-06-23",
   "title": "Pre-commit errors fixed and Replaced noqa with noqa: in tests/s* except tests/snappi_tests with 20 files"
  },
- "19374": {
-  "author": "vrajeshe",
-  "pr": 19374,
-  "reason": "pinged 2026-06-10, still conflicting >14d -> escalate to human",
-  "title": "Sonic-Mgmt cases for Unified TeamD"
+ "19073": {
+  "author": "yejianquan",
+  "pr": 19073,
+  "reason": "pinged 2026-12-10, still conflicting >14d -> escalate to human",
+  "title": "update chassis log storage"
+ },
+ "19303": {
+  "author": "BenTsayeg211",
+  "pr": 19303,
+  "reason": "pinged 2026-12-10, still conflicting >14d -> escalate to human",
+  "title": "Remove unsupported systems - changes under tests/ansible directories "
+ },
+ "19397": {
+  "author": "BenTsayeg211",
+  "pr": 19397,
+  "reason": "pinged 2026-12-10, still conflicting >14d -> escalate to human",
+  "title": "Update test verify fec counter"
+ },
+ "19493": {
+  "author": "eyakubch",
+  "pr": 19493,
+  "reason": "pinged 2026-12-10, still conflicting >14d -> escalate to human",
+  "title": "Fixed population of selected ports for test_all_port_storm_restore in test_pfcwd_all_port_storm.py"
+ },
+ "19656": {
+  "author": "vimal-nokia",
+  "pr": 19656,
+  "reason": "pinged 2026-12-10, still conflicting >14d -> escalate to human",
+  "title": "Fixing key error in test_bgp_with_loopback"
+ },
+ "19749": {
+  "author": "liuh-80",
+  "pr": 19749,
+  "reason": "pinged 2026-12-10, still conflicting >14d -> escalate to human",
+  "title": "Add test case for syslog counter feature"
+ },
+ "20076": {
+  "author": "baorliu",
+  "pr": 20076,
+  "reason": "pinged 2026-12-10, still conflicting >14d -> escalate to human",
+  "title": "test_bfd.py, check length before accessing the list"
+ },
+ "20251": {
+  "author": "vigneshd-ping",
+  "pr": 20251,
+  "reason": "pinged 2026-12-10, still conflicting >14d -> escalate to human",
+  "title": "Adding QOS test parameter autogeneration script for Marvell"
  },
  "20331": {
   "author": "mramezani95",
@@ -37,11 +349,71 @@
   "state": "Merge conflicts unresolved for over 14 days after our ping. Last author activity 2025-08-19",
   "title": "Fixing an issue in outer IPv6 VxLAN hash tests"
  },
+ "20356": {
+  "author": "prathyushabathula",
+  "pr": 20356,
+  "reason": "pinged 2026-12-10, still conflicting >14d -> escalate to human",
+  "title": "Initial documentation for adding csonic neighbors"
+ },
+ "20394": {
+  "author": "dcaugher",
+  "pr": 20394,
+  "reason": "pinged 2026-12-10, still conflicting >14d -> escalate to human",
+  "title": "    tests/snappi_tests: verify pfcwd not triggered on Cisco platform in absence of traffic"
+ },
+ "20430": {
+  "author": "Akshath-17",
+  "pr": 20430,
+  "reason": "pinged 2026-12-10, still conflicting >14d -> escalate to human",
+  "title": "Changes added not to overlap static MAC with dynamic MAC address"
+ },
  "20841": {
   "author": "rbpittman",
   "pr": 20841,
   "reason": "pinged 2026-06-10, still conflicting >14d -> escalate to human",
   "title": "PCBB Deadlock Snappi Test"
+ },
+ "20879": {
+  "author": "napaliwa",
+  "pr": 20879,
+  "reason": "pinged 2026-12-10, still conflicting >14d -> escalate to human",
+  "title": "Avoiding fetching fib-info for DPU ports on SmartSwitch"
+ },
+ "20944": {
+  "author": "kanchanavelusamy",
+  "pr": 20944,
+  "reason": "pinged 2026-12-10, still conflicting >14d -> escalate to human",
+  "title": "Added Testcases for gNOI OS Service"
+ },
+ "21023": {
+  "author": "kanchanavelusamy",
+  "pr": 21023,
+  "reason": "pinged 2026-12-10, still conflicting >14d -> escalate to human",
+  "title": "Added testcases for Healthz Feature"
+ },
+ "21096": {
+  "author": "baorliu",
+  "pr": 21096,
+  "reason": "pinged 2026-12-10, still conflicting >14d -> escalate to human",
+  "title": "srv6 uN tests for cisco 8122 device"
+ },
+ "21116": {
+  "author": "dcaugher",
+  "pr": 21116,
+  "reason": "pinged 2026-12-10, still conflicting >14d -> escalate to human",
+  "title": "[cisco] tweak lossless drop tuning pkts value"
+ },
+ "21486": {
+  "author": "okaravasi",
+  "pr": 21486,
+  "reason": "pinged 2026-12-10, still conflicting >14d -> escalate to human",
+  "title": "GCU Refactor get_ethernet_port_not_in_portchannel to always enforce front-panel check"
+ },
+ "21677": {
+  "author": "vasanth2-cisco",
+  "pr": 21677,
+  "reason": "pinged 2026-12-10, still conflicting >14d -> escalate to human",
+  "title": "Fix: KeyError in test_arp_garp_enabled"
  },
  "21925": {
   "author": "aronovic",
@@ -51,10 +423,586 @@
   "state": "Merge conflicts unresolved for over 14 days after our ping. Last author activity 2026-01-15",
   "title": "fix the issue with skip_yang usage Issue 21923"
  },
+ "22263": {
+  "author": "Stas0k",
+  "pr": 22263,
+  "reason": "pinged 2026-12-10, still conflicting >14d -> escalate to human",
+  "title": "Fix match packet payload method for Marvell platforms in everflow_policer_test.py"
+ },
+ "22312": {
+  "author": "lolyu",
+  "pr": 22312,
+  "reason": "pinged 2026-12-10, still conflicting >14d -> escalate to human",
+  "title": "[infra] Run duthosts in parallel fixture manager"
+ },
+ "22651": {
+  "author": "yanmo96",
+  "pr": 22651,
+  "reason": "pinged 2026-12-10, still conflicting >14d -> escalate to human",
+  "title": "test_route_flow_counter xfail ipv6 skip arista"
+ },
+ "22711": {
+  "author": "rraghav-cisco",
+  "pr": 22711,
+  "reason": "pinged 2026-12-15, still conflicting >14d -> escalate to human",
+  "title": "Link Flap: Adding interface and drop counter checks for continuous link flap test."
+ },
+ "22858": {
+  "author": "fkong-cisco",
+  "pr": 22858,
+  "reason": "pinged 2026-12-10, still conflicting >14d -> escalate to human",
+  "title": "bgp: reset failed state before restart in bgp session test"
+ },
+ "22999": {
+  "author": "vrajeshe",
+  "pr": 22999,
+  "reason": "pinged 2026-12-10, still conflicting >14d -> escalate to human",
+  "title": "Secondary ip support for test_arp_update"
+ },
+ "23137": {
+  "author": "kmalarcz",
+  "pr": 23137,
+  "reason": "pinged 2026-12-10, still conflicting >14d -> escalate to human",
+  "title": "Added Cisco-8101-32FH-O-C01 to ansible variable cisco-8000_hwskus"
+ },
+ "23490": {
+  "author": "fkong-cisco",
+  "pr": 23490,
+  "reason": "pinged 2026-12-10, still conflicting >14d -> escalate to human",
+  "title": "bgp_update_timer_single_route: replace sleep with wait_until for newly advertised routes"
+ },
+ "23493": {
+  "author": "fkong-cisco",
+  "pr": 23493,
+  "reason": "pinged 2026-12-10, still conflicting >14d -> escalate to human",
+  "title": "Ospf conftest to specify sonic peer and to add queue4_group1 required in the script"
+ },
+ "23676": {
+  "author": "manojkumarmaity",
+  "pr": 23676,
+  "reason": "pinged 2026-12-10, still conflicting >14d -> escalate to human",
+  "title": "QOS ASIC name change for marvell teralynx"
+ },
+ "23743": {
+  "author": "sanjair-git",
+  "pr": 23743,
+  "reason": "pinged 2026-12-10, still conflicting >14d -> escalate to human",
+  "title": "[TH6-128] test_bgpmon_v6: Add support for lt2 dut"
+ },
+ "23991": {
+  "author": "v-cshekar",
+  "pr": 23991,
+  "reason": "pinged 2026-12-10, still conflicting >14d -> escalate to human",
+  "title": "Reapply TLS cert config after preboot reboot in NPU upgrade test"
+ },
+ "24132": {
+  "author": "kunaldevsahu",
+  "pr": 24132,
+  "reason": "pinged 2026-12-10, still conflicting >14d -> escalate to human",
+  "title": "Fix intermittent LogAnalyzer failure in testFdbMacLearning by ignorin\u2026"
+ },
+ "24246": {
+  "author": "rookie-who",
+  "pr": 24246,
+  "reason": "pinged 2026-12-10, still conflicting >14d -> escalate to human",
+  "title": "SmartSwitch upgrade test: follow-up fixes from PR #24005 review"
+ },
+ "24350": {
+  "author": "bingwang-ms",
+  "pr": 24350,
+  "reason": "pinged 2026-12-10, still conflicting >14d -> escalate to human",
+  "title": "Fix pfcwd all-port-storm test on TH5/TH4 fanout (ft2/lt2 topology)"
+ },
+ "24458": {
+  "author": "bingwang-ms",
+  "pr": 24458,
+  "reason": "pinged 2026-12-10, still conflicting >14d -> escalate to human",
+  "title": "pc: replace syslog-based cleanup check with direct process/kernel verification"
+ },
+ "24510": {
+  "author": "yutongzhang-microsoft",
+  "pr": 24510,
+  "reason": "pinged 2026-12-10, still conflicting >14d -> escalate to human",
+  "title": "[topo] Add 'pt' swrole to t1-isolated template to fix KeyError on PT peers."
+ },
+ "24526": {
+  "author": "SaiYasaswiniP",
+  "pr": 24526,
+  "reason": "pinged 2026-12-10, still conflicting >14d -> escalate to human",
+  "title": "Update port_utils.py"
+ },
+ "24539": {
+  "author": "ediwibowo-msft",
+  "pr": 24539,
+  "reason": "pinged 2026-12-10, still conflicting >14d -> escalate to human",
+  "title": "[snappi/tests]: Update tgen_port_info to use conn_graph_facts and fanout_graph_facts when calculating connected DUT ports"
+ },
+ "24630": {
+  "author": "sanjair-git",
+  "pr": 24630,
+  "reason": "pinged 2026-12-10, still conflicting >14d -> escalate to human",
+  "title": "[T2-Chassis] sonic-mgmt changes for new feature-flag w.r.t reliable-tsa PR#27145"
+ },
+ "24658": {
+  "author": "rookie-who",
+  "pr": 24658,
+  "reason": "pinged 2026-12-10, still conflicting >14d -> escalate to human",
+  "title": "fix(configlet): include admin_status=down in removal patch for decommissioned ports"
+ },
+ "24660": {
+  "author": "rookie-who",
+  "pr": 24660,
+  "reason": "pinged 2026-12-10, still conflicting >14d -> escalate to human",
+  "title": "fix(conftest): always regenerate pre-test config snapshot from live CONFIG_DB"
+ },
+ "24664": {
+  "author": "sanjair-git",
+  "pr": 24664,
+  "reason": "pinged 2026-12-10, still conflicting >14d -> escalate to human",
+  "title": "[TH6-128] Console test support: BMC->CPU switch"
+ },
  "24685": {
   "author": "IdanharelNV",
   "pr": 24685,
   "reason": "pinged 2026-06-10, still conflicting >14d -> escalate to human",
   "title": "Modify test_sfp_util.py to run interfaces data commands in bulk"
+ },
+ "24695": {
+  "author": "ediwibowo-msft",
+  "pr": 24695,
+  "reason": "pinged 2026-12-10, still conflicting >14d -> escalate to human",
+  "title": "feat: Improve BGP topology setup in Snappi/Ixia"
+ },
+ "24798": {
+  "author": "ediwibowo-msft",
+  "pr": 24798,
+  "reason": "pinged 2026-12-10, still conflicting >14d -> escalate to human",
+  "title": " [test/pretest]: Add test_reset_ixia_port to reset Ixia ports before testing"
+ },
+ "24834": {
+  "author": "ediwibowo-msft",
+  "pr": 24834,
+  "reason": "pinged 2026-12-10, still conflicting >14d -> escalate to human",
+  "title": "connections: add opt-in legacy KEX override for console SSH sessions"
+ },
+ "24896": {
+  "author": "KarthikH1993",
+  "pr": 24896,
+  "reason": "pinged 2026-12-10, still conflicting >14d -> escalate to human",
+  "title": "Increase TSA/TSB BGP route verification timeouts for chassis convergence"
+ },
+ "24905": {
+  "author": "vikumarks",
+  "pr": 24905,
+  "reason": "pinged 2026-12-10, still conflicting >14d -> escalate to human",
+  "title": "[SNAPPI] Unifying code inside snappi_fixtuer.py"
+ },
+ "24931": {
+  "author": "XuChen-MSFT",
+  "pr": 24931,
+  "reason": "pinged 2026-12-10, still conflicting >14d -> escalate to human",
+  "title": "Fix docker login timeout by ensuring proxy config before login"
+ },
+ "24938": {
+  "author": "eyakubch",
+  "pr": 24938,
+  "reason": "pinged 2026-12-10, still conflicting >14d -> escalate to human",
+  "title": "Updated hwsku definitions in the port_utils.py file , added  Cisco-8101-32FH-O"
+ },
+ "25102": {
+  "author": "hdwhdw",
+  "pr": 25102,
+  "reason": "pinged 2026-12-10, still conflicting >14d -> escalate to human",
+  "title": "gnmi: detect TLS / connection failures in gnmi_set and gnmi_get helpers"
+ },
+ "25132": {
+  "author": "abhra1996",
+  "pr": 25132,
+  "reason": "pinged 2026-12-10, still conflicting >14d -> escalate to human",
+  "title": "Vlan v6"
+ },
+ "25165": {
+  "author": "rustiqly",
+  "pr": 25165,
+  "reason": "pinged 2026-12-10, still conflicting >14d -> escalate to human",
+  "title": "[vxlan] Relax VPP ECMP entropy tolerance"
+ },
+ "25281": {
+  "author": "sanjair-git",
+  "pr": 25281,
+  "reason": "pinged 2026-12-10, still conflicting >14d -> escalate to human",
+  "title": "[TH6] Fix/Stabilize crm_counts baseline for announce/withdraw (lt2 / large scale)"
+ },
+ "25339": {
+  "author": "subharam-cisco",
+  "pr": 25339,
+  "reason": "pinged 2026-12-10, still conflicting >14d -> escalate to human",
+  "title": "Fix for Failure on testcase process_monitoring/test_critical_process_monitoring.py"
+ },
+ "25558": {
+  "author": "hdwhdw",
+  "pr": 25558,
+  "reason": "pinged 2026-12-10, still conflicting >14d -> escalate to human",
+  "title": "[gnmi/test_gnoi_smartswitch]: route DPU gNOI via PtfGnoi headers; drop direct-to-DPU path"
+ },
+ "25591": {
+  "author": "AntonHryshchuk",
+  "pr": 25591,
+  "reason": "pinged 2026-12-15, still conflicting >14d -> escalate to human",
+  "title": "[memory utilization] Add SN6600 t0 and t1 HWSKUs to memory utilization dependence"
+ },
+ "25637": {
+  "author": "mannytaheri",
+  "pr": 25637,
+  "reason": "pinged 2026-12-10, still conflicting >14d -> escalate to human",
+  "title": "[Chassis] Extend fabric capacity test for isolated links and isolate \u2026"
+ },
+ "25793": {
+  "author": "yishuzh",
+  "pr": 25793,
+  "reason": "pinged 2026-12-10, still conflicting >14d -> escalate to human",
+  "title": "[Transceiver][HLD] Add performance monitoring test plan"
+ },
+ "25836": {
+  "author": "ediwibowo-msft",
+  "pr": 25836,
+  "reason": "pinged 2026-12-10, still conflicting >14d -> escalate to human",
+  "title": "snappi: reduce pfcwd basic test flake after swss restart"
+ },
+ "26212": {
+  "author": "lizhijianrd",
+  "pr": 26212,
+  "reason": "pinged 2026-12-10, still conflicting >14d -> escalate to human",
+  "title": "Fix NHOP group resource assertion when capacity is saturated"
+ },
+ "26506": {
+  "author": "StormLiangMS",
+  "pr": 26506,
+  "reason": "pinged 2026-12-10, still conflicting >14d -> escalate to human",
+  "title": "Revert \"[SmartSwitch] Skip internal backplane ports in iface_namingmode tests\""
+ },
+ "26705": {
+  "author": "YatishSVC",
+  "pr": 26705,
+  "reason": "pinged 2026-12-10, still conflicting >14d -> escalate to human",
+  "title": "[pfcwd] Fix PFC storm tests on T2 with chip-capable SONiC fanouts"
+ },
+ "26716": {
+  "author": "Leyza",
+  "pr": 26716,
+  "reason": "pinged 2026-12-10, still conflicting >14d -> escalate to human",
+  "title": "Test improvements for ecmp, vxlan routes, and vnet subintf"
+ },
+ "26721": {
+  "author": "sresri2",
+  "pr": 26721,
+  "reason": "pinged 2026-12-10, still conflicting >14d -> escalate to human",
+  "title": "Test_BGP_Update_Timer - T2 Update"
+ },
+ "26755": {
+  "author": "Ryangwaite",
+  "pr": 26755,
+  "reason": "pinged 2026-12-10, still conflicting >14d -> escalate to human",
+  "title": "Capture console output during reboot"
+ },
+ "26958": {
+  "author": "preethi-rangian",
+  "pr": 26958,
+  "reason": "pinged 2026-12-10, still conflicting >14d -> escalate to human",
+  "title": "Generic config updater"
+ },
+ "27038": {
+  "author": "wenyiz2021",
+  "pr": 27038,
+  "reason": "pinged 2026-12-10, still conflicting >14d -> escalate to human",
+  "title": "[pfcwd] Fix test_pfcwd_all_port_storm on broadcom ut2 DUTs"
+ },
+ "27159": {
+  "author": "OriTrabelsi",
+  "pr": 27159,
+  "reason": "pinged 2026-12-10, still conflicting >14d -> escalate to human",
+  "title": "Xfail test_ntp due to issue https://github.com/sonic-net/sonic-buildimage/issues/23904"
+ },
+ "27198": {
+  "author": "ritvikiscool9",
+  "pr": 27198,
+  "reason": "pinged 2026-12-10, still conflicting >14d -> escalate to human",
+  "title": "Modifying the sonic-mgmt test suite to ignore failing tests"
+ },
+ "27248": {
+  "author": "NAVINAAAA",
+  "pr": 27248,
+  "reason": "pinged 2026-12-10, still conflicting >14d -> escalate to human",
+  "title": "Add tl7_asic_flow_map for marvell-teralynx in test_nhop_group_member_order_capability"
+ },
+ "27295": {
+  "author": "deerao02",
+  "pr": 27295,
+  "reason": "pinged 2026-12-10, still conflicting >14d -> escalate to human",
+  "title": "[drop_packets] Improve drop counter failure diagnostics"
+ },
+ "27301": {
+  "author": "elybarneams",
+  "pr": 27301,
+  "reason": "pinged 2026-12-10, still conflicting >14d -> escalate to human",
+  "title": "[secure boot]: Add Secure Boot PR test lane and unsigned kernel module test"
+ },
+ "27374": {
+  "author": "elybarneams",
+  "pr": 27374,
+  "reason": "pinged 2026-12-10, still conflicting >14d -> escalate to human",
+  "title": "[secure_boot]: Test tampered kernel rejection"
+ },
+ "27500": {
+  "author": "elybarneams",
+  "pr": 27500,
+  "reason": "pinged 2026-12-10, still conflicting >14d -> escalate to human",
+  "title": "Secure boot untrusted kernel test"
+ },
+ "27545": {
+  "author": "elybarneams",
+  "pr": 27545,
+  "reason": "pinged 2026-12-10, still conflicting >14d -> escalate to human",
+  "title": "Secure boot missing remove all db test"
+ },
+ "27549": {
+  "author": "LinJin23",
+  "pr": 27549,
+  "reason": "pinged 2026-12-10, still conflicting >14d -> escalate to human",
+  "title": "[bgp] Support port access tests on multi-ASIC DUTs"
+ },
+ "27562": {
+  "author": "Sourabh-Kumar7",
+  "pr": 27562,
+  "reason": "pinged 2026-12-10, still conflicting >14d -> escalate to human",
+  "title": "[qos][mellanox] Relax SN4700 lossy watermark tolerances"
+ },
+ "27809": {
+  "author": "LinJin23",
+  "pr": 27809,
+  "reason": "pinged 2026-12-10, still conflicting >14d -> escalate to human",
+  "title": "[platform_tests] Flap LPMODE-skipped transceivers after SFP reset"
+ },
+ "27850": {
+  "author": "NAVINAAAA",
+  "pr": 27850,
+  "reason": "pinged 2026-12-10, still conflicting >14d -> escalate to human",
+  "title": "[clock] Fix test_config_clock_date skip on ntpsec/chrony images and stale Click error strings"
+ },
+ "27887": {
+  "author": "saiarcot895",
+  "pr": 27887,
+  "reason": "pinged 2026-12-10, still conflicting >14d -> escalate to human",
+  "title": "Test LAG fallback (both single and static)"
+ },
+ "27941": {
+  "author": "dlanov",
+  "pr": 27941,
+  "reason": "pinged 2026-12-10, still conflicting >14d -> escalate to human",
+  "title": "Handle residual MACsec traffic rate when checking flow stop"
+ },
+ "27945": {
+  "author": "elybarneams",
+  "pr": 27945,
+  "reason": "pinged 2026-12-10, still conflicting >14d -> escalate to human",
+  "title": "[secure_boot]: Test unauthorized DB authentication"
+ },
+ "27978": {
+  "author": "wenyiz2021",
+  "pr": 27978,
+  "reason": "pinged 2026-12-10, still conflicting >14d -> escalate to human",
+  "title": "macsec: [stableness] MACsec Reliability Improvements "
+ },
+ "28008": {
+  "author": "LinJin23",
+  "pr": 28008,
+  "reason": "pinged 2026-12-10, still conflicting >14d -> escalate to human",
+  "title": "[everflow] Fix multi-ASIC helper namespace handling"
+ },
+ "28089": {
+  "author": "elybarneams",
+  "pr": 28089,
+  "reason": "pinged 2026-12-10, still conflicting >14d -> escalate to human",
+  "title": "[secure_boot]: Test second DB certificate enrollment"
+ },
+ "28218": {
+  "author": "bdfriedman",
+  "pr": 28218,
+  "reason": "pinged 2026-12-10, still conflicting >14d -> escalate to human",
+  "title": "[bgp] Scope test_bgp_peer_shutdown notification validation to the teardown"
+ },
+ "28231": {
+  "author": "NAVINAAAA",
+  "pr": 28231,
+  "reason": "pinged 2026-12-10, still conflicting >14d -> escalate to human",
+  "title": "[dhcp_relay]: Re-enable test_dhcp_relay_option82_suboptions[server_id_override-sonic-relay-agent]"
+ },
+ "28267": {
+  "author": "donghaolicd",
+  "pr": 28267,
+  "reason": "pinged 2026-12-10, still conflicting >14d -> escalate to human",
+  "title": "[gnmi]: Add AAA coverage for gNOI and native Set write authorization"
+ },
+ "28368": {
+  "author": "mssonicbld",
+  "pr": 28368,
+  "reason": "pinged 2026-12-10, still conflicting >14d -> escalate to human",
+  "title": "[process_monitoring] Preflight PDU recovery before database kill"
+ },
+ "28434": {
+  "author": "donghaolicd",
+  "pr": 28434,
+  "reason": "pinged 2026-12-10, still conflicting >14d -> escalate to human",
+  "title": "[gnmi] Simplify benchmark report schema and require explicit selection"
+ },
+ "28466": {
+  "author": "mssonicbld",
+  "pr": 28466,
+  "reason": "pinged 2026-12-10, still conflicting >14d -> escalate to human",
+  "title": "[gnmi] Fix oversized benchmark VNET names"
+ },
+ "28500": {
+  "author": "nhegde-microsoft",
+  "pr": 28500,
+  "reason": "pinged 2026-12-10, still conflicting >14d -> escalate to human",
+  "title": "[cSONiC] Add converged T0 topology support"
+ },
+ "28508": {
+  "author": "mssonicbld",
+  "pr": 28508,
+  "reason": "pinged 2026-12-10, still conflicting >14d -> escalate to human",
+  "title": "[gnmi] Fix benchmark VNET setup and asynchronous cleanup"
+ },
+ "28604": {
+  "author": "donghaolicd",
+  "pr": 28604,
+  "reason": "pinged 2026-12-10, still conflicting >14d -> escalate to human",
+  "title": "[gnmi] Migrate osbuild Get to native client"
+ },
+ "28644": {
+  "author": "ediwibowo-msft",
+  "pr": 28644,
+  "reason": "pinged 2026-12-10, still conflicting >14d -> escalate to human",
+  "title": "[platform_tests]: Harden bmcctld power-loss reboot verification"
+ },
+ "28646": {
+  "author": "LinJin23",
+  "pr": 28646,
+  "reason": "pinged 2026-12-10, still conflicting >14d -> escalate to human",
+  "title": "[pfcwd] Add Tomahawk3 hardware PFC storm support for Z9332f"
+ },
+ "28888": {
+  "author": "YatishSVC",
+  "pr": 28888,
+  "reason": "pinged 2026-12-15, still conflicting >14d -> escalate to human",
+  "title": "[conditional_mark] Remove vs t2 skip for gnmi/test_gnoi_system.py"
+ },
+ "29001": {
+  "author": "mssonicbld",
+  "pr": 29001,
+  "reason": "pinged 2026-12-10, still conflicting >14d -> escalate to human",
+  "title": "[GCU] Wait for VPP route-check recovery after loopback changes"
+ },
+ "29069": {
+  "author": "ediwibowo-msft",
+  "pr": 29069,
+  "reason": "pinged 2026-12-10, still conflicting >14d -> escalate to human",
+  "title": "[bmc]: Fix chassis power-loss reachability and recovery"
+ },
+ "29261": {
+  "author": "ediwibowo-msft",
+  "pr": 29261,
+  "reason": "pinged 2026-12-10, still conflicting >14d -> escalate to human",
+  "title": "[BMC]: Use allowlisted PSU power cycle for recovery and startup tests"
+ },
+ "29288": {
+  "author": "bingwang-ms",
+  "pr": 29288,
+  "reason": "pinged 2026-12-10, still conflicting >14d -> escalate to human",
+  "title": "generic_config_updater: enable BGP listener tests on LT2"
+ },
+ "29338": {
+  "author": "mssonicbld",
+  "pr": 29338,
+  "reason": "pinged 2026-12-10, still conflicting >14d -> escalate to human",
+  "title": "[fdb] Pace MAC move storm for VPP"
+ },
+ "29372": {
+  "author": "mssonicbld",
+  "pr": 29372,
+  "reason": "pinged 2026-12-10, still conflicting >14d -> escalate to human",
+  "title": "[fdb] Remove non-portable ping-pong envelope floor"
+ },
+ "29423": {
+  "author": "r12f",
+  "pr": 29423,
+  "reason": "pinged 2026-12-10, still conflicting >14d -> escalate to human",
+  "title": "[topo] Add t1-d22u8s2 topology"
+ },
+ "29490": {
+  "author": "mssonicbld",
+  "pr": 29490,
+  "reason": "pinged 2026-12-15, still conflicting >14d -> escalate to human",
+  "title": "[route] Guard static-route churn recording against log rotation"
+ },
+ "29551": {
+  "author": "tahmed-dev",
+  "pr": 29551,
+  "reason": "pinged 2026-12-10, still conflicting >14d -> escalate to human",
+  "title": "[testbed]: Add a two-DUT EVPN L3 multihoming topology"
+ },
+ "29590": {
+  "author": "shiviprakash",
+  "pr": 29590,
+  "reason": "pinged 2026-12-15, still conflicting >14d -> escalate to human",
+  "title": "Add bgp-evpn-mh-lacp-dtor topology for L3 EVPN multihoming (L3EvpnMH)"
+ },
+ "29817": {
+  "author": "Pterosaur",
+  "pr": 29817,
+  "reason": "pinged 2026-12-10, still conflicting >14d -> escalate to human",
+  "title": "[acl] Fix test_stress_acl.py for t1-isolated-d28u4 topo"
+ },
+ "29832": {
+  "author": "YatishSVC",
+  "pr": 29832,
+  "reason": "pinged 2026-12-15, still conflicting >14d -> escalate to human",
+  "title": "[bgp][route] Fix bgpmon and route_flap on isolated multi-ASIC topologies"
+ },
+ "8310": {
+  "author": "hantienEdgecore",
+  "pr": 8310,
+  "reason": "pinged 2026-12-15, still conflicting >14d -> escalate to human",
+  "title": "Add new test item to test mtu change and boundary."
+ },
+ "8703": {
+  "author": "isabelmsft",
+  "pr": 8703,
+  "reason": "pinged 2026-12-15, still conflicting >14d -> escalate to human",
+  "title": " [GCU E2E Testing] Update RDMA GCU E2E Tests- MMU Config "
+ },
+ "9597": {
+  "author": "maunnikr-cisco",
+  "pr": 9597,
+  "reason": "pinged 2026-12-15, still conflicting >14d -> escalate to human",
+  "title": "[mac_move] [mock dualtor] add wait time after swss restart"
+ },
+ "9629": {
+  "author": "tigrmeli",
+  "pr": 9629,
+  "reason": "pinged 2026-12-15, still conflicting >14d -> escalate to human",
+  "title": "New function/fixtures added to ixia_helpers.py and conftest.py. The 3 tests was added in tests/ixia/ipv4_ipv6/ which using this function/fixtures"
+ },
+ "9631": {
+  "author": "tigrmeli",
+  "pr": 9631,
+  "reason": "pinged 2026-12-15, still conflicting >14d -> escalate to human",
+  "title": "3 tests ipv4_ipv6"
+ },
+ "9636": {
+  "author": "tigrmeli",
+  "pr": 9636,
+  "reason": "pinged 2026-12-15, still conflicting >14d -> escalate to human",
+  "title": "6 smoking test"
  }
 }
