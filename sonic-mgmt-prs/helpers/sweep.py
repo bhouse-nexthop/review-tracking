@@ -400,9 +400,15 @@ INFRA_SIGNATURES = re.compile(
     r"lost communication with the server|agent .* did not respond|could not be assigned to an agent|"
     r"The operation was canceled|exceeded the maximum execution time|No space left on device|"
     r"Could not resolve host|TLS handshake timeout|Service Unavailable|HTTP 50[234]|"
-    r"Elastictest.*(lock|allocat|testbed).*(fail|timeout|unavailable)", re.I)
+    r"Elastictest.*(lock|allocat|testbed).*(fail|timeout|unavailable)|"
+    r"Identity not found|Please run 'az login'|Failed to az login|403 Client Error: Site Disabled|"
+    r"CELERY_TASK_TIMEOUT|ADD_TOPOLOGY_FAILED|failed in (PREPARE|LOCK)_TESTBED step", re.I)
+# What a real failure leaves in a task log: an Elastictest test-case failure, a
+# pre-commit hook failure, or a pytest summary line.
+TEST_SIGNATURES = re.compile(r"RUN_TEST_CASE_FAILED|\.{3,}Failed\b|=+ .*\b\d+ failed\b")
 INFRA_RECOVERY_BUILDS = 3      # this many consecutive healthy completed builds = recovered
-_tl_cache, _recovery_cache = {}, {}
+LOG_TAIL_LINES = 400           # Elastictest and pre-commit print the cause at the end of the log
+_tl_cache, _recovery_cache, _loglines_cache = {}, {}, {}
 
 
 def _az_json(path):
@@ -414,30 +420,84 @@ def _az_json(path):
         return None
 
 
+def _az_text(path):
+    import urllib.request
+    try:
+        with urllib.request.urlopen(f"{AZ_ORG}/_apis/{path}", timeout=30) as r:
+            return r.read().decode("utf-8", "replace")
+    except Exception:
+        return None
+
+
+def _log_tail(bid, log_id):
+    """The last LOG_TAIL_LINES lines of one task log of a build, or None."""
+    if bid not in _loglines_cache:
+        lst = (_az_json(f"build/builds/{bid}/logs?api-version=7.0") or {}).get("value", [])
+        _loglines_cache[bid] = {x.get("id"): x.get("lineCount") or 0 for x in lst}
+    start = max(1, _loglines_cache[bid].get(log_id, 0) - LOG_TAIL_LINES + 1)
+    return _az_text(f"build/builds/{bid}/logs/{log_id}?startLine={start}&api-version=7.0")
+
+
+def _classify_record(bid, rec):
+    """('INFRA'|'TEST'|'UNKNOWN', signature) for one failed timeline record. Elastictest
+    issues only say "Bash exited with code ...", so the cause comes from the task log."""
+    text = "\n".join(i.get("message", "") for i in rec.get("issues") or [])
+    if not INFRA_SIGNATURES.search(text) and (rec.get("log") or {}).get("id") is not None:
+        text += "\n" + (_log_tail(bid, rec["log"]["id"]) or "")
+    for kind, sig in (("INFRA", INFRA_SIGNATURES), ("TEST", TEST_SIGNATURES)):
+        m = sig.search(text)
+        if m:
+            line = text[text.rfind("\n", 0, m.start()) + 1:].split("\n", 1)[0]
+            return (kind, re.sub(r"^\S+Z ", "", line.strip())[:120])
+    return ("UNKNOWN", f"{rec.get('name', '')}: no known signature")
+
+
 def classify_build(bid):
-    """('INFRA'|'TEST'|'UNKNOWN', signature) for one Azure build, from its timeline."""
+    """('INFRA'|'TEST'|'UNKNOWN', signature) for one Azure build, from its timeline and the
+    failed tasks' logs. TEST needs a task with a real failure and no infra signature; INFRA
+    needs every failed task to match one."""
     if bid in _tl_cache:
         return _tl_cache[bid]
     d = _az_json(f"build/builds/{bid}/timeline?api-version=7.0")
     if not d:
         res = ("UNKNOWN", "timeline unavailable")
     else:
-        msgs = [i.get("message", "") for r in d.get("records", []) if r.get("result") == "failed"
-                for i in (r.get("issues") or [])]
-        infra = [m for m in msgs if INFRA_SIGNATURES.search(m)]
-        res = ("INFRA", infra[0][:120]) if msgs and len(infra) == len(msgs) else \
-              ("TEST", (msgs or [""])[0][:120])
+        # Failed Jobs, Phases and Stages roll up their tasks; they carry their own issues
+        # only when no task ran (e.g. no agent).
+        recs = [r for r in d.get("records", []) if r.get("result") == "failed"
+                and (r.get("type") == "Task" or r.get("issues"))]
+        res = ("UNKNOWN", "no failed task in timeline")
+        kinds = []
+        for r in recs:
+            k = _classify_record(bid, r)
+            if k[0] == "TEST":
+                res = k
+                break
+            kinds.append(k)
+        else:
+            if kinds and all(k[0] == "INFRA" for k in kinds):
+                res = kinds[0]
+            elif kinds:
+                res = next(k for k in kinds if k[0] == "UNKNOWN")
     _tl_cache[bid] = res
     return res
 
 
 def ci_failure_kind(checks):
     """(kind, build_id, signature) for the PR's failing Azure pipeline run. 'TEST' when the
-    failure is real (or not from the Azure pipeline at all, e.g. CodeQL)."""
-    bids = sorted({m.group(1) for c in checks or []
-                   if (c.get("conclusion") or c.get("state")) in ("FAILURE", "ERROR", "TIMED_OUT")
+    failure is real or comes from a non-Azure check such as CodeQL. 'DCO' when the DCO check
+    is the only failure: that goes to the commit-message notice (Rule 9), not a CI notice."""
+    # ACTION_REQUIRED counts only for DCO: on a fork PR's Actions run (Semgrep, CodeQL)
+    # it means the run waits for a maintainer's "Approve and run", not that CI failed.
+    failing = [c for c in checks or []
+               if (c.get("conclusion") or c.get("state")) in ("FAILURE", "ERROR", "TIMED_OUT", "STARTUP_FAILURE")
+               or ((c.get("conclusion") or c.get("state")) == "ACTION_REQUIRED"
+                   and (c.get("name") or c.get("context")) == "DCO")]
+    bids = sorted({m.group(1) for c in failing
                    for m in [re.search(r"buildId=(\d+)", c.get("detailsUrl") or c.get("targetUrl") or "")] if m})
     if not bids:
+        if failing and all((c.get("name") or c.get("context")) == "DCO" for c in failing):
+            return ("DCO", None, "only the DCO check fails")
         return ("TEST", None, "no failing Azure build")
     kinds = [(classify_build(b), b) for b in bids]
     if any(k[0] == "TEST" for k, _ in kinds):
@@ -793,6 +853,8 @@ def classify_and_plan(detail, ledger):
             if azp_ts and azp_ts > cmp_last:
                 # we re-ran after this failure; a newer run should be in flight -> wait
                 row["action"] = "none"; row["reason"] = "re-run triggered; awaiting new result"
+            elif kind == "DCO":
+                row["action"] = "none"; row["reason"] = "only DCO fails — commit-message notice (Rule 9), no CI notice"
             elif kind != "TEST":
                 # Infrastructure failure (or unclassifiable): never the author's problem.
                 tag = f"infra-rerun:{fbid}"

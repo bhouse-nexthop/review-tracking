@@ -89,10 +89,21 @@ taken from the failing check's `detailsUrl`):
   (the Dec 2026 outage), no agent found, agent lost communication, cancelled
   operation, out of disk, DNS/TLS/5xx errors, or Elastictest testbed lock or
   allocation failures. Add new signatures as they're seen.
-- **UNKNOWN:** the timeline can't be read (expired or inaccessible build).
-  Treated like INFRA: no author notice.
-- **TEST:** anything else, including any failure from a non-Azure check such as
-  CodeQL. Only this sends the CI-fail notice.
+- **UNKNOWN:** the timeline can't be read (expired or inaccessible build), or no
+  failed step shows a known infra or test signature. Treated like INFRA: no
+  author notice.
+- **TEST:** some failed step shows a real failure (`TEST_SIGNATURES`: an
+  Elastictest `RUN_TEST_CASE_FAILED`, a pre-commit hook failure, a pytest
+  "N failed" line) and no infra signature, or a non-Azure check such as CodeQL
+  fails. Only this sends the CI-fail notice.
+- **Read the task log, not just the timeline.** Elastictest steps report only
+  "Bash exited with code 1" in the timeline; the cause (az login "Identity not
+  found", "403 Site Disabled", `ADD_TOPOLOGY_FAILED`, `CELERY_TASK_TIMEOUT`) is
+  in the failed task's log, so the classifier reads its last lines (2026-12-30:
+  six wrong notices went out before this).
+- **DCO only:** when the only failing check is DCO, there is no CI notice; the
+  sign-off is the commit-message notice's job (Rule 9). A fork PR's Actions run
+  at `action_required` is waiting for a maintainer, not failing.
 
 For INFRA or UNKNOWN:
 1. **No comment to the author.** Record `ci_infra_hold` (detail = build id), once
