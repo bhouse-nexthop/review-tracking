@@ -29,7 +29,11 @@ Part of the review-tracking policy — see [POLICY.md](../POLICY.md) for scope, 
      on the new head, so the rebase ask is the only comment (Brad, 2026-12-22).
    - Semgrep or another required check missing: ask the author once per head to
      rebase onto master and push (`rebase_ask`), since no comment re-runs it.
-     Skips drafts and conflicting PRs (Brad, 2026-12-21).
+     Skips drafts and conflicting PRs (Brad, 2026-12-21). **Not when the run is
+     held:** a fork PR's Semgrep/CodeQL run at `action_required` waits for a
+     maintainer's "Approve and run", and a rebase only creates a new held run. Log
+     `workflow_held` (no comment) and list it for Brad; he approves the run
+     ([merge.md](merge.md)). 24 wrong asks were corrected on 2026-12-30.
    See "Merge queue: check, fix, merge" in [merge.md](merge.md).
 5. **Commit & push — always, every cycle.** Any change this repo makes to its own
    tracked files — `actions.jsonl` (the ledger), `review-findings.md`, the

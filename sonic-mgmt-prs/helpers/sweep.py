@@ -665,10 +665,27 @@ def required_check_gaps(checks):
     return {n: seen.get(n, "MISSING") for n in REQUIRED_CHECKS if seen.get(n) != "SUCCESS"}
 
 
-def needs_rebase(gaps):
-    """True when a required check other than EasyCLA never ran on the head. Only a
-    new head starts it, and that new head runs EasyCLA too (Brad, 2026-12-22)."""
-    return any(n != "EasyCLA" and st == "MISSING" for n, st in gaps.items())
+_held_cache = {}
+
+
+def held_runs(sha):
+    """Actions runs on this head held at action_required. A fork PR's Semgrep/CodeQL
+    runs wait for a maintainer's "Approve and run"; a rebase only makes a new held run."""
+    if not sha:
+        return []
+    if sha not in _held_cache:
+        runs = gh_json(["api", f"repos/{REPO}/actions/runs?head_sha={sha}&per_page=50"]) or {}
+        _held_cache[sha] = [r for r in runs.get("workflow_runs", [])
+                            if r.get("conclusion") == "action_required"]
+    return _held_cache[sha]
+
+
+def needs_rebase(gaps, sha=""):
+    """True when a required check other than EasyCLA never ran on the head and the
+    author's rebase would start it. Only a new head starts it, and that new head runs
+    EasyCLA too (Brad, 2026-12-22). Not when the run is held for maintainer approval."""
+    return (any(n != "EasyCLA" and st == "MISSING" for n, st in gaps.items())
+            and not held_runs(sha))
 
 
 def cla_fail_notify(pr, d, ledger, apply):
@@ -706,9 +723,17 @@ def rebase_for_check(pr, d, check, ledger, apply):
     """Ask the author to rebase when a required Actions check never ran on the head.
     Nothing re-runs it from a comment; only a new head does. Once per head."""
     sha = d.get("headRefOid", "")
-    if any(e["pr"] == pr and e["action"] == "rebase_ask" and e.get("sha") == sha
-           for e in ledger):
+    held = held_runs(sha)
+    if not held and any(e["pr"] == pr and e["action"] == "rebase_ask" and e.get("sha") == sha
+                        for e in ledger):
         return True
+    if held:
+        # Held for "Approve and run" (merge.md): Brad approves the run; no author comment.
+        if apply and not any(e["pr"] == pr and e["action"] == "workflow_held" and e.get("sha") == sha
+                             for e in ledger):
+            append_ledger({"pr": pr, "action": "workflow_held", "date": today(), "sha": sha,
+                           "detail": ",".join(str(r.get("id")) for r in held)})
+        return "held"
     author = (d.get("author") or {}).get("login", "")
     if not apply or not author:
         return False
@@ -741,7 +766,7 @@ def cla_sweep(prs, apply):
                 done = cla_fail_notify(pr, d, ledger, apply)
                 print(f"{who}: EasyCLA {st} — "
                       + ("asked" if done else "would ask (dry-run)" if not apply else "skipped"))
-            elif name == "EasyCLA" and st == "MISSING" and needs_rebase(gaps):
+            elif name == "EasyCLA" and st == "MISSING" and needs_rebase(gaps, d.get("headRefOid", "")):
                 # The rebase (asked below, or by Rule 1's conflict ping) runs EasyCLA on
                 # the new head, so /easycla now would be a second comment for nothing.
                 print(f"{who}: EasyCLA missing — no /easycla, it runs on the rebase")
@@ -756,7 +781,8 @@ def cla_sweep(prs, apply):
                     continue
                 done = rebase_for_check(pr, d, name, ledger, apply)
                 print(f"{who}: {name} missing — "
-                      + ("rebase asked" if done else "would ask for a rebase (dry-run)"))
+                      + ("run held for maintainer approval (no comment)" if done == "held"
+                         else "rebase asked" if done else "would ask for a rebase (dry-run)"))
 
 
 def fix_required_checks(pr, d, ledger, apply):
@@ -766,7 +792,7 @@ def fix_required_checks(pr, d, ledger, apply):
     sha = d.get("headRefOid", "")
     gaps = required_check_gaps(d.get("statusCheckRollup"))
     for name, st in gaps.items():
-        if name == "EasyCLA" and st == "MISSING" and needs_rebase(gaps):
+        if name == "EasyCLA" and st == "MISSING" and needs_rebase(gaps, sha):
             miss.append("EasyCLA never ran on this head — it runs on the rebase asked for below")
         elif name == "EasyCLA" and st == "MISSING":
             done = easycla_run(pr, sha, ledger, apply)
@@ -780,7 +806,10 @@ def fix_required_checks(pr, d, ledger, apply):
                          else "ask them to sign (pass --apply)"))
         elif st == "MISSING":
             sent = rebase_for_check(pr, d, name, ledger, apply)
-            miss.append(f"{name} never ran on this head and can't be re-run from a comment — "
+            miss.append(f"{name} run held for maintainer approval (fork PR) — Brad approves it "
+                        "(merge.md: POST actions/runs/<id>/approve after checking .github/)"
+                        if sent == "held" else
+                        f"{name} never ran on this head and can't be re-run from a comment — "
                         + ("author asked to rebase (rebase_ask)" if sent
                            else "ask the author to rebase (pass --apply)"))
         elif st in ("PENDING", "QUEUED", "IN_PROGRESS", "EXPECTED"):
