@@ -72,15 +72,15 @@
  },
  "18899": {
   "author_trust": "vkjammala-arista / Arista / High",
-  "brief": "- **Author / affiliation / trust:** vkjammala-arista / Arista / High\n- \u27a1 **Recommendation:** Approve. `ptfhost.shell` raises on the empty glob's rc 2; `|| true` returns an empty list and changes nothing when logs exist.\n- **Type / complexity:** Bug fix / Low (1 file, +1/-1)\n- **Summary:** `tests/test_posttest.py` `test_collect_ptf_logs` runs `ls /tmp/*.log || true`.\n- **Reviews:** none. **Matches description:** Yes. **Linked issues:** none.\n- **CI runs the test?** Partial: posttest runs on KVM, but KVM PTF has logs, so the empty case isn't hit. Author verified on snappi.\n- **Posted (Comment):** no findings; listed what brb checked.\n- **Before merging:** nothing open.",
-  "ci_runs_test": "Partial (posttest runs; no-log case not hit on KVM)",
+  "brief": "## Brief\n\n1. **Description:** On snappi testbeds the IXIA API server stands in as the PTF host and has no `/tmp/*.log`, so `ls /tmp/*.log` exits non-zero and fails posttest. The fix appends `|| true`.\n2. **Existing reviews:** brb round 1 (COMMENTED, \"No findings\", on `cf3e254`). No inline threads. Author rebased on 2026-12-24 after our Semgrep rebase ask.\n3. **Author / trust:** vkjammala-arista / Arista / High.\n4. **Type:** Bug fix (test infra, posttest).\n5. **Complexity:** Low (1 line).\n6. **Matches description?** Yes.\n7. **Conflict likelihood:** None; no overlap.\n8. **Duplication:** None seen; master still has the unguarded line.\n9. **Linked issues:** None (body has the template `Fixes #` placeholder). Backport box ticked for 202505.\n9b. **CI runs the test?** Partial. KVM PR tests run `test_posttest.py` (impacted-area list), but only with logs present. The empty-glob path is checked by reading `base.py:262` and needs no hardware.\n10. **Reviewer flag:** One-line guard; round 1 findings-free and unchanged by the rebase.\n11. **Recommendation:** Approve. The fix is correct by inspection, changes nothing when logs exist, and the rebase didn't change the diff.\n\n## Round 1 items\n\nRound 1 had no items. Its checks (shell raises on non-zero rc, no sibling copies, master unguarded) all still hold at `1d65cf6`.\n\n## Findings (final)\n\nNone.",
+  "ci_runs_test": "Partial (KVM runs test_posttest with logs present; the empty-glob path is checked by reading the code)",
   "kind": "review",
   "pr": 18899,
-  "recommendation": "Approve",
-  "sha": "cf3e25478e9930c496db0fab9973aea78f71cbbd",
-  "state": "One-line fix so posttest PTF log collection doesn't fail when /tmp has no .log files (snappi testbeds). No reviews; the author's Jun 2025 merge ping went unanswered. Merges cleanly and CI is green.",
+  "recommendation": "Approve: one-line `|| true` guard, correct by inspection, no change when logs exist; rebase left the diff the same",
+  "sha": "1d65cf662db6b5b5a266c555cd4441c86bca7a68",
+  "state": "No approvals. brb round 1 posted no findings. No Azure Pipelines result visible on the rebased head.",
   "title": "[sonic-mgmt] Fix test_posttest.py::test_collect_ptf_logs failure",
-  "ts": "2026-12-21T18:48:14Z"
+  "ts": "2026-12-30T13:36:14Z"
  },
  "20504": {
   "author_trust": "kewei-arista / Arista / Medium",
@@ -177,6 +177,18 @@
   "state": "hdwhdw approved at head; CI green; hardware run on mgmt-IPv6-only attached. Only a backport note for 202511/202605 remains.",
   "title": "[gnmi] Fix CRL server URL in mgmtIpv6Only setups",
   "ts": "2026-12-21T19:27:02Z"
+ },
+ "27014": {
+  "author_trust": "nsoma26 / Cisco / Low",
+  "brief": "## Brief\n1. **Description:** When CONFIG_DB has a `VRF|default` row, `test_vrf.py` expected a kernel VRF netdev and BGP routes for it and double-counted the default virtual router in ASIC_DB. The PR adds a `get_non_default_vrfs()` filter for the kernel and BGP checks, counts the default VR once, and keeps the APPL_DB check for every VRF including `default`.\n2. **Existing reviews:** wsycqyz first review (LGTM + notes) DISMISSED; latest CHANGES_REQUESTED (12-23, previous head) asking to check `default` in APPL_DB, addressed at head. bhouse-nexthop brb round 1 CHANGES_REQUESTED, all five items addressed. No inline threads.\n3. **Author / trust:** nsoma26 / Cisco (commit email) / Low (brief).\n4. **Type:** Bug fix / test case improvement.\n5. **Complexity:** Low \u2014 1 file, +12/-8.\n6. **Matches description?** Yes.\n7. **Conflict likelihood:** Low; #24864 overlap already merged.\n8. **Duplication:** none seen.\n9. **Linked issue:** #21700 referenced in the commit without a closing keyword; nothing closes on merge.\n9b. **CI runs the test?** No \u2014 skipped in PR CI and on all testbeds while #21700 is open. Vendor-own-hardware exception applies: the change is a no-op unless `VRF|default` exists, which only the author's Cisco build puts into this test.\n10. **Reviewer flag:** No-op on upstream testbeds; correct against master's vrfmgrd/vrforch when the row exists.\n11. **Recommendation:** Approve \u2014 every round 1 item and wsycqyz's ask are addressed at the head, and the product facts check out at buildimage master.\n\n## Findings (final)\nNone.\n\nRound 1 status: items 1-5 resolved (item 3 via the vendor-own-hardware exception); none wrong.",
+  "ci_runs_test": "No (skipped in PR CI and while #21700 is open); vendor-own-hardware exception: no-op unless VRF|default exists",
+  "kind": "review",
+  "pr": 27014,
+  "recommendation": "Approve \u2014 all round 1 items and wsycqyz's APPL_DB ask are addressed; product facts check out at buildimage master",
+  "sha": "7dd23a62dacb76aec42fa09e99d92d5b7a06b5d0",
+  "state": "wsycqyz CHANGES_REQUESTED on the previous head (ask addressed at head, needs re-approval); our round 1 block to be dismissed; CI green",
+  "title": "[vrf] Account for VRF|default row in CONFIG_DB",
+  "ts": "2026-12-30T13:32:16Z"
  },
  "27254": {
   "author_trust": "xwjiang-ms / Microsoft / Expert",
@@ -279,6 +291,18 @@
   "title": "Skip test_seq_idf_isolation on backendspinerouter",
   "ts": "2026-12-15T22:58:09Z"
  },
+ "28127": {
+  "author_trust": "dlanov / unknown / Low",
+  "brief": "## Brief\n1. **Description:** `test_bgp_update_replication` waited for `pfxRcd` to reach the expected value, threw the result away, then queried again. The PR uses the `wait_until` result and re-queries only on failure, cutting per-step SSH calls that pushed the test past the 3600 s timeout on Mellanox (#28052).\n2. **Existing reviews:** brb round 1 (3 asks) \u2014 all addressed by round 2. brb round 2 (hardware run) \u2014 **addressed**: fzjalfred ran the head on SN4280 / t1-d96u4, pass, 22 min 20 s. No inline threads.\n3. **Author / trust:** dlanov / unknown / Low.\n4. **Type:** Bug fix (test runtime) with new unit tests.\n5. **Complexity:** Low-Med \u2014 2 files, +213/-16 (194 lines are unit tests).\n6. **Matches description:** Yes.\n7. **Conflict likelihood:** Low; no file overlap.\n8. **Duplication:** none seen.\n9. **Linked issues:** #28052 \u2014 \"Partially addresses\", no auto-close; correct, since the platform-interval half isn't fixed.\n9b. **CI runs the test:** Partial \u2014 KVM runs the success path; the runtime problem is hardware-only. Covered now by fzjalfred's hardware run.\n10. **Reviewer flag:** Hardware pass is on SN4280 / t1-d96u4, not the SN4600C / t1-64-lag from the issue; duration is well under the timeout.\n11. **Recommendation:** Approve \u2014 code verified in round 2, unit tests pin the behavior, and the issue reporter posted a passing hardware run with duration.\n\n## Findings (final)\nnone",
+  "ci_runs_test": "Partial (KVM runs the success path; hardware pass posted by fzjalfred on SN4280, 22 min 20 s)",
+  "kind": "review",
+  "pr": 28127,
+  "recommendation": "Approve \u2014 round 1-2 asks fixed, unit tests pin the behavior, and a hardware run passed well inside the timeout.",
+  "sha": "1bea729c2c4ce850714b1da2b8afdd59a52bb3ef",
+  "state": "No approvals yet. fzjalfred said LGTM in a comment but hasn't submitted an approval. No open asks.",
+  "title": "[bgp] Avoid redundant prefix count checks in update replication",
+  "ts": "2026-12-30T13:31:50Z"
+ },
  "28165": {
   "author_trust": "echuawu",
   "ci_runs_test": "\u2014",
@@ -360,6 +384,18 @@
   "state": "YatishSVC approved the current head after accepting the 11-04 queue-counter evidence; brb's round-3 COMMENT has nothing blocking. Our round-2 Request changes should be dismissed with this round.",
   "title": "pfc: use actual DSCP values for test flows in m2o fluctuating lossle\u2026",
   "ts": "2026-12-21T18:46:33Z"
+ },
+ "28858": {
+  "author_trust": "AntonHryshchuk / Nvidia / Expert",
+  "brief": "## Brief\n1. **Description:** `vrf_config` in `tests/gnmi/test_gnmi_configdb.py` took `dut_ip` from the `duthost` shortcut (duthosts[0]) while the server setup used `duthosts[rand_one_dut_hostname]`; on dualtor the client dialed the wrong DUT. The PR resolves the DUT the same way as the rest of the module.\n2. **Existing reviews:** illia-kotvitskyi, bpar9, hdwhdw APPROVED on a725a04; copilot no issues. No inline threads; nothing open.\n3. **Author / trust:** AntonHryshchuk / Nvidia / Expert.\n4. **Type:** Bug fix (now a consistency cleanup on master).\n5. **Complexity:** Low (1 file, +2/-1).\n6. **Matches description?** Yes at the PR's base. Partial against master: #28557 moved dialing to `gnmi_tls`, which already picks `rand_one_dut_hostname`, so `dut_ip` has no reader.\n7. **Conflict likelihood:** Low; merges cleanly with origin/master; no peer overlap.\n8. **Duplication:** Effectively superseded in effect by merged #28557; no open dup.\n9. **Linked issues:** #20456 is a PR mention (history); track only, nothing to close.\n9b. **CI runs the test?** Partial: KVM t0/t1-lag/vpp/multi-asic run the module, but only single-DUT, so the multi-DUT path the fix targets isn't exercised. Harmless on single-DUT (same host either way).\n10. **Reviewer flag:** Correct, harmless, and three approvals; on master it no longer fixes a live failure.\n11. **Recommendation:** Approve \u2014 correct one-line consistency change with three approvals including the gNMI owner hdwhdw; it can't break anything, though after #28557 it fixes nothing live. A Minor note goes to the author.\n\n## Findings (final)\n1. **Minor, pre-merge:** On master, `vrf_config[\"dut_ip\"]` (and `ptf_ip`, `ptf_intf`) are unread since #28557; dialing goes through `gnmi_tls` (`tests/common/fixtures/grpc_fixtures.py:49-73, 286`). The change is correct but is a cleanup; the dual-tor pass predates that base.\n\n",
+  "ci_runs_test": "Partial (KVM runs the module single-DUT only; the multi-DUT path isn't exercised)",
+  "kind": "review",
+  "pr": 28858,
+  "recommendation": "Approve \u2014 correct one-line consistency fix with three approvals; after #28557 it fixes nothing live on master",
+  "sha": "a725a04bfc063f2e449ffac62f08114923a818aa",
+  "state": "Approved by illia-kotvitskyi, bpar9, hdwhdw; no open threads; brb round 1 is a non-blocking COMMENT",
+  "title": "[gnmi] Fix test_gnmi_configdb dialing duthosts[0] instead of the selected DUT",
+  "ts": "2026-12-30T13:34:50Z"
  },
  "28876": {
   "author_trust": "bingwang-ms / Microsoft / Expert",
@@ -520,6 +556,18 @@
   "title": "Add software-control transceiver tests",
   "ts": "2026-12-15T22:58:10Z"
  },
+ "29532": {
+  "author_trust": "vinayakj-arista / Arista / Medium",
+  "brief": "# PR #29532 \u2014 [loganalyzer] Ignore journalctl TACACS+ network-unreachable errors\n\n## Brief\n1. **Description:** two narrow LogAnalyzer ignores for journalctl TACACS+ \"Network is unreachable\" messages seen during config reload on active-active DualToR.\n2. **Existing reviews:** brb round 1 blocking (2026-12-10). Author posted raw syslog lines and the image version, fixed the Tested-branch box, and asked for re-review. No other human reviews.\n3. **Author / trust:** vinayakj-arista / Arista / Medium.\n4. **Type:** Bug fix (test framework).\n5. **Complexity:** Low, 1 file, +4.\n6. **Matches description:** Yes.\n7. **Conflict:** none seen.\n8. **Duplication:** none seen.\n9. **Linked issue:** #29533, the author's report of this failure. Close on merge is correct.\n10. **Reviewer flag:** none. Patterns match the recorded lines and stay narrow.\n11. **Recommendation:** Approve. Every round 1 ask is answered with evidence we checked, and CI is green.\n\n## Findings (final)\nnone.\n\n",
+  "ci_runs_test": "N-A (ignore-list change; CI green on all jobs but never produces these messages)",
+  "kind": "review",
+  "pr": 29532,
+  "recommendation": "Approve: both round 1 asks answered with recorded syslog lines we checked against the rows; CI green.",
+  "sha": "6846a4db9a6c972b4ff0eae8eb243408b203288b",
+  "state": "No approvals yet; author asked brb to re-review; brb round 2 is a non-blocking COMMENT.",
+  "title": "[loganalyzer] Ignore journalctl TACACS+ network-unreachable errors",
+  "ts": "2026-12-30T13:30:06Z"
+ },
  "29578": {
   "author_trust": "vitor-arista / Arista / High",
   "brief": "- **Author / affiliation / trust:** vitor-arista / Arista / High\n- **\u27a1 Recommendation:** **Approve, and hold the merge until sonic-buildimage#31155 lands.** The change is correct, but merged first the gNMI suite runs a server configured unlike the shipped one, and the code comment's parity claim is false until then.\n- **Type / complexity:** Bug fix (test infra) / Trivial, +3 lines in `apply_cert_config`.\n- **Summary:** `gnmi/test_gnmi.py` fails on `t0-isolated-v6-d32u32s2` because COUNTERS_DB responses exceed the 4 MiB default send limit. The fixture now starts the gNMI server with 8 MiB send/recv limits. Pairs with sonic-buildimage#31155 (product, open) and #29579 (pygnmi client limit, open).\n- **Reviews:** donghaolicd and davidm-arista approved at head (davidm-arista shares the author's company). ronan-nexthop commented twice and never approved; his per-test opt-in thread is answered and he replied \"no problem with this so\". **Matches description:** Yes. **Conflicts / dups:** none; #29579 is the client-side counterpart. **Linked issues:** none.\n- **CI runs the test?** Partial. KVM t0 and t1-lag run `gnmi/test_gnmi*.py` green at head, so the server starts with the new flags; CI can't reach the >4 MiB case. The author reports an Arista-7060X6 pass on master and 202605, and a failure without the change.\n- **Posted (Comment):** Minor, `helper.py:73-75` says the flags match `gnmi-native.sh`, which holds only once sonic-buildimage#31155 merges; Nit, SmartSwitch gets 32 MiB from `gnmi-native.sh`.\n- **Before merging:** sonic-buildimage#31155 merged (in-tree, no submodule bump needed). Participant gate: ronan-nexthop's approval, or `--participant-ok ronan-nexthop` if you judge his thread settled. GitHub already shows Approved and mergeable, with the `automerge` label on.",
@@ -554,6 +602,18 @@
   "title": "[qos] Stop PTF probes from running past their timeout",
   "ts": "2026-12-21T19:51:25Z"
  },
+ "29641": {
+  "author_trust": "srajarajendran / unknown / Unproven",
+  "brief": "## Brief\n1. **Description:** Adds a test plan for 13 all-active EVPN multihoming cases on `dualtor-aa`; automation is in #29067. Docs only.\n2. **Existing reviews:** brb round 1 (no findings, 888ec89). brb follow-up comment asked for FPM as a first-class run, the image of the results, and noted overlap with #28581. Author rebased to bd47c21 with plan updates and replied. No inline threads.\n3. **Author / trust:** srajarajendran / unknown / Unproven.\n4. **Type:** New test suite (plan doc).\n5. **Complexity:** Low (one Markdown file).\n6. **Matches description?** Yes. The plan matches #29067's 13 cases and platform gate.\n7. **Conflict likelihood:** None; new file; clean merge.\n8. **Duplication:** Partial functional overlap with #28581 (single-homed checks), now stated in the plan; no doc duplicate.\n9. **Linked issues:** #29067 is a PR, mention only. Nothing to close.\n9b. **CI runs the test?** N-A (doc).\n10. **Reviewer flag:** Earlier asks addressed in the plan; image and FPM results are pending in #29067, where they belong.\n11. **Recommendation:** Approve \u2014 the plan is accurate against the automation and the product CLI at master's pin. The remaining items are code or evidence for #29067.\n\n## Findings (final)\nNone.\n\n## Earlier brb items\n- FPM first-class run: resolved (lines 142-154, 176).\n- Image for the 13 results: open, acknowledged in the plan (lines 210-224); evidence goes to #29067.\n- Overlap with #28581: resolved (lines 10, 29-33).\n- Shared MAC-sync helper: moved to #29067.\n- DF preference CLI: moved to #29067; plan follows the automation (line 54).\n- None of the earlier items was wrong.\n\n",
+  "ci_runs_test": "N-A (documentation only)",
+  "kind": "review",
+  "pr": 29641,
+  "recommendation": "Approve \u2014 plan matches #29067 and the product CLI at master's pin; earlier asks addressed or moved to #29067",
+  "sha": "bd47c21c0b875ee5211aa7f725776b705d5e1656",
+  "state": "No approvals; no other participants; required Semgrep check has no result at bd47c21 (workflow run awaits maintainer approval)",
+  "title": "[docs/testplan] Add EVPN multihoming PTF test plan",
+  "ts": "2026-12-30T13:34:53Z"
+ },
  "29643": {
   "author_trust": "pnakka28 / Microsoft / High",
   "brief": "- **Author / affiliation / trust:** pnakka28 / Microsoft / High\n- **\u27a1 Recommendation:** **Approve.** The hardware ask is settled by a full VDM run (12 passed, 2 skipped) tied to post-fix code; only nits remain.\n- **Type / complexity:** New test suite / Med, 6 files, +525/-151.\n- **Summary:** Adds VDM Advanced TC1 (bulk admin down/up) and Scenario S1 (recovery after reboots, restarts, sfputil reset); moves Basic TC4 helpers into `vdm_helpers.py`.\n- **Reviews:** az-pz approved at head; Copilot 3 comments, all threads addressed. **Matches description:** Yes. **Linked issues:** none.\n- **CI runs the test?** No. `tests/transceiver/` is hardware-only; the author's hardware run is in the body.\n- **Posted (Comment):** Evidence settled. Optional nits: `recover_wait_sec` fixed sleep, stale S1 step 4 in the test plan, mention `recovery_time_sec` is mandatory, squash message.\n- **Before merging:** The qualified-approval bot may still want a code-owner approval for `/tests/transceiver/vdm/`; your CHANGES_REQUESTED stands.",
@@ -565,6 +625,18 @@
   "state": "az-pz approved at head; CI is 27/27 green. Hardware evidence is settled; only nits remain.",
   "title": "[transceiver] Add VDM Adv TC1 and S1 tests",
   "ts": "2026-12-15T22:58:10Z"
+ },
+ "29672": {
+  "author_trust": "markx-arista / Arista / Expert",
+  "brief": "## Brief\n1. **Description:** relaxes the ip-proto hash balancing range to `RELAXED_BALANCING_RANGE` (80%) for `test_ipinip_hash[ipv4]` on TH5 in t1-isolated-d448u15-lag, after a sweep of all 249 inner protocols showed a 56.6% worst case. Passes `asic_name` from `test_fib.py`. Fixes #29671.\n2. **Existing reviews:** brb round 1 (block in effect) and round 2 (dismissed) asked for the run evidence. lipxu APPROVED and davidm-arista APPROVED after round 2; davidm-arista replied that Kusto evidence is allowed under sonic-mgmt policy. Two brb nits unanswered. No inline threads.\n3. **Author / trust:** markx-arista / Arista / Expert.\n4. **Type:** Test case improvement (tolerance fix).\n5. **Complexity:** Low (2 files, +9).\n6. **Matches description:** Yes. Comment and body say ECMP only; the change also widens the LAG-member check (nit).\n7. **Conflict:** none seen.\n8. **Duplication:** none seen; lipxu made similar per-topo relaxations elsewhere.\n9. **Linked issues:** Fixes #29671 (auto-close on merge, correct target).\n9b. **CI runs the test:** No. KVM CI doesn't run TH5 on t1-isolated-d448u15-lag. `ansible/` change, so Rule 10 evidence applies.\n10. **Reviewer flag:** evidence is a Microsoft-internal Kusto record on 202605; accepted on the strength of lipxu's approval after brb offered that path.\n11. **Recommendation:** Approve (Brad's call). Code is tightly scoped and correct; the evidence ask is met by a maintainer with record access approving, and two approvals are in.\n\n## Findings (final)\n1. Nit: `hash_test.py:632-639` comment should say ECMP and LAG-member.\n2. Nit: `hash_test.py:635-638` should point to #29671.",
+  "ci_runs_test": "No (KVM CI doesn't run TH5 on t1-isolated-d448u15-lag; ansible/ change)",
+  "kind": "review",
+  "pr": 29672,
+  "recommendation": "Approve: tightly scoped tolerance fix; evidence is a Kusto record lipxu can read and approved",
+  "sha": "cd53c5609f047d4900c6e50e8355e06c0504f1f6",
+  "state": "lipxu and davidm-arista approved; evidence is a 202605 pass with a Microsoft-internal Kusto ID, no image version; two brb nits open; needs --topology-validated",
+  "title": "Relax TH5 IPv4 IP-in-IP protocol hash tolerance in t1-isolated-d448u15-lag",
+  "ts": "2026-12-30T13:34:48Z"
  },
  "29674": {
   "author_trust": "xixuej / NVIDIA / High",
@@ -842,15 +914,15 @@
  },
  "30031": {
   "author_trust": "kmiyaji91 / HPE / Medium",
-  "brief": "### [PR #30031](https://github.com/sonic-net/sonic-mgmt/pull/30031) \u2014 [testplan] Add persistent log level (CONFIG_DB LOGGER table) test plan\n1. **Description summary:** New test plan for the persistent per-component log level: the CONFIG_DB `LOGGER` table (`sonic-logger` YANG), `swssloglevel`, `config syslog level`, and the swss-common logger's live listener, including reload, restart, fast/warm boot and upgrade persistence.\n2. **Existing reviews/comments:** brb round 1 (COMMENT at `7e9be9b`): Minor TC-8.7 step 3 (`config reload -y` without `-f` can exit on `SwSS container is not ready` after TC-8.3/8.4) and Nit TC-7.2 (`pmon#xcvrd[<pid>]` tag). **Both addressed** in `2b31078`; author replied in both threads, az-pz confirmed. az-pz APPROVED `0c9bde7` and left one new Nit at L661 (multi-ASIC on 202511 validates no separate `config_db<N>.json`; master names the damaged namespace's file). Author committed to a follow-up PR; az-pz replied \"A follow-up PR is fine\". **Open, deferred by the reviewer's agreement.** All earlier az-pz threads were addressed in `7e9be9b`.\n3. **Author / affiliation / trust:** kmiyaji91 / HPE / Medium\n4. **Type:** New test suite (test plan, documentation)\n5. **Complexity:** Medium \u2014 1 doc file, +825/-0, no code\n6. **Matches description?:** Yes \u2014 body describes the plan and its scope; the round-2 commits are listed in rev 0.3.\n7. **Conflict likelihood:** Low \u2014 new file; no other open PR touches `docs/testplan/syslog/Persistent-Loglevel-test-plan.md`.\n8. **Duplication likelihood:** none seen \u2014 no open PR with \"log level\" in the title other than this one; no persistent-loglevel plan on master.\n9. **Linked issue(s):** none (body says N/A).\n9b. **CI actually runs the test?:** N-A (doc). On `0c9bde7`: EasyCLA success, Semgrep success, DCO, CodeQL success; Azure.sonic-mgmt neutral (docs-only filter).\n10. **Reviewer flag:** Round-1 asks fixed in this PR; one az-pz multi-ASIC/202511 Nit rides on a promised follow-up.\n11. **Recommendation:** Approve \u2014 round-1 asks met, the new `config reload` and SysLogger facts match the master pins, and the open Nit is an agreed follow-up.",
-  "ci_runs_test": "N-A (doc)",
+  "brief": "## Brief\n1. **Description:** Test plan (30 cases, 11 groups) for the persistent per-component log level: CONFIG_DB `LOGGER`, `swssloglevel`, the swss logger listener, YANG/GCU, persistence across reload and reboots, `db_migrator`, multi-ASIC. Docs only.\n2. **Existing reviews:** az-pz reviewed three rounds; every thread is addressed. Their approvals on 7e9be9b and 0c9bde7 were dismissed by pushes. brb round 1 (two items) and round 2 (no findings, pointed at az-pz's L661 Nit). 5c23aca fixes that Nit.\n3. **Author / trust:** kmiyaji91 / HPE / Medium.\n4. **Type:** New test suite (plan doc).\n5. **Complexity:** Med (one long Markdown file, many product facts).\n6. **Matches description?** Yes.\n7. **Conflict likelihood:** None; new file; clean merge.\n8. **Duplication:** None seen. Reuses #29411's helper by reference.\n9. **Linked issues:** none.\n9b. **CI runs the test?** N-A (doc).\n10. **Reviewer flag:** The new multi-ASIC text is accurate at both pins. It records 202511 tolerance that az-pz asked for; watch for a version branch in the automation PR.\n11. **Recommendation:** Approve \u2014 every brb and az-pz point is fixed, and the new delta checks out against sonic-utilities at master's pin.\n\n## Findings (final)\nNone.\n\nDropped: the 202511 multi-ASIC expected result in TC-8.7 is older-image tolerance in a master plan. Not posted: az-pz asked for it, and it only matters if the automation encodes a version branch.\n\n## Earlier brb items\n- Round 1 Minor (`-f` + file name): resolved (2b31078).\n- Round 1 Nit (xcvrd PID): resolved (2b31078).\n- Round 2 pointer to az-pz's L661 Nit: resolved in 5c23aca.\n- None of the earlier items was wrong.\n\n",
+  "ci_runs_test": "N-A (documentation only)",
   "kind": "review",
   "pr": 30031,
-  "recommendation": "Approve",
-  "sha": "0c9bde7a46681702e41b9cc66fd0705603d2990e",
-  "state": "Round-2 head 0c9bde7: both brb round-1 points fixed; az-pz approved this head; one az-pz Nit (multi-ASIC on 202511, L661) agreed for a follow-up PR; EasyCLA and Semgrep pass, Azure skipped (docs-only); mergeable.",
+  "recommendation": "Approve \u2014 all brb and az-pz points fixed; the new multi-ASIC text checks out at master's pin",
+  "sha": "5c23aca3dbfff652c67a67187cdde925a23dcdb1",
+  "state": "No approval at 5c23aca (az-pz's approvals dismissed by pushes; az-pz hasn't re-reviewed); all threads addressed; required checks green",
   "title": "[testplan] Add persistent log level (CONFIG_DB LOGGER table) test plan",
-  "ts": "2026-12-30T00:27:27Z"
+  "ts": "2026-12-30T13:34:55Z"
  },
  "30036": {
   "author_trust": "harjotsinghpawra / Cisco / High",
@@ -962,15 +1034,15 @@
  },
  "30082": {
   "author_trust": "kmiyaji91 / HPE / Medium",
-  "brief": "### [PR #30082](https://github.com/sonic-net/sonic-mgmt/pull/30082) \u2014 [testplan] Add router interface (RIF) counters test plan\n1. **Description summary:** New test plan for RIF counters: the RIF name/type maps, the `RIF_STAT_COUNTER` flex counter group and `counterpoll rif`, the 8 SAI RIF stats per RIF type and family, error counters, rates/EMA, `show interfaces counters rif` / `intfstat` / `sonic-clear rifcounters`, persistence and multi-ASIC.\n2. **Existing reviews/comments:** brb round 1 (COMMENT at `c2be8e0`): no brb findings; agreed with az-pz's three open threads. All three **addressed** in `ff4e018`: TC-5.3 keeps the `xfail` with only exit code/output/CONFIG_DB, the syncd/restore/poll checks moved to unmarked TC-5.5 (L598); TC-6.4 peaks now 182/198/197 and 10-11 polls; blank line before the sentence under the matrix (L860). az-pz confirmed each. az-pz APPROVED `300f410` and left one new Nit at L603 (TC-5.5's poll check needs test traffic; without it `COUNTERS:<oid>` changes only on platforms that count control packets). Author committed to a follow-up PR; az-pz replied \"A follow-up PR is fine\". **Open, deferred by the reviewer's agreement.**\n3. **Author / affiliation / trust:** kmiyaji91 / HPE / Medium\n4. **Type:** New test suite (test plan, documentation)\n5. **Complexity:** Medium \u2014 1 doc file, +925/-0, no code\n6. **Matches description?:** Yes \u2014 body describes the plan's scope. Its \"N1 to N10\" and \"34 test cases\" counts predate N11/N12 and TC-5.5; not worth a comment.\n7. **Conflict likelihood:** Low \u2014 new file; no other open PR touches `docs/testplan/rif-counters/`.\n8. **Duplication likelihood:** none seen \u2014 #27571 (SNMP PortChannel RIF error counters) is a different test; #1639 is a closed 2020 draft the plan cites.\n9. **Linked issue(s):** none in the body (empty `Fixes #` placeholder). The plan cites sonic-utilities#5226/#5227 and sonic-swss#5326 as xfail gates: track-only.\n9b. **CI actually runs the test?:** N-A (doc). On `300f410`: EasyCLA success, Semgrep success, DCO, CodeQL success; Azure.sonic-mgmt neutral (docs-only filter). The final newline fixes the merge-queue `end-of-file-fixer` failure.\n10. **Reviewer flag:** Round-1 threads fixed. One new Minor: the plan says `config rate smoothing_interval` is not implemented, but `config rate smoothing-interval <N> rif` ships and sets `RIF_ALPHA`.\n11. **Recommendation:** Approve \u2014 the round-1 points are met and nothing blocks; the Minor below is a wrong product fact that can go in the promised follow-up.",
-  "ci_runs_test": "N-A (doc)",
+  "brief": "## Brief\n1. **Description:** Test plan (now 35 cases) for router interface counters: the RIF name/type maps, `RIF_STAT_COUNTER` and `counterpoll rif`, the 8 SAI stats per RIF type, error counters, rates and EMA (`rif_rates.lua`), `config rate smoothing-interval`, the `intfstat` CLI, persistence, multi-ASIC. Docs only.\n2. **Existing reviews:** az-pz reviewed four rounds; 12 of 13 threads are addressed. L603 Nit is deferred to a follow-up by agreement. az-pz's approvals were dismissed by pushes. brb round 1 (agreed with az-pz's three points, fixed) and round 2 (one Minor on `config rate smoothing-interval`), fixed in 641ff26.\n3. **Author / trust:** kmiyaji91 / HPE / Medium.\n4. **Type:** New test suite (plan doc).\n5. **Complexity:** Med (one long Markdown file, many product facts).\n6. **Matches description?** Yes. The PR body still says \"34 test cases\"; the plan now has 35 with TC-1.6. Not worth a post.\n7. **Conflict likelihood:** None; new file; clean merge.\n8. **Duplication:** None open. The closed 2020 draft #1639 is addressed in the plan.\n9. **Linked issues:** none to close.\n9b. **CI runs the test?** N-A (doc).\n10. **Reviewer flag:** The round-2 Minor is fixed with a new TC-1.6 that is accurate against sonic-utilities at master's pin.\n11. **Recommendation:** Approve \u2014 every brb point is fixed, and az-pz's one open Nit is agreed for a follow-up.\n\n## Findings (final)\nNone.\n\n## Earlier brb items\n- Round 1 (az-pz L579, L657, L852): resolved in ff4e018.\n- Round 2 Minor (`config rate smoothing-interval` exists): resolved in 641ff26 (N6, N7, scope, rates row, new TC-1.6, R8, matrix, Q4, Q7).\n- az-pz L603 Nit: still open, agreed for a follow-up PR.\n- None of the earlier items was wrong.\n\n",
+  "ci_runs_test": "N-A (documentation only)",
   "kind": "review",
   "pr": 30082,
-  "recommendation": "Approve",
-  "sha": "300f410a2c88d8e501bef27a88debf573e8da48a",
-  "state": "Round-2 head 300f410: round-1 threads fixed; az-pz approved this head; brb posts one non-blocking Minor (config rate smoothing-interval exists, N6 says it doesn't) and az-pz's L603 Nit is agreed for a follow-up PR; EasyCLA and Semgrep pass, Azure skipped (docs-only); mergeable.",
+  "recommendation": "Approve \u2014 brb's round-2 Minor fixed with an accurate TC-1.6; az-pz's one open Nit agreed for a follow-up",
+  "sha": "641ff26920cb408c9636b3674511eb24840814d9",
+  "state": "No approval at 641ff26 (az-pz's approvals dismissed by pushes; az-pz hasn't re-reviewed); az-pz L603 Nit open by agreement for a follow-up PR",
   "title": "[testplan] Add router interface (RIF) counters test plan",
-  "ts": "2026-12-30T00:27:29Z"
+  "ts": "2026-12-30T13:34:57Z"
  },
  "30088": {
   "author_trust": "kmiyaji91 / HPE / Medium",
@@ -1115,6 +1187,174 @@
   "state": "CI green; no reviews yet. brb posted a No findings comment.",
   "title": "Fix LLDP convergence check to use >= instead of == to handle transient neighbor absence in pre-restart snapshot",
   "ts": "2026-12-21T18:53:49Z"
+ },
+ "30152": {
+  "author_trust": "kmiyaji91 / HPE / Medium",
+  "brief": "## Brief\n1. **Description:** New test plan for the dynamic queue resolution mode of packet trimming (`--queue dynamic`): capability and CLI, YANG/GCU, orchagent transitions, persistence, hardware data plane. Every expected value derived from code at pinned SHAs; no DUT run.\n2. **Existing reviews:** az-pz (Microsoft) APPROVED at this head with two Minors and a Nit inline (TC-3.1 log/order, TC-4.5 helper YANG validation, loganalyzer ignore regexes) plus a body ask to link sonic-buildimage#31679 and sonic-utilities#5242. Author agreed to all three inline items; fixes deferred to a follow-up PR, which az-pz said is fine. Issue links not added yet.\n3. **Author / trust:** kmiyaji91 / HPE / Medium.\n4. **Type:** Test plan (doc only).\n5. **Complexity:** Low code risk (one doc), high content density.\n6. **Matches description?** Yes. Sections, case counts and notes match the body.\n7. **Conflict likelihood:** None; no file overlap.\n8. **Duplication:** None seen. Existing trimming plan covers static mode only.\n9. **Linked issues:** None. Nothing closes on merge.\n9b. **CI runs the test?** N-A (doc only).\n10. **Reviewer flag:** Product facts check out at master pin b153b255 (swss 7bccf36f, sairedis 72a1b69d; utilities 52f86e86 with no trimming change). Known plan bugs are agreed and deferred.\n11. **Recommendation:** Approve. Doc-only plan whose code claims hold at the master pin; the reviewer's points are agreed and deferred to a follow-up with the reviewer's consent.\n\n## Findings (final)\nNo new findings. Deferred, reviewer-accepted: TC-3.1 (plan:446) Minor, TC-4.5/4.2 (plan:598) Minor, loganalyzer ignores (plan:278) Nit, issue links in N1/N3/Q6 (plan:198).\n\n",
+  "ci_runs_test": "N-A (doc-only test plan)",
+  "kind": "review",
+  "pr": 30152,
+  "recommendation": "Approve \u2014 doc-only plan; code claims hold at the master pin; reviewer's points agreed and deferred to a follow-up with the reviewer's consent",
+  "sha": "05159365594a6ad5a2a136f138f47a491acb688f",
+  "state": "az-pz (Microsoft) approved this head; three agreed fixes and two issue links are left for a follow-up PR",
+  "title": "[testplan] Add packet trimming dynamic queue resolution test plan",
+  "ts": "2026-12-30T13:34:14Z"
+ },
+ "30162": {
+  "author_trust": "kmiyaji91 / HPE / Medium",
+  "brief": "## Brief\n1. **Description:** New test plan for SRv6 head-end steering over SID lists (H.Encaps.Red / H.Encaps): FRR control plane, SID-list sharing, ECMP, encap source, APPL_DB interface, restarts, data plane on VPP and hardware. Lists bugs B-1 to B-5 and gaps G-1 to G-3 found in the code. No DUT run.\n2. **Existing reviews:** az-pz (Microsoft) APPROVED at this head with two Minors and two Nits inline, plus a body ask to link sonic-swss#5351 and sonic-buildimage#31939 and to file B-2/B-3. Author agreed to all four inline items and deferred them to a follow-up PR, which az-pz said is fine. Issue links not added yet.\n3. **Author / trust:** kmiyaji91 / HPE / Medium.\n4. **Type:** Test plan (doc only).\n5. **Complexity:** Low code risk, high content density.\n6. **Matches description?** Yes.\n7. **Conflict likelihood:** None; no file overlap. Related to open #21689, which it credits.\n8. **Duplication:** Partial overlap with #21689's APPL_DB checks; the plan marks those \"already automated\" and doesn't repeat them.\n9. **Linked issues:** None. Nothing closes on merge.\n9b. **CI runs the test?** N-A (doc only).\n10. **Reviewer flag:** The plan's pin c4acde99 and master b153b255 have identical FRR/swss/sairedis/utilities code. B-2, B-3 and B-4 confirmed in source. Known plan bugs are agreed and deferred.\n11. **Recommendation:** Approve. Doc-only plan whose code claims hold at the master pin; the reviewer's points are agreed and deferred to a follow-up with the reviewer's consent.\n\n## Findings (final)\nNo new findings. Deferred, reviewer-accepted: TC-4.1/4.2 (plan:420) Minor, TC-8.12 (plan:725) Minor, warm-reboot skip (plan:609) Nit, multi-ASIC skip (plan:780) Nit, issue links and filing (plan:788).\n\n",
+  "ci_runs_test": "N-A (doc-only test plan)",
+  "kind": "review",
+  "pr": 30162,
+  "recommendation": "Approve \u2014 doc-only plan; code claims hold at the master pin; reviewer's points agreed and deferred to a follow-up with the reviewer's consent",
+  "sha": "05bbaf6d8d3260bd80c6e2befd87e9cdbe295205",
+  "state": "az-pz (Microsoft) approved this head; four agreed fixes and the issue links are left for a follow-up PR",
+  "title": "[testplan] Add SRv6 H.Encaps traffic steering test plan",
+  "ts": "2026-12-30T13:34:21Z"
+ },
+ "30163": {
+  "author_trust": "kmiyaji91 / HPE / Medium",
+  "brief": "## Brief\n\n1. **Description:** Adds a 63-case test plan for class-based forwarding (CONFIG_DB FC maps and port binding, YANG/GCU/`config cbf`, APPL_DB selection maps and CBF groups, capability, restart/reboot, hardware data plane, teardown). Lists 12 code gaps (G-1 to G-12) found by reading the master pins.\n2. **Existing reviews:** az-pz (Microsoft) APPROVED at the head, with 2 Minors and 1 Nit inline plus asks in the body (link three issues, add a case for sonic-swss#5348 point 2). All open at the head: the author agreed in each thread and moved the fixes to a follow-up PR, which az-pz said is fine. No follow-up PR exists yet.\n3. **Author / trust:** kmiyaji91 / HPE / Medium.\n4. **Type:** Test plan (doc only).\n5. **Complexity:** Low (one Markdown file, +967).\n6. **Matches description:** Yes. Section counts and the gap list match the body.\n7. **Conflict likelihood:** None. No file overlap.\n8. **Duplication:** None seen. No CBF plan or test in `docs/testplan` or `tests`.\n9. **Linked issues:** None in the body (Fixes none). Nothing closes on merge. The plan should link sonic-buildimage#31938, sonic-swss#5348, sonic-utilities#5245 (az-pz's ask).\n9b. **CI runs the test:** N-A (not a test).\n10. **Reviewer flag:** Plan is accurate where checked. It carries az-pz's agreed but unapplied fixes until a follow-up PR lands.\n11. **Recommendation:** **Approve.** brb's spot checks against the master pins all match, and the only open items are az-pz's Minors/Nits, which az-pz approved over and the author committed to fix in a follow-up.\n\n## Findings (final)\n\n- **Minor, pre-merge (az-pz's, unchanged at head):** TC-6.1/TC-6.3 and Automation Notes L924 use `config_reload()` with the default `yang_validate=True`; with an FC map bound (G-1) both cases fail on a correct master DUT.\n- **Minor, pre-merge (az-pz's):** TC-1.9/TC-3.4 should accept the drop-path log lines of sonic-swss#5049.\n- **Nit (az-pz's):** L911 `TC-6.4, TC-6.4` typo.\n- **Nit (az-pz's):** Q2, Automation Notes and Bugs and Gaps still say no issue exists; three are filed.\n\nbrb adds no new finding.",
+  "ci_runs_test": "N-A (doc-only test plan)",
+  "kind": "review",
+  "pr": 30163,
+  "recommendation": "Approve \u2014 product facts match the master pins; only az-pz's agreed Minors/Nits remain, deferred to a follow-up PR az-pz accepted",
+  "sha": "183bb6ac79fd10027dacd64ceffb58318cfd29ad",
+  "state": "az-pz approved at the head; his 3 inline items and issue-link ask are agreed but not applied, follow-up PR not opened yet",
+  "title": "[testplan] Add class-based forwarding test plan",
+  "ts": "2026-12-30T13:35:29Z"
+ },
+ "30164": {
+  "author_trust": "kmiyaji91 / HPE / Medium",
+  "brief": "## Brief\n\n1. **Description:** Adds a 23-case test plan for FRR next-hop group offload: the `DEVICE_METADATA` `nexthop_group` switch, zebra `fpm use-next-hop-groups`, fpmsyncd `NEXTHOP_GROUP_TABLE`, NhgOrch in ASIC_DB, flaps, restarts and a hardware data-plane section. Lists 6 code gaps (G-1 to G-6).\n2. **Existing reviews:** az-pz (Microsoft) APPROVED at the head with 3 Minors and 1 Nit inline, plus issue/PR links and a TC-4.3 wait change in the body. All open at the head: the author agreed in each thread and deferred to a follow-up PR, which az-pz accepted. No follow-up PR yet.\n3. **Author / trust:** kmiyaji91 / HPE / Medium.\n4. **Type:** Test plan (doc only).\n5. **Complexity:** Low (one Markdown file, +619).\n6. **Matches description:** Yes.\n7. **Conflict likelihood:** None. No file overlap.\n8. **Duplication:** None seen. `Next-hop-split-test-plan.md` covers direct APPL_DB writes without FRR, as the body says.\n9. **Linked issues:** None (Fixes none). Nothing closes on merge.\n9b. **CI runs the test:** N-A (not a test).\n10. **Reviewer flag:** Accurate where checked. az-pz's agreed fixes are not applied yet.\n11. **Recommendation:** **Approve.** brb's checks against the master pins match, and the open items are az-pz's Minors/Nits, which he approved over with a follow-up PR the author committed to.\n\n## Findings (final)\n\n- **Minor, pre-merge (az-pz's):** step 3 of the mode change resets only bgp and syncd; the 4th `teamd` start in 1200 s is refused, so TC-1.1 to TC-1.3 fail on a correct DUT.\n- **Minor, pre-merge (az-pz's):** TC-1.5 must expect the `sonic_yang: Data Loading Failed:` ERR line.\n- **Minor, pre-merge (az-pz's):** TC-4.2 step 2 must accept both link-down outcomes.\n- **Nit (az-pz's):** no multi-ASIC skip, though `t1_checker` runs on `t1-8-lag`.\n- **Nit (az-pz's):** issue and PR links; \"None is filed yet\" is stale.\n\nbrb adds no new finding.",
+  "ci_runs_test": "N-A (doc-only test plan)",
+  "kind": "review",
+  "pr": 30164,
+  "recommendation": "Approve \u2014 product facts match the master pins; only az-pz's agreed Minors/Nits remain, deferred to a follow-up PR az-pz accepted",
+  "sha": "b0c4f80d651ca859a60e1eeb03f242d716e27fd4",
+  "state": "az-pz approved at the head; his 4 inline items and link asks are agreed but not applied, follow-up PR not opened yet",
+  "title": "[testplan] Add FRR next-hop group offload test plan",
+  "ts": "2026-12-30T13:35:32Z"
+ },
+ "30165": {
+  "author_trust": "kmiyaji91 / HPE / Medium",
+  "brief": "## Brief\n\n1. **Description:** Adds a 44-case plan for `STATIC_ROUTE` in named VRFs and static leaks between VRFs. It covers key shapes, leaks, ECMP/distance/blackhole, the `config route` CLI, YANG/GCU per branch, bgpcfgd validation, BGP redistribution, VRF lifecycle, frrcfgd mode and persistence. It lists 8 gaps (B-1 to B-8), two of them user-visible: B-1 (the shared route map is removed) and B-2 (`nexthop vrf default` fails in the CLI).\n2. **Existing reviews:** None. The author pinged az-pz on 2026-12-27.\n3. **Author / trust:** kmiyaji91 / HPE / Medium.\n4. **Type:** Test plan (doc only).\n5. **Complexity:** Low (one Markdown file, +824).\n6. **Matches description:** Yes.\n7. **Conflict likelihood:** None. No file overlap.\n8. **Duplication:** None seen. `tests/route/test_static_route.py` covers the default VRF only.\n9. **Linked issues:** None. Nothing closes on merge. B-1 to B-7 are not filed yet (plan Q1/Q2).\n9b. **CI runs the test:** N-A (not a test).\n10. **Reviewer flag:** B-1 and B-2 match the code. TC-10.4 misses one expected ERR line, and the plan has no multi-ASIC skip.\n11. **Recommendation:** **Approve** once the two pre-merge items are fixed or answered. Product facts match the master pins. Neither item blocks, since both are small edits to a plan that no code consumes yet.\n\n## Findings (final)\n\n- **Minor, pre-merge:** TC-10.4 (L733) on master/202611 does not expect the `sonic_yang` ERR line that `config reload` logs when it rejects the saved file (`config/main.py` L1943 loads without `quiet`; `sonic_yang_ext.py` L997-L1001). The autouse LogAnalyzer then fails the case on a correct DUT. S8 (L259) implies a per-daemon scope that the framework analyzer doesn't have.\n- **Nit, pre-merge:** the module is marked `t0`/`t1-lag` (L781), and `t1_checker` also runs `t1-lag` modules on the multi-ASIC KVM `t1-8-lag`. The plan excludes multi-ASIC (L196) and uses no namespace, so it needs a multi-ASIC skip.",
+  "ci_runs_test": "N-A (doc-only test plan)",
+  "kind": "review",
+  "pr": 30165,
+  "recommendation": "Approve once the author fixes or answers two non-blocking items (TC-10.4 expected sonic_yang ERR line; multi-ASIC skip); product facts match the master pins",
+  "sha": "aedc4353d165e5c9427adf23a42f1b640eb3ed58",
+  "state": "No reviews yet; brb round 1 posts two non-blocking items; author pinged az-pz for review",
+  "title": "[testplan] Add VRF static route and route leaking test plan",
+  "ts": "2026-12-30T13:35:35Z"
+ },
+ "30186": {
+  "author_trust": "kmiyaji91 / HPE / Medium",
+  "brief": "## Brief\n\n1. **Description:** Follow-up to merged #30032 (GCU checkpoint/replace/rollback plan): multi-ASIC replace targets carry every scope, TC-5.2 backs up the saved config on the selected DUT, libyang lines cited at v3.12.2, sonic-utilities#5217 linked for N5. Revision 0.3.\n2. **Existing reviews:** none on this PR. The four changes are the asks az-pz made on #30032, which the author agreed to do in a follow-up.\n3. **Author / trust:** kmiyaji91 / HPE / Medium.\n4. **Type:** Test plan improvement (doc).\n5. **Complexity:** Low \u2014 1 file, +16/-9.\n6. **Matches description?** Yes \u2014 each hunk maps to one of the four listed items, nothing else.\n7. **Conflict likelihood:** Low \u2014 no file overlap.\n8. **Duplication:** none seen.\n9. **Linked issues:** none to close; sonic-utilities#5217 is cited as the xfail reason (open).\n9b. **CI runs the test:** N-A (doc).\n10. **Reviewer flag:** Clean follow-up; every cited code line checked at the buildimage master pin.\n11. **Recommendation:** **Approve** \u2014 doc-only follow-up applying four asks agreed on a merged PR; all facts check out.\n\n## Findings (final)\n\nNone.\n\n",
+  "ci_runs_test": "N-A (doc-only test plan change)",
+  "kind": "review",
+  "pr": 30186,
+  "recommendation": "Approve \u2014 doc-only follow-up applying the four asks az-pz agreed on merged #30032; every cited fact checks out.",
+  "sha": "8442a61f43dd2e2ea30831f2ce06b1432d225617",
+  "state": "No reviews yet; az-pz tagged; brb round 1 is a no-findings COMMENT.",
+  "title": "[testplan] GCU checkpoint plan: review follow-up",
+  "ts": "2026-12-30T13:35:02Z"
+ },
+ "30187": {
+  "author_trust": "kmiyaji91 / HPE / Medium",
+  "brief": "## Brief\n\n1. **Description:** Follow-up to merged #30073: the 0.4 revision row's short `sonic-swss#4469` reference becomes a full link (az-pz's suggestion), plus a 0.5 row.\n2. **Existing reviews:** none on this PR. The change is az-pz's optional suggestion on #30073, applied verbatim.\n3. **Author / trust:** kmiyaji91 / HPE / Medium.\n4. **Type:** Doc fix (test plan revision history).\n5. **Complexity:** Low \u2014 1 file, +2/-1.\n6. **Matches description?** Yes.\n7. **Conflict likelihood:** Low \u2014 no overlap.\n8. **Duplication:** none seen.\n9. **Linked issues:** none.\n9b. **CI runs the test:** N-A (doc).\n10. **Reviewer flag:** Two-line doc fix, link target checked.\n11. **Recommendation:** **Approve** \u2014 applies the reviewer's suggestion verbatim; the linked PR is merged and in the swss pin.\n\n## Findings (final)\n\nNone.\n\n",
+  "ci_runs_test": "N-A (doc-only revision-history fix)",
+  "kind": "review",
+  "pr": 30187,
+  "recommendation": "Approve \u2014 applies az-pz's suggestion from merged #30073 verbatim; linked PR is merged and in the swss pin.",
+  "sha": "728b298154ef44e422d6c32b992841b940abe933",
+  "state": "No reviews yet; az-pz tagged; brb round 1 is a no-findings COMMENT.",
+  "title": "[testplan] Static neighbor: link the sonic-swss PR in revision 0.4 (review follow-up)",
+  "ts": "2026-12-30T13:35:04Z"
+ },
+ "30189": {
+  "author_trust": "kmiyaji91 / HPE / Medium",
+  "brief": "## Brief\n\n1. **Description:** Follow-up to merged #30080 (MCLAG L2 and config plan): TC-4.6 duplicate check becomes its own xfail test so the `traffic_disable` check is unmarked, with the sequence now taken from the `iccpd` code; TC-7.2 checks \"Session up\" after restore in an unmarked test, because an xfail also covers a teardown failure. Revision 0.4.\n2. **Existing reviews:** none on this PR. Both changes are az-pz's Nit on #30080, which the author agreed to do in a follow-up.\n3. **Author / trust:** kmiyaji91 / HPE / Medium.\n4. **Type:** Test plan improvement (doc).\n5. **Complexity:** Low \u2014 1 file, +16/-8.\n6. **Matches description?** Yes \u2014 every hunk is in the body's list.\n7. **Conflict likelihood:** Low \u2014 no overlap.\n8. **Duplication:** none seen.\n9. **Linked issues:** none to close; N8 still keyed to open sonic-swss#2167.\n9b. **CI runs the test:** N-A (doc).\n10. **Reviewer flag:** Mark-scope fix is correct against iccpd, mclagsyncd and pytest behavior.\n11. **Recommendation:** **Approve** \u2014 applies az-pz's agreed asks from merged #30080; the new `traffic_disable` sequence and xfail-teardown rule match the code.\n\n## Findings (final)\n\nNone.\n\n",
+  "ci_runs_test": "N-A (doc-only test plan change)",
+  "kind": "review",
+  "pr": 30189,
+  "recommendation": "Approve \u2014 applies az-pz's agreed mark-scope asks from merged #30080; traffic_disable sequence and xfail-teardown rule match the code.",
+  "sha": "f0f462e5339b2907d489b3f56082d74bf93080d0",
+  "state": "No reviews yet; az-pz tagged; brb round 1 is a no-findings COMMENT.",
+  "title": "[testplan] MCLAG L2 and config plan: review follow-up (mark scope)",
+  "ts": "2026-12-30T13:35:06Z"
+ },
+ "30208": {
+  "author_trust": "lolyu / Microsoft / Expert",
+  "brief": "## Brief\n\n1. **Description:** `test_pfcwd_storm_during_traffic` now requests the peer-standby and mux-toggle fixtures, so on dual-ToR only the ToR under test is active. Fixes #30207.\n2. **Existing reviews:** copilot bot COMMENTED, no issues. No inline threads. No non-bot participants besides the author.\n3. **Author / trust:** lolyu / Microsoft / Expert (dual-ToR owner).\n4. **Type:** Bug fix (test).\n5. **Complexity:** Low. 1 file, +6/-3.\n6. **Matches description?** Yes. The diff adds exactly the two fixtures named, plus a signature reformat.\n7. **Conflict likelihood:** Low. No file overlap with peer PRs this sweep.\n8. **Duplication:** none seen.\n9. **Linked issues:** #30207 (open issue, \"Fixes\", same repo) \u2192 auto-closes on merge. #15387 (open issue, mention only, gates an xfail) \u2192 track only, never close.\n9b. **CI runs the test?** Partial. No Azure run exists on this head yet. KVM t1-lag would run the case, but has no dual-ToR, so the new fixtures are no-ops there. The author's hardware run covers the dual-ToR path: 202611, three Arista 7050CX3 dualtor-aa testbeds, fails before and passes after, plus a full-module run. The fixture pair is the one five sibling cases in the same module already run on master.\n10. **Reviewer flag:** one-case catch-up to the module's existing dual-ToR fixture pattern, with before/after hardware evidence from the owner.\n11. **Recommendation:** Approve. It copies the exact fixture pair the module's other five active cases use, and the dual-ToR owner attached before/after hardware runs.\n\n## Findings (final)\n\nNone.\n\n",
+  "ci_runs_test": "Partial (KVM t1-lag would run it but has no dual-ToR; no Azure run on head yet; author's 202611 dualtor-aa hardware runs cover the fix)",
+  "kind": "review",
+  "pr": 30208,
+  "recommendation": "Approve \u2014 same fixture pair as the module's other five active cases, with before/after hardware runs from the dual-ToR owner",
+  "sha": "b9440d556e1b58bf64f47bece3f7499cf816844f",
+  "state": "No human reviews; only the Copilot bot commented. No Azure Pipelines run on the head yet. Commit has Co-authored-by: Copilot, so rewrite the squash message at merge.",
+  "title": "[pfcwd]: Put the peer ToR in standby in test_pfcwd_storm_during_traffic",
+  "ts": "2026-12-30T13:33:17Z"
+ },
+ "30212": {
+  "author_trust": "lolyu / Microsoft / Expert",
+  "brief": "## Brief\n\n1. **Description:** On active-active dual-ToR, `test_decap` now expects decapsulated packets on the uplinks of both ToRs, because nic_simulator sends Loopback2 traffic to both. Fixes #30211.\n2. **Existing reviews:** copilot bot COMMENTED. No inline threads. No non-bot participants besides the author.\n3. **Author / trust:** lolyu / Microsoft / Expert (dual-ToR owner).\n4. **Type:** Bug fix (test).\n5. **Complexity:** Low. 1 file, +7/-1.\n6. **Matches description?** Yes.\n7. **Conflict likelihood:** Low. No file overlap with peer PRs this sweep.\n8. **Duplication:** none seen.\n9. **Linked issues:** #30211 (open issue, \"Fixes\", same repo) \u2192 auto-closes on merge.\n9b. **CI runs the test?** Partial. `dualtor-aa-vpp` lists `decap/test_decap.py`, but KVM AA keeps both ToRs active, so it can't reproduce the standby race. No Azure run exists on this head yet. The author's 202611 dualtor-aa hardware run with one ToR in standby covers the fix: 163 misses before, 0 of 19,272 after.\n10. **Reviewer flag:** the test expectation now matches nic_simulator's Loopback2 duplication; brb confirmed that in `nic_simulator.py:640-679`.\n11. **Recommendation:** Approve. brb confirmed the duplication claim in nic_simulator, the change is local to `test_decap.py`, and the dual-ToR owner attached before/after hardware numbers.\n\n## Findings (final)\n\nNone.\n\n",
+  "ci_runs_test": "Partial (dualtor-aa-vpp lists it but can't hit the standby race; no Azure run on head yet; author's 202611 hardware run covers it)",
+  "kind": "review",
+  "pr": 30212,
+  "recommendation": "Approve \u2014 test expectation now matches nic_simulator's Loopback2 duplication, local change, before/after hardware numbers",
+  "sha": "90e4e467eff781bb8131814cb5fe9e7d85f454f7",
+  "state": "No human reviews; only the Copilot bot commented. No Azure Pipelines run on the head yet. Commit has Co-authored-by: Copilot, so rewrite the squash message at merge.",
+  "title": "[decap]: Expect packets from both ToRs on active-active dual-ToR",
+  "ts": "2026-12-30T13:33:20Z"
+ },
+ "30226": {
+  "author_trust": "lolyu / Microsoft / Expert",
+  "brief": "## Brief\n\n1. **Description:** `test_proxy_arp_for_standby_neighbor` now waits up to 30 s, not 5 s, for the port to show standby. On dualtor-120 one `show muxcable status` takes 4-6 s, so the old bound allowed one sample. Fixes #30225.\n2. **Existing reviews:** kmiyaji91 (HPE) COMMENTED with one Minor (poll only the target port) and one Nit (4-6 vs 5-6 s). The author answered the Minor with a code-cited decline, and brb confirms that reasoning against swss at the pin. The Nit is fixed. kmiyaji91 hasn't replied since. Copilot bot COMMENTED, no issues.\n3. **Author / trust:** lolyu / Microsoft / Expert.\n4. **Type:** Bug fix (test flake).\n5. **Complexity:** Low. 1 file, +2/-1.\n6. **Matches description?** Yes.\n7. **Conflict likelihood:** Low. No overlap this sweep.\n8. **Duplication:** none seen.\n9. **Linked issues:** #30225 (open issue, \"Fixes\") \u2192 auto-closes on merge. #29654 is a merged PR, mention only \u2192 track only.\n9b. **CI runs the test?** Partial. The module is in the KVM dualtor lists, but KVM can't show 120-port timing, and there's no Azure run on this head yet. Evidence is the author's 202611 dualtor-120 hardware run: 10/10 with the PR, 7/10 without.\n10. **Reviewer flag:** timeout bump on a poll with early exit. The one open thread is a declined Minor where the author's argument checks out.\n11. **Recommendation:** Approve. It's a bounded poll with early exit, backed by before/after hardware runs. The reviewer's faster read would weaken the check, as the author argued and brb confirmed in swss.\n\n## Findings (final)\n\nNone.\n\n",
+  "ci_runs_test": "Partial (module in KVM dualtor lists but KVM can't show 120-port timing; no Azure run on head yet; author's dualtor-120 hardware run covers it)",
+  "kind": "review",
+  "pr": 30226,
+  "recommendation": "Approve \u2014 bounded poll with early exit, before/after hardware runs; the declined reviewer Minor would weaken the check",
+  "sha": "3038121bfe59aad2e1c7ae234061146de2175f1f",
+  "state": "kmiyaji91 (HPE) COMMENTED with a Minor the author declined; they haven't approved. No Azure Pipelines run on the head yet. Commit has Co-authored-by: Copilot.",
+  "title": "[arp]: Wait longer for the standby state in the proxy ARP test",
+  "ts": "2026-12-30T13:33:23Z"
+ },
+ "30232": {
+  "author_trust": "lolyu / Microsoft / Expert",
+  "brief": "## Brief\n\n1. **Description:** The threshold-point scan now always checks `upper_bound` as its last point when `step_size` doesn't divide the range, and the last incremental step sends only the missing packets. Fixes #30231.\n2. **Existing reviews:** Copilot bot asked for a UT on the endpoint. The author declined: \"no new unit tests on purpose\". No human reviewers.\n3. **Author / trust:** lolyu / Microsoft / Expert.\n4. **Type:** Bug fix (test infra, QoS probe algorithm).\n5. **Complexity:** Low. 1 file in the net diff, +12/-4. The UT added in the first commit is removed in the second.\n6. **Matches description?** Yes.\n7. **Conflict likelihood:** Low. No overlap this sweep. #30234 and #30239 touch the same probe area, and the author tested all three together.\n8. **Duplication:** none seen.\n9. **Linked issues:** #30231 (open issue, \"Fixes\") \u2192 auto-closes on merge. #29857 (merged PR), #30234 and #30239 (open PRs) \u2192 mentions, track only.\n9b. **CI runs the test?** Partial. The mock UT suite runs in the probe-tests stage, but no UT reaches the new endpoint, and no Azure run exists on the head yet. The hardware runs show the fix works (3/21 \u2192 0/21 PGs without an exact threshold), but the hardware test passes with or without it.\n10. **Reviewer flag:** correct fix to the shared probe algorithm (all callers at step 1 are unchanged). The regression UT was written and then removed.\n11. **Recommendation:** Approve. The fix is correct for every caller and shown on hardware. Restoring the removed UT is a non-blocking ask.\n\n## Findings (final)\n\n1. **Minor (pre-merge):** restore `test_run_with_custom_step_size_checks_upper_bound` (removed in 15fe9f4). No other test reaches the appended endpoint, and the hardware probe passes with or without the fix, so nothing would catch a regression. `tests/saitests/probe/threshold_point_probing_algorithm.py:118-121`.\n\n",
+  "ci_runs_test": "Partial (mock UT stage exists but nothing reaches the new endpoint; no Azure run on head yet; hardware shows the fix but passes either way)",
+  "kind": "review",
+  "pr": 30232,
+  "recommendation": "Approve \u2014 correct fix for every caller, shown on hardware; restoring the removed UT is a non-blocking ask",
+  "sha": "15fe9f453663dc4933d6d1882a6b29193d61def8",
+  "state": "No human reviews. brb asks (non-blocking) to restore the removed UT. No Azure Pipelines run on the head yet. Commits carry Co-authored-by: Copilot.",
+  "title": "[qos/probe]: Always check the upper bound in the threshold point scan",
+  "ts": "2026-12-30T13:33:25Z"
+ },
+ "30239": {
+  "author_trust": "lolyu / Microsoft / Expert",
+  "brief": "1. **Description:** `runPtfTest()` gets a `timeout` parameter (default 1850 s, as before). `testQosHeadroomPoolProbe` passes 10 h, because the probe takes 1 to 8 h and a PTF timeout only fails one check, leaving a PG with a wrong or missing threshold.\n2. **Existing reviews:** copilot-pull-request-reviewer (bot) COMMENTED twice, no issues. No inline threads. No non-bot participants besides the author.\n3. **Author / trust:** lolyu / Microsoft / Expert.\n4. **Type:** Bug fix.\n5. **Complexity:** Low (2 files, +9/-3).\n6. **Matches description?** Yes.\n7. **Conflict likelihood:** Low; no file overlap with peer PRs this sweep.\n8. **Duplication:** none seen. #30232 and #30234 are the author's companion probe fixes, separate changes.\n9. **Linked issues:** `Fixes #30238` (open issue, same bug) closes on merge, correct. #29857 (merged PR), #30232, #30234 (open PRs) are mentions only.\n9b. **CI runs the test?** No. `qos/test_qos_probe.py` is skipped on vs. Author attached hardware passes on 202611 (Arista-7050CX3-32C-C32 dualtor-aa, Arista-7260CX3-D108C8 dualtor-120) with the same diff; master hardware not run. The change is a plain parameter pass-through, identical on both branches.\n10. **Reviewer flag:** Central claim verified against PTF source: the timeout raises an empty `Exception` subclass that the probe's per-check `except Exception` swallows.\n11. **Recommendation:** Approve. A one-parameter fix whose mechanism checks out against PTF source, defaults unchanged for every other caller, with hardware passes attached.\n\n## Findings (final)\n\nNone.",
+  "ci_runs_test": "No (test skipped on vs; author attached 202611 hardware passes)",
+  "kind": "review",
+  "pr": 30239,
+  "recommendation": "Approve: one-parameter timeout fix, mechanism verified against PTF source, other callers unchanged, hardware passes attached.",
+  "sha": "42863ff119e88162961597aa5dbd36a6da2cdbeb",
+  "state": "No human reviews yet (copilot bot only); no open asks.",
+  "title": "[qos/probe]: Raise the time limit of the headroom pool probe",
+  "ts": "2026-12-30T13:30:53Z"
+ },
+ "7491": {
+  "author_trust": "MahendranPackiam / unknown / Unproven",
+  "brief": "## Brief\n\n1. **Description:** Adds `docs/testplan/pnac-test-plan.md`, a manual test plan for port-based NAC with local (hostapd eap_user) authentication on an Edgecore AS7716: CLI enable/disable/show, valid/invalid password, upgrade, warm and cold reboot, enable/disable triggers, save and reload.\n2. **Existing reviews:** samitabh, three inline asks (2023-04-12). Supplicant app (`:318`) and warm-reboot traffic (`:342`) answered in replies, doc not updated. Periodic authentication test (`:154`) open, no reply. bhouse-nexthop asked for a rebase (Semgrep has no result), unanswered.\n3. **Author / trust:** MahendranPackiam / unknown / Unproven.\n4. **Type:** New test plan (doc).\n5. **Complexity:** Low (1 file, +455).\n6. **Matches description?** Yes for what it says; the plan targets a CLI that isn't in the product.\n7. **Conflict likelihood:** None; no file overlap.\n8. **Duplication:** High. `docs/testplan/pac/Port_Access_Control.md` (#8346, merged 2024-03) covers the same feature with the upstream CLI, including periodic re-auth, reboot, warm reboot and config reload.\n9. **Linked issues:** None.\n9b. **CI runs the test?** N/A (doc).\n10. **Reviewer flag:** Duplicates the merged PAC plan and tests a `config nac`/`show nac` CLI that buildimage master doesn't have.\n11. **Recommendation:** Reject. The merged PAC plan already covers this feature against the real upstream CLI; this one describes an off-tree NAC build and has had an open maintainer ask since 2023.\n\n## Findings (final)\n\n1. Major (gate) \u2014 duplicates `docs/testplan/pac/Port_Access_Control.md` (#8346).\n2. Major (gate) \u2014 `config nac` / `show nac` (`:34-38`) and the \"NAC container\" don't exist at buildimage master `b153b255`; upstream is `src/sonic-pac` with `config dot1x` / `config authentication`. HLD link empty (`:453`).\n3. Major \u2014 samitabh's periodic-authentication ask (`:154`) open since 2023-04.\n4. Minor (pre-merge) \u2014 TC 2.4 warm reboot uses `sudo reboot` (`:346`), a cold reboot.\n5. Minor (pre-merge) \u2014 supplicant details only in a thread reply (`:318`).\n6. Nit \u2014 topology image at `:15` renders as code.",
+  "ci_runs_test": "N-A (doc-only test plan)",
+  "kind": "review",
+  "pr": 7491,
+  "recommendation": "Reject: duplicates the merged PAC test plan (#8346) and tests a config nac/show nac CLI that buildimage master doesn't have",
+  "sha": "2cbe11a5b05b29565e814fbffcb44ba9d90e03cd",
+  "state": "No approvals. samitabh's periodic-auth ask open; Semgrep has no result and the rebase ask is unanswered.",
+  "title": "Port based NAC feature test plan",
+  "ts": "2026-12-30T13:36:10Z"
  },
  "9035": {
   "author_trust": "CharudattaSChitale / Cisco / High",
