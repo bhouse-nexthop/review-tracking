@@ -31,9 +31,12 @@ Part of the review-tracking policy — see [POLICY.md](../POLICY.md) for scope, 
      rebase onto master and push (`rebase_ask`), since no comment re-runs it.
      Skips drafts and conflicting PRs (Brad, 2026-12-21). **Not when the run is
      held:** a fork PR's Semgrep/CodeQL run at `action_required` waits for a
-     maintainer's "Approve and run", and a rebase only creates a new held run. Log
-     `workflow_held` (no comment) and list it for Brad; he approves the run
-     ([merge.md](merge.md)). 24 wrong asks were corrected on 2026-12-30.
+     maintainer's "Approve and run", and a rebase only creates a new held run. The
+     sweep approves each held run on the head (`workflow_approve`, no comment) when
+     the diff touches nothing under `.github/` (Brad, 2026-12-30). When it does, or
+     the file list can't be read, log `workflow_held` and list it for Brad, who
+     checks the diff and approves the run ([merge.md](merge.md)). 24 wrong asks
+     were corrected on 2026-12-30.
    See "Merge queue: check, fix, merge" in [merge.md](merge.md).
 5. **Commit & push — always, every cycle.** Any change this repo makes to its own
    tracked files — `actions.jsonl` (the ledger), `review-findings.md`, the

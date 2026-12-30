@@ -680,6 +680,50 @@ def held_runs(sha):
     return _held_cache[sha]
 
 
+def touches_github_dir(pr):
+    """Paths under .github/ in the PR's diff. A fork PR that edits a workflow must not
+    have its run approved unseen."""
+    out = subprocess.run(["gh", "api", "--paginate",
+                          f"repos/{REPO}/pulls/{pr}/files?per_page=100", "--jq", ".[].filename"],
+                         capture_output=True, text=True)
+    if out.returncode != 0:
+        return None  # unknown: treat as unsafe
+    return [f for f in out.stdout.split() if f.startswith(".github/")]
+
+
+def approve_held(pr, sha, held, ledger, apply):
+    """Approve a fork PR's held Actions runs on this head (Brad, 2026-12-30).
+    Returns "approved", or "held" when the diff touches .github/ (or the file list
+    can't be read) and Brad must look first. Once per head either way."""
+    if any(e["pr"] == pr and e["action"] == "workflow_approve" and e.get("sha") == sha
+           for e in ledger):
+        return "approved"
+    gfiles = touches_github_dir(pr)
+    if gfiles is None or gfiles:
+        if apply and not any(e["pr"] == pr and e["action"] == "workflow_held"
+                             and e.get("sha") == sha for e in ledger):
+            append_ledger({"pr": pr, "action": "workflow_held", "date": today(), "sha": sha,
+                           "detail": "touches " + (",".join(gfiles) if gfiles
+                                                   else "unknown files")})
+        return "held"
+    if not apply:
+        return False
+    done = []
+    for r in held:
+        res = subprocess.run(["gh", "api", "-X", "POST",
+                              f"repos/{REPO}/actions/runs/{r.get('id')}/approve"],
+                             capture_output=True, text=True)
+        if res.returncode == 0:
+            done.append(str(r.get("id")))
+        else:
+            sys.stderr.write(f"#{pr}: approve run {r.get('id')} failed: {res.stderr}")
+    if not done:
+        return False
+    append_ledger({"pr": pr, "action": "workflow_approve", "date": today(), "sha": sha,
+                   "detail": ",".join(done)})
+    return "approved"
+
+
 def needs_rebase(gaps, sha=""):
     """True when a required check other than EasyCLA never ran on the head and the
     author's rebase would start it. Only a new head starts it, and that new head runs
@@ -728,12 +772,9 @@ def rebase_for_check(pr, d, check, ledger, apply):
                         for e in ledger):
         return True
     if held:
-        # Held for "Approve and run" (merge.md): Brad approves the run; no author comment.
-        if apply and not any(e["pr"] == pr and e["action"] == "workflow_held" and e.get("sha") == sha
-                             for e in ledger):
-            append_ledger({"pr": pr, "action": "workflow_held", "date": today(), "sha": sha,
-                           "detail": ",".join(str(r.get("id")) for r in held)})
-        return "held"
+        # Held for "Approve and run" (merge.md). No author comment. The sweep approves
+        # the run unless the diff touches .github/; then Brad looks first (2026-12-30).
+        return approve_held(pr, sha, held, ledger, apply)
     author = (d.get("author") or {}).get("login", "")
     if not apply or not author:
         return False
@@ -781,8 +822,9 @@ def cla_sweep(prs, apply):
                     continue
                 done = rebase_for_check(pr, d, name, ledger, apply)
                 print(f"{who}: {name} missing — "
-                      + ("run held for maintainer approval (no comment)" if done == "held"
-                         else "rebase asked" if done else "would ask for a rebase (dry-run)"))
+                      + ("held run approved (no comment)" if done == "approved"
+                         else "run held, diff touches .github/ — Brad approves it" if done == "held"
+                         else "rebase asked" if done else "would ask for a rebase or approve a held run (dry-run)"))
 
 
 def fix_required_checks(pr, d, ledger, apply):
@@ -806,8 +848,10 @@ def fix_required_checks(pr, d, ledger, apply):
                          else "ask them to sign (pass --apply)"))
         elif st == "MISSING":
             sent = rebase_for_check(pr, d, name, ledger, apply)
-            miss.append(f"{name} run held for maintainer approval (fork PR) — Brad approves it "
-                        "(merge.md: POST actions/runs/<id>/approve after checking .github/)"
+            miss.append(f"{name} held run approved (fork PR); re-run --merge once it reports SUCCESS"
+                        if sent == "approved" else
+                        f"{name} run held and the diff touches .github/ — Brad checks it and "
+                        "approves the run"
                         if sent == "held" else
                         f"{name} never ran on this head and can't be re-run from a comment — "
                         + ("author asked to rebase (rebase_ask)" if sent
